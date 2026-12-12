@@ -1,53 +1,65 @@
-# ANYLINKは原構想を捨てて縮小接続せよ
+# ANYLINKは国内ASPの承諾から縮小始動せよ
 
-**総合判定: PIVOT（原構想のままなら NO GO 相当。縮小構成への転換は CONDITIONAL GO）。** 「登録無料・在庫なし・広告報酬を一括受領して80％を利用者へ還元する世界共通商取引プラットフォーム」は、現時点では取引単位で成立しない。理由は3つある。第一に、日本の主要EC（Amazon.co.jp、楽天市場、Yahoo!ショッピング）と主要国内ASP（A8.net、もしも、バリューコマース）は、規約で「報酬を原資にした会員への還元」か「自分が管理しない媒体への掲載」の一方または両方を禁じている（L2）。このため「1つの親アカウントで受け取り、全利用者に配る」という中核の資金循環が、日本の大手ECでは契約上組めない。第二に、複数ECを1つの購入画面で買う「共通購入」は、Rye、Google UCP、Shopify のエージェント型チェックアウトのいずれも米国（一部はカナダ・豪州）限定で、日本の購入者や日本のモールには届いていない。日本の大手ECで実現できるのは、リダイレクト（レベルB/D）までである。第三に、採算が細い。ブレンド料率3％の基準ケースでは、運営者の20％取り分は登録者1人あたり年480円（推定）にとどまり、取り分1億円には約21万人、ソロの損益分岐（年1,200万円）でも約2.5万人の登録者が要る。Skimlinks 型の中間業者を挟むと、実質取り分は約15％まで下がる。一方で、海外のサブネットワーク（Admitad、Awin、Impact）は「親アカウントが配下の媒体をまとめ、報酬を分配する」構造を規約・ヘルプで正式に定義している（L2）。また、Stripe Connect を使った利用者自身の商品販売と紹介報酬、国内ネット銀行の総合振込による円払い出しは、既存サービスの組み合わせで組める見込みがある。したがって推奨は、(1) 利用者が自分のIDを持ち込むリンク管理・ショップ機能、(2) 海外ブランド向けのサブネットワーク型アフィリエイト、(3) 自分の商品の販売と紹介報酬、の3つへ縮小して始めることである。この転換を GO にする条件は、書面確認（L3）と弁護士意見の取得とする。なお、本報告の根拠はすべて L1（公開言及）か L2（規約・仕様）であり、L3（企業の書面確認）以上に達した項目は1つもない。
+**総合判定: PIVOT（原構想のままなら NO GO。日本向けに範囲を絞った80％還元モデル、すなわちバリューコマースと A8.net の承諾ルートは CONDITIONAL GO）。** 「登録無料・在庫なし・広告報酬を一括受領して80％を利用者へ還元する世界共通商取引プラットフォーム」は、原構想の形では成立しない。一次資料で規約本文を直接読んだ結果（L2）、判断の重心は初版から2点動いた。第一に、Amazon.co.jp は還元を禁じる（参加要件6(g)）だけでなく、サブタグや報告を特定の利用者に紐づけること自体を禁じている（参加要件2(b)）。利用者別の計測ができない以上、親アカウント方式は「グレー」ではなく確定的に不可である。楽天も、本人が管理運営しない媒体への掲載を禁じ、楽天グループと競合するサービスの提供も禁じている。第二に、国内にも正式な受け皿があった。バリューコマース（現 NAINS AFFILIATE）の規約第11条は、自己が管理する第三者メディアを「ネットワークメディア」として、承諾・誓約書・毎月のリスト提出を条件に認める。第14条は、承諾があれば報酬を原資とした会員への利益付与も認める。A8.net（2026年12月1日改訂）も、第三者媒体とインセンティブを「ファンコミが認めた場合」に限って認める。初版で「国内は不可、器は海外だけ」とした結論は、「国内2社に承諾ルートがある」へ修正される。一方、海外のサブネットワーク（Admitad、Awin、Impact）は構造上の受け皿こそ明文化されているが、日本居住者・日本法人の可否は依然として未確認である。Awin は円建ての支払いがなく、Admitad は UAE 法人が契約当事者で違反1件ごとに 50,000 AED の違約金を定める。このため、還元の第一経路を海外から国内へ切り替える。資金面では、Stripe Connect の日本料金（有効アカウント1件あたり月200円＋入金ごとに0.25％＋250円）が確定し、少額の報酬分配には GMOあおぞらネット銀行の総合振込（1件99〜100円）のほうが安いと分かった。法務面では逆風が強まった。金融庁は、仲介者が自己の計算で払う場合は為替取引に当たらないと明記してほしいという要望に対し、明記は「困難」と回答している。このため、弁護士意見か金融庁照会の重要度は初版より上がった。採算は細いままである（基準ケースで登録者1人あたりの取り分は年480円、ソロの損益分岐には約2.5万人、いずれも推定）。CONDITIONAL GO の条件は、バリューコマースの書面承諾（L3）、資金フローに関する弁護士意見、法人口座の開設である。なお、L3（企業の書面確認）以上に達した項目は、今回の改訂後も1つもない。
 
 ---
 
-## 判定の根拠: 中核の資金循環が日本の大手ECの規約と衝突する
+## 判定の根拠: 大手2社は確定的に不可、国内2社に承諾ルートがある
 
-判定を左右するのは、機能の数ではない。「誰が、どの契約で、どの報酬を受け取り、誰に払うか」という資金循環が契約上成り立つかどうかである。ANYLINK の原構想は、運営者が親アカウントを1つ持ち、利用者のSNS・ブログ・note・プラットフォーム内ショップに置くリンクを発行し、報酬を一括受領して80％を配る、というものだ。この形は、国内大手の規約とほぼ正面からぶつかる。
+判定を左右するのは、機能の数ではない。「誰が、どの契約で、どの報酬を受け取り、誰に払うか」という資金循環が、契約上成り立つかどうかである。ANYLINK の原構想は、運営者が親アカウントを1つ持ち、利用者のSNS・ブログ・note・プラットフォーム内ショップに置くリンクを発行し、報酬を一括で受け取って80％を配る、というものだ。この形を国内の主要な供給元の規約に当てると、結果は「全面的に不可」から「2社は不可、2社は承諾次第」へと分かれた。
 
-Amazon アソシエイトは、特別リンクの利用者に金銭・リベート・ポイント・寄付などの価値を提供することを禁じている。ロイヤルティ・リワードプログラムもこの禁止の対象である（米国版の参加要件。日本版も同趣旨とみられるが日本版条文は L1）([Amazon.com Participation Requirements](https://affiliate-program.amazon.com/help/operating/participation/))。日本の FAQ は、未登録サイトでのリンク使用が発覚すると契約解除の可能性があるとしている ([Amazon.co.jp FAQ](https://www.amazon.co.jp/-/en/b?ie=UTF8&node=21298057051))。A8.net は、登録していないサイト・SNSメッセージ・個人宛メールへの掲載と、金品やポイントと引き換えのクリック・申込依頼を禁じている。2026年9月1日の改定では LINE なども明記された ([A8.net 禁止事項](https://www.a8.net/compliance/prohibited-matter.php); [メディア会員利用規約](https://www.a8.net/compliance/media-userpolicy.php); [A8 改定告知](https://a8pr.jp/2026/07/28/kiyaku-revision-20260901/))。バリューコマースは、「報酬を原資として、自己の会員…に対し、利益を付与することはできない」と定めている。ただし「同社が承諾した場合を除く」とあり、**国内で唯一、承諾による例外ルート（ポイントサイト区分）が規約上存在する** ([バリューコマース 利用規約](https://www.valuecommerce.ne.jp/st_affiliate/terms.html); [VC 用語集](https://help.valuecommerce.ne.jp/mer/glossary/vc/11/))。楽天アフィリエイトは、解説記事ベースで第三者媒体への書き込みやメール・LINE・SMS への掲載を禁じているとされ、報酬は楽天ポイントか楽天キャッシュで支払われる ([楽天アフィリエイト パートナー規約](https://affiliate.rakuten.co.jp/guideline/terms/); [afi-r.com](https://afi-r.com/lecture/prohibition/448/))。円の現金として一括受領して80％を配る、という形そのものが楽天では組みにくい。
+**Amazon.co.jp は、親アカウント方式を3つの条文で塞いでいる。** 参加要件6(g)は、特別リンクの使用に伴って「いかなる個人または団体に対しても、対価、報酬またはインセンティブ（金銭、リベート、割引、ポイント…その他の便益を含みます。）を提供しない」と定め、ロイヤルティプログラムも明示的に禁じている。参加要件2(b)は、「全ての特別リンクは、乙のサイトから直接アクセスしなければなりません」と定めたうえで、**「いかなる場合も、乙はサブタグ…又は報告を、乙のサイトの特定エンドユーザと関連付けることはできません」**とする。運営規約第12条は、他者の違反行為を承認・支援した場合は自ら行ったものとみなす。運営規約の改定日は2026年4月20日である ([Amazonアソシエイト 運営規約](https://affiliate.amazon.co.jp/help/operating/agreement); [アソシエイト・プログラム・ポリシー](https://affiliate.amazon.co.jp/help/operating/policies))。米国版にも同じ文言がある ([Amazon.com Participation Requirements](https://affiliate-program.amazon.com/help/operating/participation/))。別途の書面契約による例外を示す文言は、規約中に見当たらなかった。利用者ごとに成果を計測できなければ、80％を配る計算そのものができない。Amazon は**確定的に禁止**であり、使えるのは利用者が自分のIDを持ち込む方式（BYO-ID）だけである。
 
-これに対して海外では、サブネットワークが正式な区分として存在する。Admitad の Subnetwork 行動規範では、サブパブリッシャーは Admitad に登録せず、サブネットワーク経由でのみやり取りし、審査責任はサブネットワークが負う ([Admitad subnetwork code of conduct](https://www.admitad.com/admitad-subnetwork-code-of-conduct/))。Awin は、サブネットワークを「自身のパブリッシャー群（サブアフィリエイト）の活動を管理・追跡する者」と定義し、サブパブリッシャーIDとURLの提出義務を課している ([Awin sub-network](https://success.awin.com/s/article/Can-I-join-Awin-as-a-sub-network?language=en_US))。Impact は、サブアフィリエイト・ネットワークを「配下の全サブアフィリエイトを代表する単一の主体としてプログラムに参加し、受け取った報酬を各サブアフィリエイトに分配する」と説明している ([Impact Guide to Partner Types](https://help.impact.com/en/support/solutions/articles/155000000132-an-impact-com-guide-to-partner-types))。ANYLINK のモデルが合法的に乗れる「器」は、海外にだけある。ただし、日本居住者や新設の日本法人が契約できるかは、どの社も未確認である。日本向け配送の購入に報酬を払う広告主の数も公開されていない。
+**楽天アフィリエイトも禁止である。** パートナー規約第2条(6)は、アフィリエイトメディアを「パートナーが自ら運営管理する」媒体と定義している（最終改定2022年2月1日）([楽天アフィリエイト パートナー規約](https://affiliate.rakuten.co.jp/guideline/terms/))。ガイドライン（2025年6月26日更新）は、「パートナー様本人が管理運営を行っていないウェブサイト、SNS」への掲載を禁じている。還元を直接禁じる条文はないが、「当社または当社のグループ会社と競合しまたは競合する可能性のあるサービスを提供すること」を禁止行為に挙げており、キャッシュバック型は抵触しうる。報酬の支払いは楽天ポイント・楽天キャッシュが基本で、現金振込は3か月連続で月3,001円以上を受け取っている場合に限られる ([楽天アフィリエイト ガイドライン](https://affiliate.rakuten.co.jp/guideline/rule/))。例外の余地は「楽天が認めた一部法人パートナー」向けの法人用規約にあるが、その本文は未取得である。
+
+**国内で状況を変えたのは、バリューコマースと A8.net である。** バリューコマースの「NAINS AFFILIATEプログラム アフィリエイトサイト運営者利用規約」（2025年7月16日改定）の第11条は、「自己の管理する第三者メディア（以下『ネットワークメディア』…）に対して本プログラムを利用させる場合には、当社の承諾を必要とし、当社の定めた様式による誓約書を提出する」と定める。あわせて、ネットワークメディアのリストを毎月1回提出し、違反があれば自ら違反した場合と同様の責任を負う。第14条は、報酬を原資とした会員への利益付与を原則禁止しつつ、「当社が当該付与を承諾した場合は、この限りではありません」と例外を置く。ただし、第三者が運営するメディアやSNSへの掲載には、**当社に加えて広告主の事前承諾**も要る ([NAINS AFFILIATE 利用規約](https://www.valuecommerce.ne.jp/st_affiliate/terms.html))。同社の法人向けページは、会員組織を持つメディアが会員向けインセンティブとして活用している実績を公式に示している ([バリューコマース 法人メディア向け](https://www.valuecommerce.ne.jp/commonalty_media/))。**国内ASPで、サブネットワーク運用の正式な手続を規約に持つのはバリューコマースだけ**であり、これが日本向けの第一経路になる。Yahoo!ショッピングの案件はバリューコマース経由で提供されてきたとされる（L1）([MarkeZine](https://markezine.jp/article/detail/28185))。ただし、ネットワークメディアや還元の承諾が Yahoo!ショッピングの案件にも及ぶかは、広告主の承諾が別途必要なため未確認である。
+
+A8.net のメディア会員利用規約（2026年12月1日改訂）は、共通規約3.9で「メディアサイト」の定義に「メディアが募集又はメディアの責任において広告掲載等に関する必要な契約を締結した個人、法人、又は団体」を含めている。9.2は、ファンコミの許諾を得て第三者に利用させる場合の遵守義務を定める。登録外サイトへの掲載禁止と、承認範囲を超えるインセンティブの付与禁止（8.1.8）には、いずれも「ファンコミが認めた場合」の但し書きが付く。ただし、クリックに対するインセンティブは一切認められない。さらに、**メディア会員でないと閲覧できない情報（広告主名、プログラム名、成果条件、成果報酬額など）の公開は禁止**されている ([A8.net メディア会員利用規約](https://www.a8.net/compliance/media-userpolicy.php); [A8.net 禁止事項](https://www.a8.net/compliance/prohibited-matter.php))。ANYLINK の利用者は A8 の会員ではないため、案件ごとの料率や成果条件を利用者に見せる画面は抵触しうる。A8 は**条件付き許可**だが、UI の設計に制約がかかる。
+
+海外のサブネットワークは、構造としては規約・ヘルプで明文化されている。Admitad の行動規範は、サブパブリッシャーが Admitad に登録せずサブネットワーク経由でのみやり取りすることを定義する。クリックと成果ごとに最終的なトラフィック源の一意IDを渡すことと、API で Ad Space を個別に登録することを義務づけ、多重転売（Layering）を禁じている ([Admitad subnetwork code of conduct](https://www.admitad.com/admitad-subnetwork-code-of-conduct/))。ただし、パブリッシャー規約の当事者は UAE の Admitad International FZ-LLC で、準拠法は UAE 法である。登録要件は「UAE 法に準拠して広告を行うのに必要なライセンス・許可」を持つことで、第5条の違反には**1件あたり 50,000 AED の違約金**が定められている ([Admitad Terms for publishers](https://www.admitad.com/terms-for-publishers-uae/))。Awin は、インセンティブやキャッシュバック型の活動を別アカウントに分けるよう求めている。これは、裏返せばそうした活動を認めているということである。一方、サブネットワークの下にさらにサブネットワークを置くことは禁止している ([Awin sub-network](https://success.awin.com/s/article/Can-I-join-Awin-as-a-sub-network?language=en_US))。支払通貨は10種類で、日本円は含まれない ([Awin International Payment FAQs](https://success.awin.com/s/article/International-Payment-Method-FAQs?language=en_US))。Impact は、サブアフィリエイト・ネットワークを「単一の主体として参加し、受け取った報酬を各サブアフィリエイトへ渡す」区分と説明している。ただし、これはヘルプ記事の記述であり、規約本文ではない ([Impact Guide to Partner Types](https://help.impact.com/en/support/solutions/articles/155000000132-an-impact-com-guide-to-partner-types))。**3社とも、日本居住者・日本法人が契約できるかは規約に書かれておらず、L3 での確認が要る。**
+
+逆に、初版で候補にしていた2つの経路は消えた。Skimlinks の標準規約は、「Property」を「Publisher（またはその関連会社）が管理・運営する」サイト・アプリと定義し、承認済み Property 以外での利用を禁じている（3.1）。Program Policies は、インセンティブを受けていないエンドユーザー以外によるクリック・取引の発生も禁じている。規約の最終更新は2025年5月19日、最低支払額は月8,000円である ([Skimlinks Terms of Service](https://www.skimlinks.com/terms-of-service/); [Skimlinks Program Policies](https://www.skimlinks.com/program-policies/))。プラットフォーム向けの個別契約の存在は示唆されているが、条件は未確認である ([Skimlinks Shopping Platforms](https://www.skimlinks.com/shopping-platforms/))。LinkApprove は、正体がクリエイター向けのサブアフィリエイト・ネットワーク（米国ミズーリ州の LinkApprove LLC）だと判明した。自分が保有する媒体での宣伝に限り、上流のネットワーク名は開示しない方針である ([LinkApprove Partner Terms](https://linkapprove.com/legal/partner-terms); [LinkApprove Site Terms](https://linkapprove.com/legal/terms))。ANYLINK が参加すれば、サブネットワークの下にサブネットワークを置く多重構造になり、Awin と Admitad が禁じる形にぶつかる。
 
 以上から、判定は次のように整理できる。
 
 | 判定区分 | 対象 | 条件 |
 |---|---|---|
-| NO GO | 原構想そのもの（Amazon・楽天・Yahoo!・海外ECを1アカウントで一括受領し80％還元、共通購入画面） | 国内大手の規約と、日本で使える共通購入基盤の不在により、現時点で成立しない |
-| **PIVOT（推奨）** | 「自分のIDを持ち込むリンク管理」＋「海外サブネットワーク型の報酬分配」＋「自分の商品の販売と紹介報酬」＋「円での払い出し」 | 下記の L3 確認と弁護士意見を条件に CONDITIONAL GO |
-| CONDITIONAL GO の条件 | ①サブネットワーク1社以上から、日本法人の契約と80％再分配の可否について書面回答を得る。②資金フロー（自社債務としての報酬支払）について弁護士の書面意見を得る。③Stripe Connect（日本）で個人の Express アカウントと紹介分配が使えることを確認する | 90日以内に①②が揃わなければ、アフィリエイト分配は撤回し、自分のIDとStripe販売だけで続ける |
+| NO GO | 原構想そのもの（Amazon・楽天・海外ECを1アカウントで一括受領して80％還元、共通購入画面） | Amazon は還元と利用者別計測の禁止（L2、日本版条文）、楽天は非自己運営媒体の禁止（L2）。日本で使える共通購入基盤もない |
+| **PIVOT（推奨）** | 「BYO-ID のリンク管理」＋「国内ASP承諾ルートによる80％還元」＋「自分の商品の販売と1段の紹介報酬」＋「円での払い出し」 | 下記の条件を満たした部分から順に解禁する |
+| **CONDITIONAL GO（日本向け縮小還元モデル）** | バリューコマース（NAINS AFFILIATE）の広告主、承諾が得られれば A8.net の広告主に限った80％還元 | ①バリューコマースから、ネットワークメディア（第11条）と報酬還元（第14条）の書面承諾を得て、誓約書を提出する。対象の広告主からも承諾を得る。②資金フロー（自社債務としての報酬支払）について、弁護士の書面意見、またはノーアクションレター等による確認を得る。③GMOあおぞらネット銀行の法人口座を開設し、総合振込を使えるようにする。90日以内に①②が揃わなければ、還元機能は撤回し、BYO-ID と Stripe 販売だけで続ける |
+| 保留（L3待ち） | 海外サブネットワーク（Admitad、Awin、Impact）経由の海外ブランド還元 | 日本法人の契約可否、円以外での受取と両替の体制、違約金条項への対応 |
+| 不適 | Skimlinks の標準契約、LinkApprove | 非管理媒体の禁止（Skimlinks 3.1）、多重サブネットワーク構造（LinkApprove） |
 
-## 証拠水準: L3以上はゼロで、多くの公式サイトは読めていない
+## 証拠水準: 規約本文は直接読めたが、L3以上はまだゼロ
 
-本報告で使う証拠レベルは、L0（根拠なし・推測）、L1（公開ページでの言及。ブログ、レビュー、マーケティング頁を含む）、L2（規約・API仕様・公式ドキュメントがその用途を扱っている）、L3（当該企業の書面確認）、L4（技術テスト）、L5（実取引）である。**調査ノート全体を通じて、L3以上に達した項目は1つもない。** L1・L2 を「実証済み」として扱ってはならない。L2 であっても、その多くは規約本文ではなく、検索結果に抜粋された条文の断片である。
+本報告で使う証拠レベルは、L0（根拠なし・推測）、L1（公開ページでの言及。ブログ、レビュー、マーケティング頁を含む）、L2（規約・API仕様・公式ドキュメントがその用途を扱っている）、L3（当該企業の書面確認）、L4（技術テスト）、L5（実取引）である。**L3以上に達した項目は、今回の改訂後も1つもない。** L1・L2 を「実証済み」として扱ってはならない。
 
-調査セッションのネットワークは、多くの公式サイトへの接続を遮断していた。WebFetch はほぼ使えず、所見の大半は検索結果の抜粋（ページタイトル、URL、抜粋された文言）に基づく。条項番号と改定日はほとんど取得できていない。ノートに名前解決の失敗が記録されているホストは、linkapprove.com、skimlinks.com、netshop.impress.co.jp、rye.com、ucp.dev、affiliate-program.amazon.com、docs.stripe.com、webservice.rakuten.co.jp、blog.freshstore.com、yano.co.jp、japan-affiliate.org、m.media-amazon.com、www.fsa.go.jp である。検証には、これらに加えて次のホストの許可が必要になる。docs.rye.com、affiliate.amazon.co.jp、stripe.com、gmo-aozora.com、developer.yahoo.co.jp、keepa.com、wise.com、payoneer.com、airwallex.com（ノートで今後の許可先として挙げられたもの）、および規約本文の全文取得のための www.admitad.com、success.awin.com、help.impact.com、www.valuecommerce.ne.jp、www.a8.net、affiliate.rakuten.co.jp、www.caa.go.jp、www.nta.go.jp、www.jftc.go.jp、www.soumu.go.jp。
+初版の時点では、調査セッションのネットワークが多くの公式サイトへの接続を遮断していた。所見の大半は検索結果の抜粋に基づき、条項番号と改定日はほとんど取得できていなかった。今回の改訂では、2本の検証ノートが各社の公式ページを curl（JavaScript で描画される Awin のヘルプはヘッドレスブラウザ）で全文取得し、原文から引用している。**本報告で「L2」と書くのは、条文や公式文書の本文を直接読んだ項目に限る。** 直接読めたのは次のとおりである。Amazon.co.jp の運営規約とポリシー、楽天アフィリエイトの規約とガイドライン、A8.net の規約、バリューコマースの規約、Admitad の行動規範と規約、Skimlinks の規約とポリシー、LinkApprove の規約、Stripe の日本料金と Connect の公式ドキュメント、GMOあおぞらネット銀行の料金・総合振込・API の公式ページ、金融庁のパブリックコメント結果、消費者庁のステマ Q&A と取引DPF法の資料、矢野経済研究所のプレスリリース。Awin と Impact はヘルプ記事の本文（規約ではない）、Wildfire は価格ページだけを読めた。
+
+読めなかったものも残る。Rye のドキュメント（docs.rye.com）は、全パスが HTTP 308 で docs.commerce.jolly.dev に転送され、転送先が許可外だった。国税庁（www.nta.go.jp）は、「令和８年12月９日…不審な通信を検知したため、サービスを一時的に停止」という告知とともに、全ページが HTTP 503 を返した。このほか、Awin Subnetwork Code of Conduct の本文（awin.com）、Impact のパートナー利用規約（impact.com）、Wildfire の利用規約（support.wildfire-corp.com）、楽天の法人用パートナー規約、移動業府令1条の3の各号の条文全文（縦書きPDFで抽出不可）、改正資金決済法の附則の継続期間の上限は未取得である。再検証には、docs.commerce.jolly.dev、www.awin.com、impact.com、support.wildfire-corp.com、laws.e-gov.go.jp、www.mof.go.jp、support.stripe.com の許可と、国税庁サイトの再開が必要になる。
 
 ## 完全一致する競合はいないが、空白には理由がある
 
-ノートの調査範囲（Web 検索約17回）では、①多サイト横断購入、②任意URLのアフィリエイト化、③自動ストアフロント、④レビュー・記事の収益化、⑤自社商品の販売、⑥日本の銀行口座への円払い出し、の6つを全部提供する企業は見つからなかった。**完全一致はゼロ**である。最も近いのは、②③④を備える米国のクリエイターコマース2社だ。ShopMy は2025年10月に評価額15億ドルで7,000万ドルを調達し、プラットフォーム経由の年間売上は10億ドル超、クリエイターは18.5万人超と自社発表している ([PR Newswire/Morningstar](https://www.morningstar.com/news/pr-newswire/20251022ne03935/shopmy-raises-70m-at-15-billion-valuation-to-scale-the-curated-commerce-infrastructure-for-premium-brands-tastemakers-and-shoppers))。LTK は2021年に SoftBank から3億ドルを調達した ([Forbes](https://www.forbes.com/sites/jamiegutfreund/2025/11/03/walmart-ltk-shopmy-and-the-trillion-dollar-shift-in-creator-commerce/))。②をAPIで提供するB2Bインフラには、Skimlinks、Sovrn、Wildfire がある。①はエージェント型チェックアウト（Rye、ChatGPT/ACP、Google UCP）の領域である。
+ノートの調査範囲では、①多サイト横断購入、②任意URLのアフィリエイト化、③自動ストアフロント、④レビュー・記事の収益化、⑤自社商品の販売、⑥日本の銀行口座への円払い出し、の6つを全部提供する企業は見つからなかった。**完全一致はゼロ**である。最も近いのは、②③④を備える米国のクリエイターコマース2社だ。ShopMy は2025年10月に評価額15億ドルで7,000万ドルを調達し、プラットフォーム経由の年間売上は10億ドル超、クリエイターは18.5万人超と自社発表している ([PR Newswire/Morningstar](https://www.morningstar.com/news/pr-newswire/20251022ne03935/shopmy-raises-70m-at-15-billion-valuation-to-scale-the-curated-commerce-infrastructure-for-premium-brands-tastemakers-and-shoppers))。LTK は2021年に SoftBank から3億ドルを調達した ([Forbes](https://www.forbes.com/sites/jamiegutfreund/2025/11/03/walmart-ltk-shopmy-and-the-trillion-dollar-shift-in-creator-commerce/))。②をAPIで提供するB2Bインフラには、Skimlinks、Sovrn、Wildfire がある。①はエージェント型チェックアウト（Rye、ChatGPT/ACP、Google UCP）の領域である。今回の検証で、LinkApprove も近い位置にいると分かった。同社は「一度承認されれば3万以上のプログラムを宣伝できる」クリエイター向けのサブアフィリエイト・ネットワークで、2024年から英国・EU・米国のクリエイター向けに運営している。分配は「受け取った報酬の最大90％」で、これは既定値ではなく上限だと明記している ([LinkApprove Partner Terms](https://linkapprove.com/legal/partner-terms))。英語圏では「ASP登録を一度で済ませて報酬を分ける」事業が既に存在し、分配率の相場は ANYLINK の80％より高い。
 
-日本では、楽天ROOM（楽天市場のみ。料率2〜4％にランクボーナス最大3％）([楽天ブログ](https://plaza.rakuten.co.jp/rakutentokutoku/diary/202604050000/))、Amazon アソシエイト／インフルエンサー（Amazonのみ）、メルカリアンバサダー（2％、ポイント付与）([Value Added Resource](https://www.valueaddedresource.net/mercari-ambassador-affiliate-program/)) が②〜④と⑥の一部を満たす。ただし、どれも自社ECに閉じている。この空白は偶然ではない。各ECが自社のアフィリエイトを抱え込んでいるからだ。Yahoo!ショッピングはバリューコマースの独占で ([MarkeZine](https://markezine.jp/article/detail/28185))、2026年1月19日には Yahoo! 独自のアフィリエイト開始も告知された ([Yahoo!デベロッパーネットワーク](https://developer.yahoo.co.jp/changelog/2025-12-18-shopping400.html))。横断型の事業が日本に存在しないのは、需要がないからではない。日本の大手ECの規約構造が、横断型の参入を阻んでいるからである。
+日本では、楽天ROOM（楽天市場のみ。料率2〜4％にランクボーナス最大3％）([楽天ブログ](https://plaza.rakuten.co.jp/rakutentokutoku/diary/202604050000/))、Amazon アソシエイト／インフルエンサー（Amazonのみ）、メルカリアンバサダー（2％、ポイント付与）([Value Added Resource](https://www.valueaddedresource.net/mercari-ambassador-affiliate-program/)) が②〜④と⑥の一部を満たす。ただし、どれも自社ECに閉じている。この空白は偶然ではない。各ECが自社のアフィリエイトを抱え込んでいるからだ。Amazon は利用者別の計測そのものを禁じ、楽天は「楽天グループと競合するサービス」の提供を禁じている。Yahoo!ショッピングはバリューコマースが扱ってきたとされ ([MarkeZine](https://markezine.jp/article/detail/28185))、2026年1月19日には Yahoo! 独自のアフィリエイト開始も告知された ([Yahoo!デベロッパーネットワーク](https://developer.yahoo.co.jp/changelog/2025-12-18-shopping400.html))。横断型の事業が日本にないのは、需要がないからではない。大手ECの規約が、横断型の参入を条文で阻んでいるからである。その中で、バリューコマースのネットワークメディア条項は、国内に残った数少ない正規の入口である。
 
 先行事例の失敗からも示唆が得られる。ワンクリック決済の Fast は約1.2億ドルを調達したが、2021年の売上は約60万ドルにとどまり、2022年4月に閉鎖した ([TechCrunch](https://techcrunch.com/2022/04/05/fast-shuts-doors-after-slow-growth-high-burn-precluded-fundraising-options/))。ChatGPT Instant Checkout は約100万店舗が対象とされたが、実際に稼働した Shopify 店舗は約30にとどまり、2026年3月に縮小した ([gigacommerce](https://gigacommerce.co/insights/ai-channels/chatgpt-instant-checkout-ended))。Honey はクリエイターのアフィリエイトCookie上書きを指摘された。Awin は支払いを停止し、Rakuten Advertising は Honey を除外した ([PPC Land: Awin](https://ppc.land/awin-confirms-honey-violated-affiliate-policies-suspends-payments/))。Google は2025年3月に Chrome ウェブストアのポリシーを改定した ([Android Authority](https://www.androidauthority.com/chrome-honey-policies-3534359/))。横断購入を自前で作れば固定費が重く、帰属を奪う設計は三方から罰せられ、大手でも加盟店の協力は集まらない、ということである。
 
 ## 機能別実現可能性マトリクス
 
-判定記号: A＝確認済み、B＝契約次第、C＝開発が必要、D＝限定的、E＝現時点で不可、U＝未確認。証拠: L0〜L5（上記の定義）。どの行も L3 以上には達していない。
+判定記号: A＝確認済み、B＝契約次第、C＝開発が必要、D＝限定的、E＝現時点で不可、U＝未確認。証拠: L0〜L5（上記の定義）。「L2」は条文・公式文書の本文を直接読んだもの。どの行も L3 以上には達していない。
 
 | 機能 | 原構想の内容 | 判定 | 証拠 | 根拠と制約 |
 |---|---|---|---|---|
-| UNIVERSAL ACCOUNT | 1つの登録で各EC・各ASPへの登録が不要になる | **D**（ANYLINK会員そのものはC。EC会員の代替はE。海外ASP登録の代替はB） | L2 | 海外サブネットワークではサブパブリッシャーの個別登録が不要（Admitad の行動規範、L2）。国内のAmazon・A8・楽天は代替不可。購入時の各EC会員登録・ログインは残る |
-| BUY | 複数ECを共通の購入画面で購入する | **E**（日本の大手ECで）／D（リダイレクト） | L2 | Rye は米国配送のみ ([Rye docs](https://docs.rye.com/api-v2/developer-notes))。UCP は米国・カナダ・豪州のみ ([Google Merchant Center Help](https://support.google.com/merchants/answer/16837055?hl=en))。楽天は bot 注文を禁止 ([楽天市場 安心・安全](https://event.rakuten.co.jp/anshin/security/caution/))。レベルAに届くのは AliExpress のドロップシッピング（ANYLINKが買主）と eBay パートナーだけ |
-| AFFILIATE | 商品URLからリンクを発行し、報酬を一括受領して80％を分配する | **B**（海外サブネットワーク）／**E**（Amazon・A8・楽天）／B（バリューコマースの承諾） | L2（構造）、L1（日本での可否） | Admitad・Awin・Impact がサブネットワークを定義。日本法人の契約可否、80％分配の可否、日本向け広告主の数は U |
-| SELL | 利用者が自分の商品を販売する | **B/C** | L1〜L2 | Stripe Connect なら利用者が売主、ANYLINKはプラットフォームになる。日本の円建て Connect 料金表と、個人の Express 利用可否は U ([Stripe Pricing](https://stripe.com/pricing)) |
-| REVIEW | 記事・口コミから自動的に報酬が発生する | **C**（自社開発）＋**D**（収益化はAFFILIATE次第） | L2（法令） | ステマ告示により「広告」「PR」表示の常時表示が必須 ([消費者庁 Q&A](https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/))。報酬付きレビューは原稿料の源泉の論点が生じる |
-| SHOP | 手入力なしで個人ショップを自動生成する | **C/D** | L1〜L2 | 商品データはすべて「利用許諾のみ」。Amazon Creators API は承認済みアソシエイト口座と継続的な紹介売上が条件（売上要件の具体値は情報源で食い違う）([keywordrush](https://www.keywordrush.com/blog/amazon-pa-api-associatenoteligible-error-is-there-a-new-10-sales-rule/))。楽天・Yahoo!のAPIはアフィリエイトIDが前提 ([Qiita](https://qiita.com/yuuki-h/items/38f1cf541d211b14eb9c)) |
-| PAYOUT | 円で国内の銀行口座へ自動振込する | **B/C**（技術面）／**U**（法的構成） | L1〜L2 | GMOあおぞらネット銀行は他行宛て1件100円（2026年8月17日から）([創業手帳](https://sogyotecho.jp/news/gmo-aozora-202608/))。総合振込APIの仕様書は個人向けの旧版のみ確認 ([GMOあおぞら API仕様](https://gmo-aozora.com/business/service/pdf/api-spec-indivisual.pdf))。資金移動業に当たらないかは弁護士の確認待ち |
-| CASHBACK | 購入者に還元する | **E**（Amazon・A8・バリューコマース原則）／**B**（Wildfire、バリューコマースのポイントサイト承諾） | L2（禁止規定）、L1（Wildfire） | Wildfire は利用者へのキャッシュバックを中核事業とするホワイトラベルを提供 ([Wildfire custom cashback](https://www.wildfire-corp.com/custom-cashback-loyalty-rewards))。日本での可否は U。景表法・前払式支払手段の整理が必要 |
+| UNIVERSAL ACCOUNT | 1つの登録で各EC・各ASPへの登録が不要になる | **D**（ANYLINK会員そのものはC。EC会員の代替はE。ASP登録の代替は、バリューコマース・A8・海外サブネットワークでB） | L2 | バリューコマース第11条のネットワークメディア、A8 共通規約3.9・9.2、Admitad 行動規範で、利用者は各ASPに登録しなくてよい構造が規約上ある（いずれも承諾・契約次第）。Amazon・楽天は代替不可。購入時の各EC会員登録・ログインは残る |
+| BUY | 複数ECを共通の購入画面で購入する | **E**（日本の大手ECで）／D（リダイレクト） | L2（UCP）、L1（Rye、再検証できず） | UCP は米国・カナダ・豪州のみ ([Google Merchant Center Help](https://support.google.com/merchants/answer/16837055?hl=en))。Rye のドキュメントは別ドメインへ移転しており、米国配送のみという初版の記述は再確認できなかった。楽天は bot 注文を禁止 ([楽天市場 安心・安全](https://event.rakuten.co.jp/anshin/security/caution/))。レベルAに届くのは AliExpress のドロップシッピング（ANYLINKが買主）と eBay パートナーだけ |
+| AFFILIATE | 商品URLからリンクを発行し、報酬を一括受領して80％を分配する | **B**（バリューコマース・A8 の承諾）／**E**（Amazon・楽天、Skimlinks の標準契約）／**B/U**（海外サブネットワーク） | L2（国内4社・Admitad・Skimlinks は条文）、L2（Awin・Impact はヘルプ記事）、日本での可否は U | 国内は承諾が前提で、承諾条件と審査基準は U。Amazon は利用者別計測も禁止。海外は日本法人の可否、円以外での受取、日本向け広告主の数が U |
+| SELL | 利用者が自分の商品を販売する | **B** | L2 | Stripe Connect は、日本のプラットフォームで Express／Custom／Standard が使え、個人も対象。separate charges and transfers も日本で使え、1つの決済を複数の連結アカウントへ分けられる（国内同士に限る）([Stripe: separate charges and transfers](https://docs.stripe.com/connect/separate-charges-and-transfers))。各利用者は Stripe の規約（full）に直接同意し、本人確認書類を出す |
+| REVIEW | 記事・口コミから自動的に報酬が発生する | **C**（自社開発）＋**D**（収益化はAFFILIATE次第） | L2（法令の公式Q&A） | ステマ Q&A Q13 により、冒頭の「アフィリエイト広告を利用しています」だけでは足りない場合がある。Q19 により、依頼を受けて報酬を受ける投稿は「事業者の表示」に当たる可能性が高い ([消費者庁 Q&A](https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/))。報酬付きレビューは原稿料の源泉の論点が生じる（国税庁サイト停止中で未再検証） |
+| SHOP | 手入力なしで個人ショップを自動生成する | **C/D** | L1〜L2 | Amazon は Creators API やデータフィードを使うアプリの販売・再配信・サブライセンスを禁止（参加要件6(b)、L2）。Creators API は承認済みアソシエイト口座と継続的な紹介売上が条件（売上要件の具体値は情報源で食い違う）([keywordrush](https://www.keywordrush.com/blog/amazon-pa-api-associatenoteligible-error-is-there-a-new-10-sales-rule/))。楽天・Yahoo!のAPIはアフィリエイトIDが前提 ([Qiita](https://qiita.com/yuuki-h/items/38f1cf541d211b14eb9c)) |
+| PAYOUT | 円で国内の銀行口座へ自動振込する | **B**（技術面）／**U**（法的構成。金融庁が明示を拒否） | L2 | GMOあおぞらネット銀行は他行宛て1件100円（とくとく会員は99円＋月500円）、同行宛て無料。総合振込は1回9,999件まで、利用料なし。スタンダードAPIは原則無償で総合振込依頼を含むが、法人口座と接続審査が必要で、本番開始まで約3か月かかる ([GMOあおぞら 手数料](https://gmo-aozora.com/business/contents/fee.html); [銀行API接続](https://gmo-aozora.com/business/api-cooperation/)) |
+| CASHBACK | 購入者に還元する | **E**（Amazon、楽天は競合サービス禁止に抵触しうる）／**B**（バリューコマースの承諾、A8 の承認範囲内、Awin の別アカウント、Wildfire） | L2（禁止・承諾規定）、L2（Wildfire は価格ページのみ） | A8 はクリックへのインセンティブを一切認めない。Wildfire は利用者への月次支払まで担うホワイトラベルを提供し、収益分配・初期費用・月額費用がかかる ([Wildfire Pricing](https://www.wildfire-corp.com/pricing))。日本での可否は U。景表法・前払式支払手段の整理が必要 |
 
 ## 店舗別の購入体験: 日本の大手は「リダイレクト止まり」
 
@@ -55,64 +67,68 @@ Amazon アソシエイトは、特別リンクの利用者に金銭・リベー�
 
 | ストア | 最大レベル（日本の購入者） | 技術的な帰属 | ANYLINKが一括受領して分配できるか | 証拠 |
 |---|---|---|---|---|
-| Amazon.co.jp | D（既存会員はB。自動入力拡張でC） | 残る | **不可**（還元禁止、未登録媒体での使用は契約解除のリスク） | L2（米国版）／L1（日本版） |
-| Amazon.co.jp（Rye経由） | 利用不可（Rye は米国配送のみで、Rye 自身のアカウントで注文する） | 残らない／不明 | 不可 | L2 ([Rye API comparison](https://rye.com/docs/api-v2/api-comparison)) |
-| Amazon.co.jp（利用者のログイン済みセッションをエージェントが操作） | 技術的にはA | 不明 | 不可。Amazon 対 Perplexity 訴訟が係属中 ([eWeek](https://www.eweek.com/news/amazon-perplexity-comet-ios-cfaa-ruling/)) | L1 |
-| 楽天市場 | D（ログイン会員はB） | 残る | **不可の可能性が高い**（第三者媒体禁止、支払いはポイント・楽天キャッシュ） | L1〜L2 |
-| Yahoo!ショッピング | D（ログイン会員はB） | 残る（推定） | 原則不可。バリューコマースのポイントサイト承諾を得られれば可 | L2（規約抜粋） |
+| Amazon.co.jp | D（既存会員はB。自動入力拡張でC） | 残る | **不可（確定）**。還元禁止（6(g)）、利用者別の計測禁止（2(b)）、他者の違反は自らの違反とみなす（第12条） | L2（日本版条文） |
+| Amazon.co.jp（Rye経由） | 利用不可とされる（初版は Rye 自身のアカウントで米国配送のみと記載） | 残らない／不明 | 不可 | L1（Rye のドキュメントが移転し、再検証できず） |
+| Amazon.co.jp（利用者のログイン済みセッションをエージェントが操作） | 技術的にはA | 不明 | 不可。参加要件6(k)は他者を代理した注文への関与を禁止。Amazon 対 Perplexity 訴訟が係属中 ([eWeek](https://www.eweek.com/news/amazon-perplexity-comet-ios-cfaa-ruling/)) | L2（条文）／L1（訴訟） |
+| 楽天市場 | D（ログイン会員はB） | 残る | **不可**（本人が管理運営しない媒体は禁止。報酬はポイント・楽天キャッシュが基本） | L2 |
+| Yahoo!ショッピング | D（ログイン会員はB） | 残る（推定） | 条件付き。バリューコマースのネットワークメディア・還元の承諾に加え、広告主の承諾が要る。Yahoo!ショッピングの案件が対象になるかは U | L2（VC条文）／L1（Yahoo!とVCの関係） |
+| バリューコマース・A8 の広告主サイト | D | 残る | **条件付き可**（バリューコマースは第11条・第14条の承諾と広告主の承諾、A8 はファンコミの承認） | L2 |
 | AliExpress | A（ドロップシッピングAPI。ANYLINKが買主）／D（Portals リンク） | API注文に Portals 報酬が付くかは U | Portals の再分配可否は U | L1 |
 | eBay | A（パートナー承認時）／D | 残る | ePN の参加国一覧に日本がなく、対象外の可能性が高い ([ePN Network agreement](https://partnernetwork.ebay.com/page/network-agreement)) | L2 |
 | Walmart | D（日本へ配送しないため転送業者が必要） | 転送注文での扱いは U | Impact 経由で U | L1 |
-| Etsy | D | 残る（Awin経由、推定） | Awin サブネットワーク経由なら B | L1 |
+| Etsy | D | 残る（Awin経由、推定） | Awin サブネットワーク経由なら B（日本の可否は U） | L1 |
 | iHerb | D/B（日本へ配送する） | コードで残る | U | 未調査 |
 | Shopify 加盟店（個別提携） | A/B（加盟店の同意が前提） | Collabs または直接契約なら残る（L3が必要） | 直接契約なら可 | L1。Shopify Collabs のクリエイターは米国・カナダ・英国のみ ([Omnisend](https://www.omnisend.com/blog/shopify-collabs/)) |
-| 海外ブランドサイト | D | ネットワーク経由なら残る | サブネットワーク経由で B | L1〜L2 |
+| 海外ブランドサイト | D | ネットワーク経由なら残る | サブネットワーク経由で B（日本の可否は U） | L2（構造） |
 
-結論として、**購入・ストアのアフィリエイト帰属・紹介者ごとの分配の3つが確実に両立するのは、レベルB/D（ANYLINKのタグ付きリダイレクトと、自社の紹介者台帳）だけ**である。しかも、それが契約上許されるのは、サブネットワークを認める海外ネットワークと、承諾を得た場合のバリューコマースに限られる。共通購入（レベルA）とアフィリエイト成果は、今のところ両立しない。Rye は、統一チェックアウトにアフィリエイト文脈を渡す仕組みを「次に作るべき層」と書いている ([Rye blog](https://rye.com/blog/agentic-commerce-affiliate-commissions))。UCP の帰属オブジェクトの有無も情報源で食い違う ([ceaksan](https://ceaksan.com/en/ucp-universal-commerce-protocol-agentic-commerce); [Siren Affiliates](https://www.sirenaffiliates.com/blog/google-ucp-affiliate-program))。
+結論として、**購入・ストアのアフィリエイト帰属・紹介者ごとの分配の3つが確実に両立するのは、レベルB/D（ANYLINKのタグ付きリダイレクトと、自社の紹介者台帳）だけ**である。それが契約上許される見込みがあるのは、承諾を得た場合のバリューコマースと A8、およびサブネットワークを認める海外ネットワークに限られる。共通購入（レベルA）とアフィリエイト成果は、今のところ両立しない。Rye は、統一チェックアウトにアフィリエイト文脈を渡す仕組みを「次に作るべき層」と書いていた（初版時点。再検証できず）([Rye blog](https://rye.com/blog/agentic-commerce-affiliate-commissions))。UCP の帰属オブジェクトの有無も、情報源で食い違う ([ceaksan](https://ceaksan.com/en/ucp-universal-commerce-protocol-agentic-commerce); [Siren Affiliates](https://www.sirenaffiliates.com/blog/google-ucp-affiliate-program))。
 
-## 取引シナリオ: 未解決のまま残るステップ
+## 取引シナリオ: 国内承諾ルートだけが開始条件まで届く
 
 以下の各シナリオでは、登録→購入→紹介→販売→報酬受取の流れに沿って、関与する会社、契約、お金と手数料の流れ、未解決のステップを示す。金額例は、報酬総額100円あたりの配分（推定）である。
 
-**(1) 日本の利用者が紹介した Amazon 商品を、第三者が購入する。** 利用者Uは ANYLINK に登録し、Amazon の商品URLを貼る。ANYLINK は自社の Amazon アソシエイトタグ（1アカウント）を付けたリンクを発行し、Uはそれを自分のXに投稿する。第三者Bがクリックし、Amazon.co.jp で自分のアカウントで購入する（レベルD、既存会員ならB）。Amazon は「180日以内に出荷・支払い完了」の適格販売について、紹介料をANYLINKに支払う ([ネットショップ担当者フォーラム](https://netshop.impress.co.jp/n/2026/04/16/15928))。ANYLINK は80円をUへ払う。**未解決:** 第1に、Uの X アカウントは ANYLINK のアソシエイト登録サイトではなく、未登録媒体での使用にあたる。第2に、紹介料の80％を第三者Uに渡すことは、サブアフィリエイトとして Amazon の構造にない。第3に、1つの親タグに全利用者の不正（自己購入、クッキースタッフィング）が集まるため、1人の違反で全員分の報酬が凍結されうる。Amazon との別途書面契約という例外は、第三者の説明で未検証である ([cusenware](https://cusenware.com/blog/amazon-approval-cashback-playbook/))。**結論: 現状は不可。** 代替は、Uが自分のアソシエイトIDを ANYLINK に登録し、Uのタグでリンクを発行する方式（後述の代替A）。この場合、報酬はAmazonからUへ直接100％支払われ、ANYLINK は資金を通さない。もう1つの限定的な経路として、Impact 上の Amazon 出品者案件（SharedID で計測。1リンク10クリック以上でデータが表示される）もある ([Impact Sub ID & Shared ID](https://help.impact.com/partner/what-would-you-like-to-learn-about/platform-features/tracking/tracking-links/link-parameters/sub-id-and-shared-id-parameters-explained-for-partners))。ただし対象は「Amazon全商品」ではなく、その案件を出している出品者に限られる。
+**(1) 日本の利用者が紹介した Amazon 商品を、第三者が購入する。** 利用者Uは ANYLINK に登録し、Amazon の商品URLを貼る。ANYLINK は自社の Amazon アソシエイトタグ（1アカウント）を付けたリンクを発行し、Uはそれを自分のXに投稿する。第三者Bがクリックし、Amazon.co.jp で自分のアカウントで購入する（レベルD、既存会員ならB）。**規約上の結論は、3点で確定的に不可である。** 第1に、特別リンクは「乙のサイトから直接アクセス」されなければならず、UのXアカウントは ANYLINK のサイトではない（参加要件2(b)）。第2に、Uに80円を払うことは「いかなる個人…に対しても、対価、報酬またはインセンティブ…を提供しない」に反する（6(g)）。第3に、UごとにサブタグやIDを分けて成果を計測すること自体が「特定エンドユーザと関連付けること」に当たり、禁止される（2(b)）([アソシエイト・プログラム・ポリシー](https://affiliate.amazon.co.jp/help/operating/policies))。さらに、運営規約第12条によって、Uの違反は ANYLINK の違反とみなされる。初版で触れた「Amazon との別途書面契約」という例外は、規約中に手掛かりがない。Impact 上の Amazon 出品者案件も、ヘルプで「Amazon のガイドラインにより、個々の利用者に紐づく SharedID を使わない」よう求めており、利用者別の分配には使えない ([Impact Sub ID & Shared ID](https://help.impact.com/partner/what-would-you-like-to-learn-about/platform-features/tracking/tracking-links/link-parameters/sub-id-and-shared-id-parameters-explained-for-partners))。**結論: 不可。** 代替は、Uが自分のアソシエイトIDを ANYLINK に登録し、Uのタグでリンクを発行する方式（後述の代替A）である。この場合、Amazon は各暦月末から約60日以内に、Uへ直接100％を支払う（振込は5,000円以上）([Amazonアソシエイト 運営規約](https://affiliate.amazon.co.jp/help/operating/agreement))。ただし、ANYLINK 上のショップページを、Uの「サイト」として Amazon の申込フォームに登録できるかは未確認である（参加要件1）。
 
-**(2) 楽天市場の商品。** 流れは(1)と同じで、楽天アフィリエイトの ANYLINK 親IDを使う。料率は2〜4％ ([楽天アフィリエイト 料率改定告知](https://affiliate.rakuten.co.jp/revision/20210128.html))。**未解決:** 第三者媒体への書き込みが禁止とされること（解説ベース、条文は未取得）。報酬が楽天ポイント・楽天キャッシュで支払われるため、円の現金を一括受領して80％を振り込む原資にならないこと。楽天ROOM が同じ層を無料・自社ECで囲い込んでいること。Rakuten Advertising（LinkShare Japan）は日本拠点の事業体・日本の銀行口座・日本語サイトがあれば参加できる ([About the Japan Network](https://pubhelp.rakutenmarketing.com/hc/en-us/articles/201615983-About-the-Japan-Network))。ただし、楽天市場の商品がそこで扱えるか、サブネットワーク運用ができるかは未確認で、グローバル規約は第三者サイトでの掲載を禁止できる権利を留保している ([Publisher Membership Agreement](https://rakutenadvertising.com/legal-notices/publisher-membership-agreement/))。**結論: 現状は不可。** 代替は、利用者が自分の楽天アフィリエイトIDを持ち込む方式。
+**(2) 楽天市場の商品。** 流れは(1)と同じで、楽天アフィリエイトの ANYLINK 親IDを使う。料率は2〜4％ ([楽天アフィリエイト 料率改定告知](https://affiliate.rakuten.co.jp/revision/20210128.html))。**規約上の結論は不可である。** ガイドラインは「パートナー様本人が管理運営を行っていないウェブサイト、SNS」と「パートナー登録…いただいてないサイト」への掲載を禁じ、「1つのサイトを2つ以上の楽天アフィリエイトアカウントで運用すること」も原則禁止している。報酬の現金振込は、3か月連続で月3,001円以上を受け取っている場合に限られる。同一ユーザーからの購入による報酬は、1ユーザーあたり月3,000円が上限である ([楽天アフィリエイト ガイドライン](https://affiliate.rakuten.co.jp/guideline/rule/))。還元を直接禁じる条文はないが、楽天グループと競合するサービスの提供は禁止されており、キャッシュバック型は抵触しうる。楽天ROOM も、同じ層を無料かつ自社ECの中で囲い込んでいる。例外の余地は法人用規約にあるが、本文は未取得である。BYO-ID の場合、ガイドラインは認定SNS（Instagram、X、YouTube、楽天ROOM、TikTok など）と、note・Amebaブログ等のブログサービスを本人運営の範囲で認めている。ANYLINK のショップページがこれに準じて扱われるかは未確認である。**結論: 不可。** 代替は、利用者が自分の楽天アフィリエイトIDを持ち込む方式。
 
-**(3) 海外ブランドサイト。** ANYLINK は Awin（または Admitad・Impact）とサブネットワーク契約を結ぶ。Uが海外ブランドの商品URLを貼ると、ANYLINK は API でディープリンクを生成し、SubID にUのIDを入れる。購入者Bはブランドサイトで購入する（レベルD）。ブランドがネットワークに報酬を払い、ネットワークは手数料を差し引いて ANYLINK に米ドル等で支払う（Skimlinks の場合は入金まで約90日 ([danielproctor](https://danielproctor.com/skimlinks-affiliate-network-review/))）。ANYLINK は円に替えてUへ80％を払う。**未解決:** 日本法人の契約可否。そのブランドが日本向け配送の購入に報酬を払うか。80％再分配と ANYLINK の手数料設定の可否。ネットワーク側の取り分（非公開）。Awin の義務（サブパブリッシャーIDとURLの開示、禁止URLリスト対応）を満たす運用体制。**結論: 契約次第（B）。L3 の取得が開始条件。**
+**(2b) バリューコマース・A8 の広告主の商品（国内承諾ルート、本報告の第一経路）。** ANYLINK はバリューコマース（NAINS AFFILIATE）にアフィリエイトサイト運営者として登録し、第11条に基づいて、ANYLINK の利用者のSNS・ブログ・ショップを「ネットワークメディア」とする承諾を申請し、所定の誓約書を出す。第14条に基づいて、報酬を原資とする利用者への利益付与の承諾も申請する。利用者のSNSなど第三者が運営するメディアへの掲載には、広告主ごとの事前承諾も取る。承諾が下りれば、Uが対象広告主の商品URLを貼ると、ANYLINK は自社IDのリンクにUの識別子を付けて発行する。購入者Bは広告主のサイトで購入する（レベルD）。バリューコマースは月末で計算し、翌々月15日に ANYLINK の口座へ報酬を支払う（1,000円未満は繰越。口座名義は契約者名と一致が必要）([NAINS AFFILIATE 利用規約](https://www.valuecommerce.ne.jp/st_affiliate/terms.html))。ANYLINK は、受け取った報酬の80％を GMOあおぞらネット銀行の総合振込でUへ払う。中間業者を挟まず、両替も要らないため、ANYLINK の取り分は20％のまま残る（消費税の影響は後述）。A8 も同様に、ファンコミの承認を得て第三者媒体とインセンティブの範囲を決める。A8 の支払いは毎月末締め翌々月15日払いで、振込手数料はメディアの負担である ([A8.net メディア会員利用規約](https://www.a8.net/compliance/media-userpolicy.php))。**未解決:** 承諾の可否、条件、審査基準（誓約書の様式は未入手）。広告主ごとの承諾がどれだけ取れるか。Yahoo!ショッピングの案件が含まれるか。毎月のネットワークメディアのリスト提出と、利用者の違反に対する連帯責任を回せる運用体制。A8 の「成果条件の公開の禁止」に抵触しない UI（料率や広告主名を利用者に一覧表示しない設計）。資金フローの法的評価（後述）。**結論: 承諾次第（B）。L3 の取得が開始条件で、国内で唯一、原構想の「ASP登録不要・80％還元」を正面から実現できる経路である。**
 
-**(8) SNS利用者が商品URLを貼ってリンクにする。** URLのドメインからストアを判定する。サブネットワーク契約先に広告主がいればディープリンクとSubIDを付けて発行し、いなければ素のリンクのまま（報酬なし）と表示する。商品名・画像の取得は、公式APIがあればその表示・更新ルールに従い、なければ事実情報（名称・価格）だけを保存し、画像はリンク表示にとどめる ([弁護士ドットコム](https://article-archives.bengo4.com/detail/1041514/))。**未解決:** Amazon と楽天のURLは(1)(2)と同じ理由で親IDでは扱えない。Amazon の商品データ（Creators API）は ANYLINK 自身の継続的な紹介売上が条件のため、親アカウントを使わない構成ではAPIも使えないという「鶏と卵」の問題がある。**結論: 海外の契約広告主ならB、日本の大手ECなら利用者自身のIDでのみ可。**
+**(3) 海外ブランドサイト。** ANYLINK は Admitad（または Awin・Impact）とサブネットワーク契約を結ぶ。Uが海外ブランドの商品URLを貼ると、ANYLINK は API でディープリンクを生成し、Uの識別子を付ける。Admitad では利用者ごとに Ad Space を API で登録し、Awin では clickref に利用者IDを、extr に掲載元ページのURLを入れる。購入者Bはブランドサイトで購入する（レベルD）。ブランドがネットワークに報酬を払い、ネットワークは手数料を差し引いて ANYLINK に外貨で支払う。Admitad は出金申請から最大45営業日以内に支払う。Awin は月2回、最低20ドル相当から10通貨で支払い、日本円はない（Payoneer 経由で現地通貨の受取は可能）([Awin payment thresholds](https://success.awin.com/s/article/What-are-the-payment-thresholds?language=en_US); [Awin International Payment FAQs](https://success.awin.com/s/article/International-Payment-Method-FAQs?language=en_US))。ANYLINK は円に替えてUへ80％を払う。**未解決:** 日本法人の契約可否（Admitad は UAE 法上のライセンス・許可を登録要件とする）。サブパブリッシャーの違反がサブネットワーク自身の違反とみなされる責任（Admitad 4.2、Awin は24時間以内の応答・48時間以内の解決）。Admitad の違約金（第5条違反1件あたり 50,000 AED）と、契約終了後6か月の広告主との直接取引の禁止。そのブランドが日本向け配送の購入に報酬を払うか。ネットワーク側の取り分（非公開）。**結論: 契約次第（B）だが、日本での可否が U のため、国内承諾ルートより後ろに置く。**
 
-**(10)〜(11) 利用者Sが自分のデジタル商品を売り、別の利用者Rが紹介する。** S は Stripe Connect の連結アカウント（Express）として登録する。売主はSで、ANYLINK はプラットフォームである。R は紹介リンクを発行し、購入者Bはそのリンクから決済する（ANYLINK内で完結するレベルA）。Stripe が代金を受け取り、Stripe の手数料（日本のカード手数料は3.6％とされる ([doany.ai](https://doany.ai/tools/stripe-fee-calculator/japan))）、ANYLINK のプラットフォーム手数料、S が設定した紹介料（R分）を差し引いて、S と R の連結アカウントへ振り分ける。**未解決:** 日本の円建て Connect 料金表（米ドル版は月間アクティブアカウント1件あたり$2＋払出額の0.25％＋払出1件$0.25）([Stripe Pricing](https://stripe.com/pricing))。個人事業者の Express の可否。1つの決済を売主と紹介者の2者へ分ける構成が Stripe 日本の規約で許されるか。特商法表示（Sに表記を求める）と最終確認画面。デジタル商品の場合に Paddle など MoR（販売責任者）型を使うかどうか。資金は Stripe が保持するため、ANYLINK の資金移動業リスクは下がる見込みである（法務ノートの推論。弁護士確認事項）。**結論: B/C。全機能の中で最も ANYLINK が管理しやすい取引である。**
+**(8) SNS利用者が商品URLを貼ってリンクにする。** URLのドメインからストアを判定する。承諾を得たバリューコマース・A8 の広告主、または契約先のサブネットワークの広告主であれば、ディープリンクと利用者の識別子を付けて発行する。そうでなければ素のリンクのまま（報酬なし）と表示する。Amazon・楽天のURLは、利用者自身のIDがあればそのIDで発行する。商品名・画像の取得は、公式APIがあればその表示・更新ルールに従い、なければ事実情報（名称・価格）だけを保存し、画像はリンク表示にとどめる ([弁護士ドットコム](https://article-archives.bengo4.com/detail/1041514/))。**未解決:** Amazon の商品データ（Creators API）は ANYLINK 自身の継続的な紹介売上が条件のため、親アカウントを使わない構成ではAPIも使えないという「鶏と卵」の問題がある。A8 案件で、料率や成果条件をどこまで利用者に表示できるか。**結論: 承諾・契約済みの広告主ならB、Amazon・楽天は利用者自身のIDでのみ可。**
 
-**(12) 海外の報酬を円で受け取る。** ネットワークは米ドルを Wise Business の口座（現地通貨の受取口座情報）へ支払う。ANYLINK はまとめて円に両替し（両替コストは約0.31％の実測から0.6〜0.75％＋約80円の推定まで幅がある ([note](https://note.com/tenpa_freedom/n/na6630764ae66?hl=en); [Japan Handbook](https://japanhandbook.com/wise-vs-paypal-for-freelance-invoices-in-japan-true-cost-per-%C2%A5100000-received/))）、自社の国内口座へ送金する。そこから GMOあおぞらネット銀行の総合振込でUへ払う（他行宛て1件100円、同行宛て無料）。PayPal は、日本の個人アカウントが前払式支払手段として発行されていて銀行へ出金できないため、払い出し手段に向かない ([PayPal User Agreement JP](https://www.paypalobjects.com/marketing/ua/pdf/JP/en/ua-011325.pdf?locale.x=en_JP))。**未解決:** 為替換算日の規約上の定義（為替リスクを誰が負うか）。国外ネットワークからの報酬の消費税区分（輸出免税かどうか）。1回3,000万円相当を超える受取の外為法報告（初期は該当しない見込み）。GMOあおぞらの法人API契約条件と手数料。
+**(10)〜(11) 利用者Sが自分のデジタル商品を売り、別の利用者Rが紹介する。** S は Stripe Connect の連結アカウントとして登録する。日本のプラットフォームは、Express・Custom・Standard のいずれも作れ、個人（individual）も対象になる ([Stripe: Express accounts](https://docs.stripe.com/connect/express-accounts))。売主はSで、ANYLINK はプラットフォームである。R は紹介リンクを発行し、購入者Bはそのリンクから決済する（ANYLINK内で完結するレベルA）。Stripe は代金を受け取り、カード手数料3.6％を差し引く ([Stripe 日本の料金](https://stripe.com/jp/pricing))。ANYLINK は separate charges and transfers で、同じ決済を原資にSとRへ分けて送金する。日本はこの方式の対応地域に含まれるが、プラットフォームと連結アカウントは同じ地域に限られる ([Stripe: separate charges and transfers](https://docs.stripe.com/connect/separate-charges-and-transfers))。ANYLINK が料金を管理する方式では、有効アカウント1件あたり月200円、入金ごとに0.25％＋250円がかかる。Stripe が料金を管理する方式なら、プラットフォーム側のこれらの手数料はかからない ([Stripe Connect 料金体系](https://stripe.com/jp/connect/pricing))。**確認できた制約:** 日本では受取専用の規約（recipient service agreement）が使えず、各利用者が Stripe の連結アカウント規約（full）に直接同意する ([Stripe: service agreement types](https://docs.stripe.com/connect/service-agreement-types))。個人には生年月日、漢字とかなの氏名・住所、電話、メール、本人確認書類、銀行口座が求められる。separate charges and transfers では、返金・チャージバック・負残高の責任をプラットフォームが負う前提になる。Stripe の禁止業種（2026年9月22日更新）には「コミッションや勧誘に応じた販売を行うマルチ商法サービス」「オンライントラフィックまたはエンゲージメントの販売」「ピアツーピアの送金」が並び、日本では「Stripe Connect 外での C2C サービス」と特商法表記のないビジネスも禁止されている ([Stripe 禁止業種および制限付き業種](https://stripe.com/jp/legal/restricted-businesses))。このため、**紹介報酬は1段に限る**（紹介者の紹介者には払わない）。**未解決:** デジタル商品で Paddle など MoR（販売責任者）型を併用するかどうか。特商法表示（Sに表記を求める）と最終確認画面。**結論: B。全機能の中で最も ANYLINK が管理しやすく、規約上の条件も最も明確な取引である。**
 
-**(13) 返品・取消（リバーサル）。** Amazon はキャンセルや未払いを適格販売から除く。ネットワークも承認前の否認や承認後のリバーサルがある（物販の否認率は5〜15％という推定）。設計の原則は、ASPからの入金で確定した分だけを利用者の「確定報酬」とし、それ以前は「発生（未確定）」と表示することである。確定後に取り消された場合は、将来の報酬と相殺する。**未解決:** ネットワークの取消データを利用者単位のSubIDまで紐づけられるか（全社未確認）。フリーランス法の「給付受領から60日以内の支払」と、ASPの2〜3か月の入金サイクルとの衝突 ([公取委 フリーランス法 Q&A](https://www.jftc.go.jp/fllaw_limited/fllaw_qa.html))。報酬の発生日を「ASPでの成果確定日」と定義する案、または再委託の例外（4条3項）を使えるかは、弁護士確認事項である。
+**(12) 報酬を円で受け取り、払い出す。** 国内承諾ルートでは、バリューコマース・A8 から円で入金されるため、両替は要らない。ANYLINK は GMOあおぞらネット銀行の法人口座から総合振込でUへ払う。総合振込は1回最大9,999件、別途の利用料はなく、当日11:59が締め、限度額は法人単位で0〜5億円である ([GMOあおぞら 総合振込](https://gmo-aozora.com/business/service/bundle.html))。他行宛ての手数料は2026年8月17日から1件100円で ([GMOあおぞら お知らせ 2026-08-17](https://gmo-aozora.com/news/2026/20260817-02.html))、とくとく会員なら99円（別途月500円）、同行宛ては無料である。給与振込の90円は給与・賞与用のため、紹介報酬の支払いには使えない前提で計算する。Stripe で同じ支払いをすると、5,000円を1回払うごとに約462.5円（約9.3％）かかり、銀行の4倍以上になる。Stripe には、Stripe 以外の収入を残高に入れて送金する top-ups が日本で一般提供されているが ([Stripe: top-ups](https://docs.stripe.com/connect/top-ups))、少額の報酬分配には割高である。海外ネットワークの報酬は、Wise Business などで外貨を受け取って円に替える（両替コストは約0.31％の実測から0.6〜0.75％＋約80円の推定まで幅がある ([note](https://note.com/tenpa_freedom/n/na6630764ae66?hl=en); [Japan Handbook](https://japanhandbook.com/wise-vs-paypal-for-freelance-invoices-in-japan-true-cost-per-%C2%A5100000-received/))）。**海外の利用者への支払いはできない。** Stripe のクロスボーダー入金は米国・英国・EEA・カナダ・スイスのプラットフォームに限られ ([Stripe: cross-border payouts](https://docs.stripe.com/connect/cross-border-payouts))、Global Payouts の送金元も米国と英国だけである ([Stripe: Global Payouts](https://docs.stripe.com/global-payouts))。2026年4月22日の更新は、日本の銀行口座を「受取先」に加えたもので、日本から送る手段ではない ([Stripe changelog](https://docs.stripe.com/changelog/dahlia/2026-04-22/cross-border-payouts-new-countries))。PayPal は、日本の個人アカウントが前払式支払手段として発行されていて銀行へ出金できないため、払い出し手段に向かない ([PayPal User Agreement JP](https://www.paypalobjects.com/marketing/ua/pdf/JP/en/ua-011325.pdf?locale.x=en_JP))。**未解決:** 銀行APIの接続審査（本番開始まで約3か月）を通過できるか。それまでは総合振込のCSVアップロードで運用する。国外ネットワークからの報酬の消費税区分。
 
-## 構成案: 最少契約、低予算ソロ、代替4案
+**(13) 返品・取消（リバーサル）。** Amazon はキャンセルや未払いを適格販売から除く。ネットワークも承認前の否認や承認後のリバーサルがある（物販の否認率は5〜15％という推定）。設計の原則は、ASPからの入金で確定した分だけを利用者の「確定報酬」とし、それ以前は「発生（未確定）」と表示することである。確定後に取り消された場合は、将来の報酬と相殺する。**未解決:** ネットワークの取消データを、利用者単位の識別子まで紐づけられるか（全社未確認）。フリーランス法の「給付受領から60日以内の支払」と、バリューコマース・A8 の翌々月15日払いとの衝突 ([公取委 フリーランス法 Q&A](https://www.jftc.go.jp/fllaw_limited/fllaw_qa.html))。報酬の発生日を「ASPでの成果確定日」と定義する案、または再委託の例外（4条3項）を使えるかは、弁護士確認事項である。
 
-### 最少契約構成（3社、販売を含めると4社）
+## 構成案: 最少契約は国内2社、海外は後回し
 
-アフィリエイトの中核ループ（登録→リンク発行→紹介→報酬受取）を最も少ない契約数で回す構成である。(1) 海外サブネットワーク1社（第一候補 Admitad。sub-ad space を API で個別に接続でき、違反した sub-ad space だけを停止できるため、1人の違反で全員が止まるリスクを局所化できる ([Admitad blog](https://www.admitad.com/blog/admitad-launches-subnetworks-with-ad-spaces/))。次点は Awin）。(2) Wise Business（外貨受取と円への両替）。(3) GMOあおぞらネット銀行の法人口座（総合振込）。SELL まで含めるなら (4) Stripe を加える。**動くもの:** 契約先の海外広告主の商品リンク、利用者別の報酬台帳、円での払い出し、自分の商品の販売。**動かないもの:** Amazon・楽天・Yahoo!の報酬、共通購入画面、日本の大手ECの商品データの自動取得。日本の利用者が日本で買う商品の大半が対象外になるため、単独では価値提案が弱い。
+### 最少契約構成（2社。A8 を加えて3社、販売を含めて4社）
+
+アフィリエイトの中核ループ（登録→リンク発行→紹介→報酬受取）を、最も少ない契約数で回す構成である。初版では海外サブネットワーク・Wise・国内銀行の3社としたが、国内承諾ルートが規約上確認できたため、**(1) バリューコマース（NAINS AFFILIATE。第11条のネットワークメディア承諾と第14条の報酬還元承諾）と、(2) GMOあおぞらネット銀行の法人口座（総合振込）の2社**に改める。円で受け取り円で払うため、外貨口座も両替も要らない。広告主の幅を広げるなら (3) A8.net（ファンコミの承認）を、販売まで含めるなら (4) Stripe を加える。**動くもの:** 承諾を得たバリューコマース広告主の商品リンク、利用者別の報酬台帳、円での払い出し、利用者が各ASPに登録しなくてよい体験。**動かないもの:** Amazon・楽天の報酬、共通購入画面、日本の大手ECの商品データの自動取得。Yahoo!ショッピングの案件が対象になるかは承諾次第である。**条件:** 承諾（L3）が得られなければ、この構成自体が成立しない。違反した利用者の分まで ANYLINK が責任を負い、毎月のリスト提出も続くため、利用者の事前審査と投稿監視の体制が前提になる。
 
 ### 低予算ソロ構成（推奨の初期形）
 
-最少契約構成から外貨の流れを外し、資金を通さない機能を前面に出す。(1) 利用者が自分の Amazon・楽天・A8・バリューコマースのIDを登録し、ANYLINK はそのIDでリンクを発行し、ショップページとクリック分析を提供する（報酬はストアから利用者へ直接100％）。(2) Stripe Connect で自分の商品の販売と紹介報酬を扱う。(3) 払い出しは Stripe に任せる。契約先は Stripe とホスティング事業者だけで、資金決済法やASP規約との衝突は最小になる。**動くもの:** Amazon・楽天・Yahoo!を含む全ストアのリンク管理と個人ショップ、自分の商品の販売、紹介報酬。**動かないもの:** 「ASP登録不要」という原構想の目玉。運営者の収益は20％の取り分ではなく、月額課金（例: 有料プラン）か販売手数料になる。
+承諾を待つ間に、資金を通さない機能から始める。(1) 利用者が自分の Amazon・楽天・A8・バリューコマースのIDを登録し、ANYLINK はそのIDでリンクを発行し、ショップページとクリック分析を提供する（報酬はストアから利用者へ直接100％）。(2) Stripe Connect で、自分の商品の販売と1段の紹介報酬を扱う。(3) 払い出しは Stripe に任せる。契約先は Stripe とホスティング事業者だけで、資金決済法やASP規約との衝突は最小になる。**動くもの:** Amazon・楽天・Yahoo!を含む全ストアのリンク管理と個人ショップ、自分の商品の販売、紹介報酬。**動かないもの:** 「ASP登録不要」という原構想の目玉。運営者の収益は20％の取り分ではなく、月額課金か販売手数料になる。承諾が届いた時点で、最少契約構成を上に重ねる。
 
 ### 代替案
 
 | 案 | 契約先 | 動くもの | 動かないもの・リスク |
 |---|---|---|---|
-| **A. 自分のIDを持ち込むリンク管理（BYO-ID）** | なし（利用者が各ASPと契約）。課金はStripe | Amazon・楽天・Yahoo!・A8を含む全ストア。規約の衝突なし。資金を預からない | 利用者は各ASPの審査を通る必要がある（Amazonは初回180日以内に3件の売上が必要とされる ([Amazon Associates Application Review](https://affiliate-program.amazon.com/help/topic/t21/))）。収益は月額課金頼み |
-| **B. Admitad または Awin のサブネットワーク** | 海外ネットワーク1〜2社、Wise、国内銀行 | 「ASP登録不要・80％還元」を海外広告主で実現できる | 日本の大手EC不可。日本法人の可否は未確認。ネットワークの取り分が加わり、実質取り分は20％を下回る |
-| **C. バリューコマース承諾によるポイントサイト型** | バリューコマース（ポイントサイト区分の承諾）、国内銀行 | Yahoo!ショッピングと VC 広告主で、会員への還元を規約上正面から実施できる唯一の国内ルート | 承諾条件は未取得。Amazon・楽天は含まれない。景表法・前払式支払手段の整理が必須 |
-| **D. Stripe Connect による自分の商品の販売＋紹介** | Stripe（場合によりPaddle等のMoR） | 利用者の商品を別の利用者が紹介し、紹介料が自動で分配される。ANYLINKが条件を決められる | 物販在庫は扱わない。日本の Connect の料金と個人の利用可否が未確認 |
-| **E. Skimlinks／Wildfire のホワイトラベル** | Skimlinks または Wildfire | 自動リンク変換、キャッシュバックの基盤 | Skimlinks は25％を差し引くため、80％還元を守ると ANYLINK の実質取り分は約15％ ([Refersion FAQ](https://support.refersion.com/en/articles/2039261-faq-about-skimlinks))。Wildfire は初期費用・月額費用が個別見積で、日本での可否は未確認 ([Wildfire Pricing](https://www.wildfire-corp.com/pricing)) |
+| **A. 自分のIDを持ち込むリンク管理（BYO-ID）** | なし（利用者が各ASPと契約）。課金はStripe | Amazon・楽天・Yahoo!・A8を含む全ストア。資金を預からない | 利用者は各ASPの審査を通る必要がある（Amazonは初回180日以内に3件の売上が必要とされる ([Amazon Associates Application Review](https://affiliate-program.amazon.com/help/topic/t21/))）。ANYLINK 上のページを利用者自身の「サイト」として登録できるかは未確認。収益は月額課金頼み |
+| **B. 国内ASPの承諾ルート（バリューコマース＋A8）** | バリューコマース、A8.net、国内銀行 | 「ASP登録不要・80％還元」を国内の広告主で実現できる唯一の経路。円で完結し、中間業者の控除がない | 承諾条件と審査基準は未取得。広告主ごとの承諾も要る。利用者の違反に連帯責任を負う。A8 では料率・成果条件の表示に制約がある。Amazon・楽天は含まれない |
+| **C. Admitad または Awin のサブネットワーク** | 海外ネットワーク1〜2社、Wise、国内銀行 | 海外広告主で「ASP登録不要・80％還元」 | 日本法人の可否は未確認。Admitad は UAE 法人・UAE 法準拠で、違反1件 50,000 AED の違約金がある。Awin は円建てなし、インセンティブ型は別アカウントが必要。ネットワークの取り分が加わる |
+| **D. Stripe Connect による自分の商品の販売＋紹介** | Stripe（場合によりPaddle等のMoR） | 利用者の商品を別の利用者が紹介し、紹介料が自動で分配される（国内同士） | 紹介は1段に限る。全利用者に本人確認書類が要る。負残高の責任はプラットフォームが負う。海外の利用者には払えない |
+| **E. Skimlinks／Wildfire のホワイトラベル** | Skimlinks または Wildfire | 自動リンク変換、キャッシュバックの基盤 | Skimlinks の標準規約は、自社が管理しない媒体での利用とインセンティブ付きトラフィックを禁止（プラットフォーム向けの個別契約は未確認）。分配率25％は第三者情報のまま ([Refersion FAQ](https://support.refersion.com/en/articles/2039261-faq-about-skimlinks))。Wildfire は利用者への月次支払まで担うが、規約は未取得で日本での可否も未確認 |
+| **F. LinkApprove への参加** | LinkApprove LLC | — | 自分が保有する媒体に限る。参加すれば多重サブネットワーク構造になり、Awin・Admitad の禁止と衝突する。上流ネットワーク名を開示しない。支払いは USD・GBP・EUR（USDT・Bitcoin を含む）。**不適** |
 
-**推奨の PIVOT 構造**は、A（全ストアのリンク管理と個人ショップ）＋D（自分の商品の販売と紹介）を土台にし、B（海外ブランドの80％還元）を L3 取得後に追加し、C は国内還元の唯一のルートとしてバリューコマースへの打診結果を見て判断する、という段階構成である。この構成でも、利用者にとっての価値（1か所で全部のリンクとショップを管理し、自分の商品も売れて、円で受け取れる）は残る。失われるのは、「Amazonや楽天の報酬までASP登録なしで受け取れる」という一点である。
+**推奨の PIVOT 構造**は、A（全ストアのリンク管理と個人ショップ）＋D（自分の商品の販売と1段の紹介）を土台にし、B（バリューコマース・A8 の承諾による国内80％還元）を L3 と弁護士意見の取得後に追加する、という段階構成である。C（海外サブネットワーク）は、日本法人の可否が書面で確認できた後に検討する。E と F は採用しない。この構成でも、利用者にとっての価値（1か所で全部のリンクとショップを管理し、自分の商品も売れて、一部の国内広告主では登録不要で報酬を受け取れる）は残る。失われるのは、「Amazon や楽天の報酬まで、ASP登録なしで受け取れる」という一点である。
 
 ## 採算: 20％取り分の基準ケースは年480円／人、損益分岐は約2.5万人
 
-以下はすべて**推定**である。前提は、ブレンド料率（悲観2％／基準3％／楽観5％）、月1回以上投稿する登録者の比率（10／20／30％）、投稿者1人あたりの月間確定報酬（500／1,000／2,500円）。出典は、サイト運営者の52.5％が月1,000円未満とする JAO 調査 ([JAO survey2025](https://www.japan-affiliate.org/news/survey2025/)) と、楽天ROOM初心者の月461〜2,050円という体験談 ([リベシティ](https://library.libecity.com/articles/01JN2HFE93FK9VJ8QZY7ZWQ3P2)) である。国内のアフィリエイト市場は2025年度見込みで4,598億円（前年度比5.0％増）([矢野経済研究所](https://www.yano.co.jp/press-release/show/press_id/4056))。取り分1億円は市場の約0.02％にすぎず、市場規模は制約にならない。制約は集客と契約である。
+以下はすべて**推定**である。前提は、ブレンド料率（悲観2％／基準3％／楽観5％）、月1回以上投稿する登録者の比率（10／20／30％）、投稿者1人あたりの月間確定報酬（500／1,000／2,500円）。出典は、サイト運営者の52.5％が月1,000円未満とする JAO 調査 ([JAO survey2025](https://www.japan-affiliate.org/news/survey2025/)) と、楽天ROOM初心者の月461〜2,050円という体験談 ([リベシティ](https://library.libecity.com/articles/01JN2HFE93FK9VJ8QZY7ZWQ3P2)) である。国内のアフィリエイト市場は、**2024年度が4,379億円（前年度比106.5％）、2025年度が4,598億円（同105.0％、見込み）で、2029年度には約5,883億円（年平均成長率約6％台）に達すると予測されている** ([矢野経済研究所 No.4056](https://www.yano.co.jp/press-release/show/press_id/4056))。2025年3月の前回発表は、2024年度を4,382億円、2028年度を5,835億円（年平均成長率7.2％）としていたため、成長見通しはやや下方修正された ([矢野経済研究所 No.3746](https://www.yano.co.jp/press-release/show/press_id/3746))。この市場規模には、成果報酬額に加えて手数料と諸費用も含まれる。取り分1億円は市場の約0.02％にすぎず、市場規模は制約にならない。制約は集客と契約である。
 
 | 登録者数 | 報酬総額 悲観／基準／楽観（年） | ANYLINK取り分20％ 悲観／基準／楽観 | 中間業者を挟む場合の基準（総額×15％） |
 |---|---|---|---|
@@ -125,111 +141,128 @@ Amazon アソシエイトは、特別リンクの利用者に金銭・リベー�
 
 **1億円の3つの目標**（推定）は次のとおり。(a) **年商1億円**を報酬総額で計上する場合（総額表示）、報酬総額1億円、GMV 20〜50億円、基準で約4.2万人が必要になる。ただし ANYLINK は代理人的な立場なので、会計上は取り分だけを売上とする純額計上になる可能性が高い（税理士確認事項）。その場合の年商1億円は(b)と同じになる。(b) **取り分1億円**には、報酬総額5億円、GMV 100〜250億円、登録者が悲観で約83万人、基準で約21万人、楽観で約5.6万人必要である。中間業者を挟んで実質15％になると、基準で約28万人に増える。(c) **営業利益1億円**には、費用を年3,000万〜1億円と置くと取り分1.3〜2億円が要る。報酬総額は6.5〜10億円、GMVは130〜500億円、基準で約27〜42万人となる。**損益分岐**（ソロ。年1,200万円＝創業者2,000時間×5,000円＋インフラ等200万円）には、基準で約2.5万人、悲観で10万人、楽観で約6,700人が必要である。
 
-利益をさらに削る要因が2つある。1つ目は**中間業者による取り分の二重控除**である。Skimlinks を経由すると、総額100のうち Skimlinks が25を取り、残り75の80％（60）が利用者、ANYLINK は15になる。利用者に「総額の80％」を約束した場合、ANYLINK の受取は75なので、80を払うと赤字になる。還元率は「ANYLINKの受取額の80％」と定義しなければならない。2つ目は**消費税の負担**（推定、税理士確認事項）である。インボイス未登録の個人への報酬は、2026年10月1日以降、仕入税額控除が70％に制限されるとする解説が多い ([freee](https://support.freee.co.jp/hc/ja/articles/22921113014425))。国内の報酬が税込みだとすると、利用者への支払い80に含まれる消費税相当（約7.3）の30％、つまり総額100あたり約2.2が控除できない。20％の取り分は実質約17.8％になる。
+国内承諾ルートには、採算上の利点が1つある。**中間業者を挟まないため、20％の取り分が控除されずに残る。** 海外ネットワークや Skimlinks 型を経由すると、総額100のうち中間業者が約25を取り、残り75の80％（60）が利用者、ANYLINK は15になる（25％は第三者情報）。利用者に「総額の80％」を約束すると、ANYLINK の受取は75なので、80を払えば赤字になる。中間業者を使う経路では、還元率を「ANYLINKの受取額の80％」と定義しなければならない。利益を削るもう1つの要因は、**消費税の負担**である（推定、税理士確認事項）。インボイス未登録の個人への報酬は、2026年10月1日以降、仕入税額控除が70％に制限されるとする解説が多い ([freee](https://support.freee.co.jp/hc/ja/articles/22921113014425))。国内の報酬が税込みだとすると、利用者への支払い80に含まれる消費税相当（約7.3）の30％、つまり総額100あたり約2.2が控除できない。20％の取り分は実質約17.8％になる。この点は、国税庁サイトが停止しているため一次資料で再確認できていない。
 
-**振込手数料の閾値**も重要である（推定）。基準ケースの投稿者1人の還元額は月800円で、これを毎月 GMOあおぞらの他行宛て100円で振り込むと、手数料は12.5％になる（1件200円なら25％）。手数料を3％以下に抑えるには最低支払額を約3,300円、5％以下なら2,000円にする必要がある。**最低支払額3,000円・月1回の締め・同行宛ては無料**とし、未達分は繰り越す設計を推奨する。1,000人に毎月払うと、手数料は月約10万円になる。
+**振込手数料の閾値**も重要である（推定）。基準ケースの投稿者1人の還元額は月800円で、これを毎月 GMOあおぞらの他行宛て100円で振り込むと、手数料は12.5％になる。Stripe で払えば1回250円＋0.25％＋月200円かかり、800円の支払いなら手数料は約56％に達する。手数料を3％以下に抑えるには最低支払額を約3,300円、5％以下なら2,000円にする必要がある。**最低支払額3,000円・月1回の締め・同行宛ては無料**とし、未達分は繰り越す設計を推奨する。1,000人に毎月払うと、手数料は月約10万円になる。GMOあおぞらには、スタートアップ向けに他行宛て振込が月20回まで無料になる常設の施策があるが、適用条件は未確認である ([GMOあおぞら お知らせ 2026-08-17](https://gmo-aozora.com/news/2026/20260817-02.html))。
 
-**キャッシュフロー**の面では、成果発生から ASP の入金まで約2〜3か月かかる（もしもは月末締め翌々月末払い、A8は翌々月15日払いが最短 ([travelpayouts JP](https://www.travelpayouts.com/jp/blog/25-best-affiliate-programs/amp/))、Skimlinks は約90日）。利用者への支払いを入金済みの確定分に限れば、運転資金はほぼ不要である。ただし、フリーランス法の60日ルールとの整合は前述のとおり未解決である。**顧客獲得コスト**の面では、SNS広告の登録単価を500〜3,000円と置くと（推定）、基準の年480円の取り分では回収できない。集客はオーガニックと紹介に頼るしかない。
+**キャッシュフロー**の面では、成果発生から入金まで約2〜3か月かかる（バリューコマースと A8 は翌々月15日払い、Amazon は月末から約60日以内、Skimlinks は月末から92日以内またはマーチャントからの受領後30日以内 ([Skimlinks Terms of Service](https://www.skimlinks.com/terms-of-service/))）。利用者への支払いを入金済みの確定分に限れば、運転資金はほぼ不要である。ただし、フリーランス法の60日ルールとの整合は、前述のとおり未解決である。**顧客獲得コスト**の面では、SNS広告の登録単価を500〜3,000円と置くと（推定）、基準の年480円の取り分では回収できない。集客はオーガニックと紹介に頼るしかない。
 
-**最低初期資金と月間運営費**（推定。ノートの出典はなく、筆者の仮定）は次のとおり。低予算ソロ構成なら、初期資金は法人設立費用（株式会社で約25万円が一般的）、弁護士の書面意見（資金フローとステマ・フリーランス法。30〜100万円）、開発ツール少額で、**合計約60〜150万円**。月間の現金支出は、サーバ・ドメイン・メール・会計ソフト・銀行プランで**約2〜5万円**（創業者の人件費を除く）。ノートの損益分岐計算では、インフラ等を年200万円（月約17万円）と置いている。Keepa（月約€49〜）、Strackr API（有料アドオン）、Rye（月$149とされる）は初期には不要である。
+**最低初期資金と月間運営費**（推定。ノートの出典はなく、筆者の仮定）は次のとおり。低予算ソロ構成なら、初期資金は法人設立費用（株式会社で約25万円が一般的）、弁護士の書面意見（資金フローとステマ・フリーランス法。30〜100万円）、開発ツール少額で、**合計約60〜150万円**。国内承諾ルートを使うには法人口座が必要で、GMOあおぞらの総合振込自体に初期費用・月額費用はない。月間の現金支出は、サーバ・ドメイン・メール・会計ソフト・銀行プランで**約2〜5万円**（創業者の人件費を除く）。ノートの損益分岐計算では、インフラ等を年200万円（月約17万円）と置いている。Keepa（月約€49〜）、Strackr API（有料アドオン）、Rye（月$149とされる）は初期には不要である。
 
-## 法務・税務: 資金を預からない設計が前提
+## 法務・税務: 金融庁はお墨付きを出さず、資金設計の確認が必須になった
 
-法務リスク台帳（法務ノートの16項目）の要点を、リスクの高い順にまとめる。すべて一次資料を全文では確認できておらず、最終判断は専門家への照会による。
+法務リスク台帳（法務ノートの16項目）の要点を、リスクの高い順にまとめる。今回の改訂では、金融庁と消費者庁の一次資料を直接読んだ。税務は国税庁サイトの停止で再検証できていない。最終判断は専門家への照会による。
 
 | # | 論点 | リスク | 対策の方向 | 専門家確認事項 |
 |---|---|---|---|---|
-| 1 | 報酬の80％支払いが資金移動業・為替取引にあたるか（資金決済法、銀行法） | 中（設計次第で高） | ANYLINK が自社名義で ASP と契約し、利用者への支払いを自社の債務（成果連動の業務委託料・紹介料）として規約に明記する。残高を「預かり金」と呼ばない。利用者間の移転は不可 | 入金を条件とする支払いでも為替取引に当たらないか |
-| 2 | 利用者の物販売上の受取・送金 | 高（自社で資金を預かる場合） | Stripe Connect 等の登録済み事業者に資金フローを任せる | クロスボーダー収納代行は2026年6月施行の改正法で為替取引とみなされる ([金融庁](https://www.fsa.go.jp/news/r7/sonota/20260522/04.pdf))。府令の適用除外7類型に該当するか。施行日（6/1か6/12）と経過措置の期限（11/30か12/1）は資料で食い違う |
+| 1 | 報酬の80％支払いが資金移動業・為替取引にあたるか（資金決済法、銀行法） | **中〜高**（初版の「中」から引き上げ） | ANYLINK が自社名義で ASP と契約し、利用者への支払いを自社の債務（成果連動の業務委託料・紹介料）として規約に明記する。利用者を ASP の債権者にしない。残高を「預かり金」と呼ばず、残高の移転や送金指図の機能を持たせない。ASP の入金を条件としない支払債務の設計も検討する | 金融庁は、仲介者が「自己の計算と責任において」払う場合は該当しないと明記してほしいという要望に対し、「資金決済法第２条の２柱書に該当する場合も考えられ…お示しすることは困難」と回答した（別紙4 No.5）([金融庁 別紙4](https://www.fsa.go.jp/news/r7/sonota/20260522/04.pdf))。**公式のセーフハーバーはない。** 国内の ASP から国内の利用者口座への分配は、クロスボーダー収納代行には当たらない（No.6・No.7 からの推論）が、従来からの為替取引該当性は残る |
+| 2 | 利用者の物販売上の受取・送金、海外との資金移動 | 高（自社で資金を預かる場合） | Stripe Connect の正規の資金フローに任せる。海外の売り手・購入者・利用者との資金のやり取りは当面しない | 改正資金決済法は**2026年6月1日に施行**された ([金融庁 2026-05-22](https://www.fsa.go.jp/news/r7/sonota/20260522/20260522.html))。経過措置は「施行の日から起算して６月間を経過する日まで」で、**2026年11月30日に終わっている**（期間計算は当方）。これから始める ANYLINK は使えない。プラットフォームの適用除外（府令1条の3第1項3号）について、金融庁は事務ガイドラインに「単なる決済方法の提供、商品の広告、又は顧客の紹介等を行うだけでは足りない」と追記した（別紙4 No.39–40）。リンクと紹介だけの立場では除外を受けられない |
 | 3 | 購入代行・共通チェックアウト | 高 | MVPから外す。カード情報は保持しない | 割賦販売法35条の17の2の登録 ([経産省](https://www.meti.go.jp/policy/economy/consumer/credit/3-1teiketusinnsei.html))、輸入規制（薬機法等） |
-| 4 | キャッシュバック・ポイント | 中 | 無償付与に限る。有償チャージは提供しない。販促費からのリベートとして構成する | 景品類か値引きか。前払式支払手段や出資法の預り金に当たらないか ([資金決済業協会 FAQ](https://www.s-kessai.jp/pdf/contact/kijunbiFAQ_202204.pdf)) |
-| 5 | ステマ規制（景表法、2023年10月施行） | 高 | 全ページ・全リンクに「広告」「PR」を常時表示する。報酬付きレビューにラベルを付ける。星評価の操作を禁止する | 自動挿入リンクについて ANYLINK は「事業者」側か。執行例にはロート製薬（2025年3月）([Web担当者Forum](https://webtan.impress.co.jp/n/2025/03/26/48884)) や東京都の初のステマ措置命令 ([東京都](https://www.metro.tokyo.lg.jp/information/press/2025/03/2025032839)) がある |
-| 6 | フリーランス法（3条の取引条件明示、4条の60日支払） | 中 | 規約で明示事項を電磁的に示す。支払期日を固定する | 成果報酬型の紹介は「業務委託」に当たるか。60日の起算点 |
-| 10 | 源泉徴収・支払調書（所得税法204条・225条） | 中 | 報酬は成果連動のみとする。記事作成報酬は出さない（出す場合は10.21％を源泉） | 成果報酬が源泉不要であることの確認 ([国税庁 No.2792](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm)) |
-| 11 | 消費税・インボイス | 中 | 経過措置の控除割合を原価に織り込む | 国外ASPからの報酬の輸出免税該当性 |
+| 4 | キャッシュバック・ポイント | 中 | 無償付与に限る。有償チャージは提供しない。販促費からのリベートとして構成する。A8 ではクリックへのインセンティブを付けない | 景品類か値引きか。前払式支払手段や出資法の預り金に当たらないか ([資金決済業協会 FAQ](https://www.s-kessai.jp/pdf/contact/kijunbiFAQ_202204.pdf)) |
+| 5 | ステマ規制（景表法、2023年10月施行） | 中〜高 | 全ページ・全リンクに「広告」「PR」を、文字の大きさや色も含めて明瞭に表示する。利用者の自社商品の紹介リンクには「PR」「紹介報酬あり」を自動で付ける。星評価や推奨コメントを条件にした特典を出さない | Q&A Q1 は、規制対象を広告主とし、依頼を受けて表示するアフィリエイターは原則対象外とする。Q13 は、冒頭の「アフィリエイト広告を利用しています」だけでは足りない場合があるとする。Q19 は、個別に依頼を受けて報酬を受ける投稿は内容の指定がなくても「事業者の表示」に当たる可能性が高いとする ([消費者庁 Q&A](https://www.caa.go.jp/policies/policy/representation/fair_labeling/faq/stealth_marketing/))。利用者の自社商品の紹介では販売者が広告主になり、ANYLINK 自身のサービスを紹介報酬付きで広めるなら ANYLINK が広告主になる（推論）。プラットフォーム運営者を直接扱う設問はない |
+| 6 | フリーランス法（3条の取引条件明示、4条の60日支払） | 中 | 規約で明示事項を電磁的に示す。支払期日を固定する | 成果報酬型の紹介は「業務委託」に当たるか。60日の起算点と、翌々月15日払いとの関係 |
+| 7 | ASP 規約上の連帯責任 | 中〜高（新規） | 利用者の事前審査、禁止媒体のブロック、投稿の監視、違反した利用者の即時停止の仕組みを用意する | バリューコマース第11条（自ら違反した場合と同様の責任、損害賠償）、Amazon 運営規約第12条、Admitad 4.2 と違約金、Awin の24時間・48時間対応。損害賠償の上限を利用規約でどう転嫁するか |
+| 10 | 源泉徴収・支払調書（所得税法204条・225条） | 中 | 報酬は成果連動のみとする。記事作成報酬は出さない（出す場合は10.21％を源泉） | 成果報酬が源泉不要であることの確認 ([国税庁 No.2792](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2792.htm))。国税庁サイトが2026年12月9日から停止しており、再検証できていない |
+| 11 | 消費税・インボイス | 中 | 経過措置の控除割合を原価に織り込む | 国外ASPからの報酬の輸出免税該当性。2026年10月以降70％という経過措置の一次資料（未再検証） |
 | 12 | 個人情報・外部送信規律（電気通信事業法27条の12） | 中 | プライバシーポリシーと外部送信の公表。初期はDM機能を付けない | 電気通信事業の届出の要否 ([総務省](https://www.soumu.go.jp/main_content/001099909.pdf)) |
 | 13 | 著作権・商標 | 中 | API規約の範囲内でのみ表示する。「Amazon」「楽天」をサービス名に入れない | — |
-| 8・9 | 特商法・取引DPF消費者保護法 | 低〜中 | 特商法表記と最終確認画面。出品者に表記を求める | 2026年の取引DPF法見直しの内容 ([消費者庁](https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms204_261022_02.pdf)) |
+| 8・9 | 特商法・取引DPF消費者保護法 | 低〜中 | 特商法表記と最終確認画面。出品者に表記を求める（Stripe も特商法表記のないビジネスを禁止）。自社商品販売の機能を付けた時点で、3条の措置と5条の開示請求に対応する | 取引DPF法は3条が努力義務、4条が利用停止等の要請、5条が販売業者等の情報の開示請求で、「施行後３年を目途に検討」とされる ([消費者庁 取引DPF法](https://www.caa.go.jp/policies/policy/consumer_transaction/digital_platform/))。2026年10月の資料は運用状況の調査で、法改正の提案は見当たらない ([消費者庁](https://www.caa.go.jp/policies/policy/consumer_transaction/meeting_materials/assets/consumer_transaction_cms204_261022_02.pdf))。反復して販売する利用者は「販売業者等」に当たりうる（ガイドライン最終改正2025年7月18日） |
 | 14 | 輸入規制（購入代行時） | 高 | 規制品カテゴリの代行は禁止する | — |
-| 15・16 | 犯収法・未成年・海外法（GDPR、DSA、FTC） | 低〜中 | 口座名義の一致確認。18歳未満は親権者同意。海外展開前に現地レビュー | — |
+| 15・16 | 犯収法・未成年・海外法（GDPR、DSA、FTC） | 低〜中 | 口座名義の一致確認。18歳未満は親権者同意（A8 は担当者18歳以上、Admitad・Awin も18歳以上）。海外展開前に現地レビュー | — |
 
-**弁護士・税理士への質問の優先順位**は次のとおり。(1) 自社名義で受け取った報酬を自社の債務として80％払う構造が為替取引に当たらないか（ASP入金を条件とする場合も含む）。(2) Stripe Connect で実装した場合に、収納代行・代理受領・割販法の登録の論点を負わないか。(3) 自動挿入リンクのステマ上の位置づけと表示方法。(4) 成果報酬型の紹介がフリーランス法の対象か、60日ルールとの両立方法。(5) 成果報酬の源泉不要、国外報酬の消費税区分、インボイス経過措置の影響。金融庁はクロスボーダー収納代行の相談窓口を2026年5月22日に終了しているため ([金融庁](https://www.fsa.go.jp/news/r7/sonota/20260522-3/20260522-3.html))、照会はノーアクションレターかグレーゾーン解消制度が選択肢になる。
+**弁護士・税理士への質問の優先順位**は次のとおり。(1) 自社名義で受け取った報酬を自社の債務として80％払う構造が為替取引に当たらないか（ASP入金を条件とする場合と、しない場合の両方）。金融庁が明示を拒んだため、この質問の重要度は最上位に上がった。(2) Stripe Connect の separate charges and transfers で実装した場合に、収納代行・代理受領・割販法の登録の論点を負わないか。(3) バリューコマースの誓約書と連帯責任の範囲、および利用者への責任転嫁の方法。(4) 自動挿入リンクのステマ上の位置づけと表示方法。(5) 成果報酬型の紹介がフリーランス法の対象か、60日ルールとの両立方法。(6) 成果報酬の源泉不要、国外報酬の消費税区分、インボイス経過措置の影響。金融庁はクロスボーダー収納代行の相談窓口を2026年5月22日に終了しているため ([金融庁](https://www.fsa.go.jp/news/r7/sonota/20260522-3/20260522-3.html))、公的な確認を得るならノーアクションレターかグレーゾーン解消制度が選択肢になる。
 
 ## 最大のリスクと、構想に対する反論
 
-**最大のリスクは、供給元の契約リスクである。** ANYLINK は在庫も決済も持たないため、売上のすべてを他社の規約に依存する。その規約は、日本の大手については既にこのモデルを禁じている（L2）。親アカウント型では、1人の利用者の不正で全利用者の報酬が凍結されうる。この状態は「ありうるテールリスク」ではなく、構造上避けられない。次に大きいのは、稼げる利用者ほど直接登録（100％、もしもなら12％上乗せで112％ ([onamae.com](https://www.onamae.com/column/affiliate/46/))）へ移る逆選択である。
+**最大のリスクは、供給元の契約リスクである。** ANYLINK は在庫も決済も持たないため、売上のすべてを他社の規約に依存する。Amazon と楽天は、このモデルを条文で禁じている（L2）。承諾ルートのあるバリューコマースでも、利用者の違反は ANYLINK 自身の違反として扱われ、損害賠償の義務も負う。親アカウント型では、1人の利用者の不正で全利用者の報酬が凍結されうる。これは「ありうるテールリスク」ではなく、構造上避けられない。次に大きいのは、資金フローの法的評価である。金融庁が「自己の計算で払えば対象外」と明示することを拒んだため、設計の工夫だけでは安全を主張できない。さらに、稼げる利用者ほど直接登録（100％、もしもなら12％上乗せで112％ ([onamae.com](https://www.onamae.com/column/affiliate/46/))）へ移る逆選択がある。
 
 | # | 最も強い反論 | 応答 | 撤退基準 |
 |---|---|---|---|
-| 1 | Amazon・楽天・A8 の規約がこのモデルを禁じている以上、日本の利用者が最も使うストアで価値がない | そのとおり。だから原構想は NO GO とし、BYO-ID（代替A）で大手ストアを扱い、還元は海外サブネットワークとバリューコマース承諾ルートに限る | バリューコマースが承諾を拒否し、かつサブネットワーク各社が日本法人の受け入れを拒否した時点で、還元機能を完全に撤回する |
-| 2 | 楽天ROOM や Amazon インフルエンサーが無料・100％で同じ層を既に囲い込んでいる | 対抗軸は「ストア横断」と「自分の商品の販売＋紹介」であり、単一ストアの還元率では勝負しない | 公開から6か月で、月1回以上投稿する利用者が300人未満なら、プロダクトを縮小する（基準は推定値） |
+| 1 | Amazon・楽天の規約がこのモデルを禁じている以上、日本の利用者が最も使うストアで価値がない | そのとおり。Amazon は利用者別の計測まで禁じており、交渉の余地も見えない。だから原構想は NO GO とし、Amazon・楽天は BYO-ID で扱い、還元はバリューコマース・A8 の承諾ルートに限る | バリューコマースがネットワークメディアか報酬還元の承諾を拒否し、かつ A8 も承認しなかった時点で、国内の還元機能を撤回する |
+| 2 | 楽天ROOM や Amazon インフルエンサーが無料・100％で同じ層を既に囲い込んでいる。英語圏の LinkApprove は最大90％を分配している | 対抗軸は「ストア横断のリンク管理」と「自分の商品の販売＋紹介」であり、単一ストアの還元率では勝負しない | 公開から6か月で、月1回以上投稿する利用者が300人未満なら、プロダクトを縮小する（基準は推定値） |
 | 3 | 20％の手数料を払うのは稼げない層だけで、稼げる人ほど離脱する（逆選択） | 上位層には BYO-ID で手数料ゼロの道を残し、月額課金で収益化する。手数料モデルはライト層専用にする | 上位10％の利用者の過半数が6か月以内に直接登録へ移った場合、20％モデルをやめて SaaS へ一本化する |
-| 4 | 基準で年480円／人では、広告で集客できず、損益分岐に2.5万人が要る | 有料広告は使わず、紹介制度（ANYLINKの取り分の一部を一定期間上乗せ）とSNS拡散に限る。固定費を月5万円以下に抑える | 12か月時点で取り分＋課金収入が月10万円未満なら、副業規模に縮小するか停止する |
-| 5 | 報酬を受け取って配る構造は、資金移動業や預り金と評価されうる | 自社名義で契約し、自社の債務として支払う形にする。物販の資金は Stripe に任せる。ローンチ前に弁護士の書面意見を得る | 弁護士が為替取引に該当する可能性が高いと判断した場合、自社での受領・分配をやめ、BYO-ID と Stripe のみにする |
+| 4 | 基準で年480円／人では、広告で集客できず、損益分岐に2.5万人が要る | 有料広告は使わず、紹介制度とSNS拡散に限る。固定費を月5万円以下に抑える | 12か月時点で取り分＋課金収入が月10万円未満なら、副業規模に縮小するか停止する |
+| 5 | 報酬を受け取って配る構造は、資金移動業や預り金と評価されうる。金融庁も対象外とは明示しなかった | 自社名義で契約し、自社の債務として支払う形にする。物販の資金は Stripe に任せる。ローンチ前に弁護士の書面意見を得て、必要ならノーアクションレターを使う | 弁護士が為替取引に該当する可能性が高いと判断した場合、自社での受領・分配をやめ、BYO-ID と Stripe のみにする |
 | 6 | 横断購入は Fast も ChatGPT も失敗した | 共通購入は構想から外す。リダイレクト（B/D）で十分な体験を作る | 日本向けの UCP・Rye 対応が公式に発表されるまで、共通購入の開発には着手しない |
-| 7 | 中間業者を挟むと取り分が15％になり、消費税負担でさらに削られる | 還元率を「ANYLINKの受取額の80％」と定義する。直接のサブネットワーク契約を優先する | 実質取り分が12％を下回る供給元とは契約しない |
+| 7 | 1人の利用者の違反で、ASP との契約ごと失う | 利用者の事前審査、登録媒体の申告、禁止媒体の自動ブロック、違反者の即時停止を実装し、毎月のリスト提出を自動化する | 承諾後12か月以内に ASP から重大な警告を2回受けた場合、還元機能を停止して BYO-ID に戻す |
+| 8 | 中間業者を挟むと取り分が15％になり、消費税負担でさらに削られる | 国内承諾ルートを優先し、中間業者を使わない。海外を使う場合は、還元率を「ANYLINKの受取額の80％」と定義する | 実質取り分が12％を下回る供給元とは契約しない |
 
 ## 問い合わせ・回答台帳
 
-| 相手先 | 目的 | 状態 | 備考 |
-|---|---|---|---|
-| LinkApprove | サブネットワーク／CPAネットワークとしての可否 | **返信待ち／送信アカウント要確認** | 接続中の Gmail では `linkapprove` が0件。2026-12-12 に送ったはずの問い合わせも送信済みフォルダに見つからない。別アカウントから送った可能性と、未送信の可能性がある。窓口は support@linkapprove.com。LinkApprove は第三者ディレクトリで CPA ネットワーク（最低支払額 $100）と説明されている ([PostAffiliatePro](https://www.postaffiliatepro.com/affiliate-program-directory/linkapprove-affiliate-program))。支払条件の記述は情報源間で矛盾しており、所有者・規約は未取得 |
-| Admitad | 日本法人のサブネットワーク契約、80％再分配、SubID、日本向け広告主の数 | 下書き済み・未送信 | 日英テンプレートあり（9項目） |
-| Awin | 同上 | 下書き済み・未送信 | 同上 |
-| Impact.com | 同上（ブランドごとの承認、payout groups） | 下書き済み・未送信 | 同上 |
-| Skimlinks（Taboola） | プラットフォーム向け契約、分配率 | 下書き済み・未送信 | 同上 |
-| Wildfire Systems | ホワイトラベルの日本対応、料金 | 下書き済み・未送信 | 同上 |
-| バリューコマース | ポイントサイト区分の承諾条件 | 未作成（推奨） | 国内で唯一の例外ルート |
-| Amazon アソシエイト（日本） | リワード／再分配の別途書面契約の有無 | 未作成（推奨） | 例外の存在自体が未検証 |
-| Stripe Japan | 円建て Connect 料金、個人の Express、紹介分配 | 未作成（推奨） | — |
-| GMOあおぞらネット銀行 | 法人の総合振込APIの契約条件・料金 | 未作成（推奨） | — |
-| 弁護士（金融規制・消費者法）、税理士 | 上記の質問リスト | 未依頼 | ローンチ前に書面意見を取得する |
+窓口は、検証ノートで公式ページに表示されていたものだけを記載する。下書きの保存状況は、本改訂時点の作業記録による。
+
+| 相手先 | 目的 | 窓口 | 状態 | 備考 |
+|---|---|---|---|---|
+| **バリューコマース（NAINS AFFILIATE）** | 第11条のネットワークメディア承諾、第14条の報酬還元承諾の条件、誓約書の様式、審査基準、Yahoo!ショッピング案件の扱い | 非会員向けフォーム https://aff.valuecommerce.ne.jp/inquiry/inquiryAsNonMember （会員向けは /inquiry/inquiryAs）([問い合わせ](https://www.valuecommerce.ne.jp/contact/)) | **Gmail下書き保存済み・未送信**（ウェブフォームに転記して送る） | **最優先。** 国内還元の第一経路。メールアドレスの表示はない |
+| A8.net（ファンコミュニケーションズ） | 第三者媒体（8.1.4）、インセンティブ（8.1.8）、第三者利用（9.2）の承認条件、成果条件の表示範囲 | 検証ノートでは未特定 | **Gmail下書きを追加中**・未送信 | 第2の国内経路 |
+| Admitad | 日本法人のサブネットワーク契約、UAE のライセンス要件の扱い、80％再分配、支払通貨、日本向け広告主の数 | welcome@admitad.com ([Admitad contacts](https://www.admitad.com/contacts/)) | Gmail下書き保存済み・未送信 | 違約金条項（50,000 AED）についても確認する |
+| Awin | 日本法人の可否、インセンティブ用の別アカウント、Subnetwork Code of Conduct の本文 | パブリッシャー向けフォーム https://success.awin.com/s/contactsupport ほかライブチャット | Gmail下書き保存済み・未送信（ウェブフォームに転記して送る） | 円建て支払いなし |
+| Impact.com | 日本法人の可否、ブランドごとの承認、パートナー規約本文 | サポートチケット https://app.impact.com/support/portal.ihtml?createTicket=true& （ログインが必要とみられる） | Gmail下書き保存済み・未送信（ウェブフォームに転記して送る） | 営業窓口は未確認 |
+| Skimlinks（Taboola） | Shopping Platforms 向け個別契約の有無と条件、分配率 | 契約通知先 accounts@skimlinks.com（ToS 12.1）、サポート https://support.skimlinks.com/hc/en-us | Gmail下書き保存済み・未送信 | 標準規約では不適。個別契約があれば再評価する |
+| Wildfire Systems | ホワイトラベルの日本対応、利用者の媒体に置くリンクの可否、料金、利用規約 | Contact Us フォーム https://www.wildfire-corp.com/contact-us | Gmail下書き保存済み・未送信（ウェブフォームに転記して送る） | メールアドレスの表示はない |
+| Amazon アソシエイト（日本） | BYO-ID で ANYLINK 上のページを利用者の「サイト」として登録できるか | お問い合わせフォーム https://affiliate.amazon.co.jp/contact | 未作成（ウェブフォーム。登録メールアドレスが必須で、実質的に会員向け） | 親アカウント型の例外は規約上見当たらないため、照会の主眼は BYO-ID に移す |
+| LinkApprove | サブネットワーク／CPAネットワークとしての可否 | support@linkapprove.com ([LinkApprove contact](https://linkapprove.com/contact)) | **返信待ち**（送信元アカウントの確認も未了） | 正体はクリエイター向けのサブアフィリエイト・ネットワーク（LinkApprove LLC、米国ミズーリ州）と判明。自分の媒体に限り、多重構造になるため不適の可能性が高い。返信が来ても優先度は低い |
+| Stripe Japan | 紹介分配の運用審査、禁止業種との関係、入金スケジュール | — | 未作成 | 料金とアカウント種別は公式ドキュメントで確認済み |
+| GMOあおぞらネット銀行 | 法人口座の開設、銀行API（プライベート接続）の申込、スタートアップ施策の条件 | 銀行APIは法人口座保有者に限定 ([API申込](https://gmo-aozora.com/business/api-cooperation/api-application.html)) | 未着手 | 本番接続まで約3か月かかるため、早めに着手する |
+| 弁護士（金融規制・消費者法）、税理士 | 上記の質問リスト | — | 未依頼 | ローンチ前に書面意見を取得する |
+| 金融庁 | ノーアクションレター／グレーゾーン解消制度 | — | 未検討 | 弁護士意見を踏まえて判断する |
 
 ## 未確認事項
 
-未確認の項目は多い。主なものは次のとおり。各サブネットワーク（Admitad、Awin、Impact、Skimlinks、Sovrn、Wildfire）の、日本居住者・新設日本法人の受け入れ、分配率、最低取扱量、支払通貨、解約時の未払報酬の扱い、日本向け配送の購入に報酬を払う広告主の数、取消のSubID単位での紐づけ。Amazon アソシエイト日本版の条文（還元禁止、未登録媒体）と現行の料率表（入手できたのは2020年版のみ）。Creators API の売上要件・キャッシュ・表示ルール。楽天アフィリエイトの条文（第三者媒体、再分配）と2024〜2026年の料率変更。Yahoo!ショッピング独自アフィリエイトの開始の事実と条件。バリューコマースのポイントサイト承諾の条件。Stripe Connect の日本の円建て料金、個人の Express の可否、紹介分配の可否。GMOあおぞら等の法人APIの契約条件と、API経由振込の手数料。Wise の日本法人での円払い出しの扱い。CJ、Partnerize、FlexOffers、Linkby、Affluent、Etsy、Walmart、iHerb の規約。国内ASP（afb、アクセストレード、JANet、レントラックス、felmat）のポイントサイト区分。UCP の公式仕様における帰属フィールド。日本での Amazon Buy for Me の提供有無。楽天ペイや PayPay の第三者注文API。国内のEPC・承認率・AOVの実測値。資金決済法改正の施行日と経過措置の期限、府令の適用除外7類型の文言。成果報酬がフリーランス法の対象になるか。成果報酬の源泉不要についての国税庁の明示文書。インボイス経過措置見直しの一次資料。取引DPF法見直しの内容。デジタルプラットフォームの売主情報報告制度の日本導入状況。
+一次資料で確認できたことは増えたが、判定を左右する未確認事項は残る。最も重いのは、**バリューコマースのネットワークメディア承諾と報酬還元承諾の可否・条件・誓約書の様式・審査基準、広告主ごとの承諾の取りやすさ、Yahoo!ショッピング案件が対象に含まれるか**である。次に、A8 の「ファンコミが認めた場合」の運用実態と、成果条件をどこまで利用者に表示できるか。海外では、Admitad・Awin・Impact・Wildfire が日本居住者・新設の日本法人を受け入れるか、日本向け配送の購入に報酬を払う広告主の数、取消を利用者単位の識別子まで紐づけられるか。Awin Subnetwork Code of Conduct、Impact のパートナー利用規約、Wildfire の利用規約、楽天の法人用パートナー規約の本文も未取得である。Skimlinks の分配率（75％）とプラットフォーム向け個別契約の条件も、第三者情報か示唆にとどまる。BYO-ID については、ANYLINK 上のページを利用者自身の「サイト」として Amazon と楽天に登録できるかが未確認である。
+
+共通購入では、Rye のドキュメントが docs.commerce.jolly.dev へ移転しており、米国配送のみ、Amazon は Rye 自身のアカウントで発注、アフィリエイト未対応という初版の記述は再検証できていない。UCP の公式仕様における帰属フィールド、日本での Amazon Buy for Me の提供有無、楽天ペイや PayPay の第三者注文APIも未確認である。
+
+資金と法務では、移動業府令1条の3第1項各号の条文全文、改正法附則2条2項の継続期間の上限（2028年5月31日とする説は一次資料で未確認）、成果報酬がフリーランス法の対象になるか、が残る。税務は、国税庁サイトの停止により、成果報酬の源泉不要、支払調書の範囲、インボイス経過措置（2026年10月以降70％）のいずれも一次資料で再検証できていない。Stripe のゆうちょ銀行への入金可否と日本での入金スケジュール、GMOあおぞらのスタートアップ施策の適用条件、国内のEPC・承認率・AOVの実測値、デジタルプラットフォームの売主情報報告制度の日本導入状況も未確認である。
 
 ## 最終質問30問への回答
 
-1. **完全に実現できるか**: できない。日本の大手ECでの一括受領・80％還元と、日本の購入者向けの共通購入画面の2点が、現時点で契約上も技術上も成立しない（L2）。
-2. **完全一致する既存企業は存在するか**: 調査範囲では存在しない。近いのは ShopMy・LTK（米国、②③④）と楽天ROOM（楽天限定）で、6機能すべてを持つ企業はなかった。
-3. **既存サービスだけでどこまでできるか**: 海外広告主向けのサブネットワーク型リンク発行と分配（契約次第）、Stripe Connect での自分の商品の販売と紹介、国内銀行の総合振込での円払い出しまでは、既存サービスの接続で組める見込みである。日本の大手ECでの還元と共通購入はできない。
-4. **最少何社で開始できるか**: アフィリエイト分配なら3社（サブネットワーク1社、Wise、国内ネット銀行1行）、販売を含めて4社（＋Stripe）。BYO-ID と販売だけなら Stripe 1社で始められる。
-5. **最適な契約先**: サブネットワークは Admitad（sub-ad space で違反を局所化できる）、次点は Awin。販売は Stripe、払い出しは GMOあおぞらネット銀行、外貨受取は Wise。国内還元の打診先はバリューコマース。いずれも L3 未取得である。
-6. **Amazon を含められるか**: 一括受領・還元型では含められない（還元禁止、L2）。利用者が自分のアソシエイトIDを持ち込む方式なら含められる。
-7. **楽天を含められるか**: 一括受領・還元型では含められない可能性が高い（第三者媒体禁止、支払いがポイント・楽天キャッシュ）。BYO-ID なら含められる。
-8. **主要海外ECを含められるか**: Awin・Impact 等の広告主（Etsy など）はサブネットワーク経由で契約次第。eBay は日本が ePN 参加国に含まれず、Walmart は日本へ配送せず、Shopify Collabs は日本から参加できないため、いずれも限定的である。
+1. **完全に実現できるか**: できない。Amazon・楽天での一括受領・80％還元は条文で禁止され（L2）、日本の購入者向けの共通購入画面も存在しない。実現できるのは、承諾を得た国内ASPの広告主に限った還元と、リダイレクト型の購入である。
+2. **完全一致する既存企業は存在するか**: 調査範囲では存在しない。近いのは ShopMy・LTK（米国、②③④）、LinkApprove（英語圏のクリエイター向けサブアフィリエイト・ネットワーク）、楽天ROOM（楽天限定）で、6機能すべてを持つ企業はなかった。
+3. **既存サービスだけでどこまでできるか**: バリューコマース・A8 の承諾を得た広告主のリンク発行と80％分配（承諾次第）、Stripe Connect での自分の商品の販売と1段の紹介、GMOあおぞらの総合振込での円払い出しまでは、既存サービスの接続で組める見込みである。Amazon・楽天での還元と共通購入はできない。
+4. **最少何社で開始できるか**: 国内の還元なら2社（バリューコマース、GMOあおぞらネット銀行）。A8 を加えて3社、販売を含めて4社（＋Stripe）。BYO-ID と販売だけなら Stripe 1社で始められる。
+5. **最適な契約先**: 還元はバリューコマース（国内で唯一、ネットワークメディアの正式手続がある）、次点は A8.net。払い出しは GMOあおぞらネット銀行（1件99〜100円、API は原則無償）、販売は Stripe Connect。海外の Admitad・Awin は日本の可否が書面で確認できてから検討する。いずれも L3 未取得である。
+6. **Amazon を含められるか**: 一括受領・還元型では含められない。還元の禁止（参加要件6(g)）に加え、サブタグを特定の利用者に紐づけること自体が禁止されている（2(b)、L2）。利用者が自分のアソシエイトIDを持ち込む方式なら含められる。
+7. **楽天を含められるか**: 一括受領・還元型では含められない。本人が管理運営しない媒体への掲載が禁止され、楽天グループと競合するサービスの提供も禁止されている（L2）。法人用規約の例外は未確認。BYO-ID なら含められる。
+8. **主要海外ECを含められるか**: Awin・Impact 等の広告主（Etsy など）は、サブネットワーク経由で契約次第だが、日本法人の可否が未確認である。eBay は日本が ePN 参加国に含まれず、Walmart は日本へ配送せず、Shopify Collabs は日本から参加できないため、いずれも限定的である。
 9. **個別EC登録不要か**: 不要にはならない。購入者は各ECのアカウントで購入し、日本で共通購入が使える基盤はない。
-10. **個別ASP登録不要か**: 海外サブネットワーク経由の広告主に限っては不要にできる（Admitad の規範、L2）。Amazon・楽天・A8 については不要にできない。
-11. **商品URLだけでリンクを発行できるか**: 契約先ネットワークの広告主のURLなら、API でディープリンクを生成できる。Amazon・楽天のURLは、利用者自身のIDがある場合にだけ可能である。
-12. **手入力なしで個人ショップを作れるか**: 部分的にしかできない。商品データはすべて利用許諾のみで、Amazon の Creators API は継続的な紹介売上が条件である。日本の大手EC分は、利用者のIDかAPI規約の範囲内でのみ自動化できる。
-13. **記事・口コミから自動的に報酬が発生するか**: 契約先広告主へのリンクを自動挿入すれば可能だが、「広告」「PR」の常時表示が必須である。日本の大手ECについては、親アカウント型では不可である。
-14. **自分の商品を販売できるか**: できる見込み。Stripe Connect（利用者が売主）か、BASE・STORES・Shopify へのリンクで実現できる。日本の Connect 料金と個人の利用可否は未確認である。
-15. **複数ECを1つの購入画面で買えるか**: 日本ではできない。Rye・UCP・Shopify のエージェント型チェックアウトは米国中心で、楽天は bot 注文を禁止している。
-16. **購入とアフィリエイト報酬は両立するか**: リダイレクト（B/D）でだけ両立する。共通購入（A）でのアフィリエイト帰属は、Rye 自身が「未構築」としており、確立した仕組みがない。
-17. **一括受領できるか**: サブネットワークを認める海外ネットワークと、承諾を得たバリューコマースに限っては規約上の器がある。Amazon・A8・楽天では不可である。
-18. **80％分配できるか**: Admitad の規約に明示的な禁止は見当たらないが、許可も未確認である（L3が必要）。中間業者や消費税負担を考えると、「ANYLINKの受取額の80％」と定義しなければ赤字になりうる。
-19. **国内銀行振込を自動化できるか**: GMOあおぞらの総合振込API（旧版仕様で確認）を使えば技術的には可能で、他行宛て1件100円である。法人APIの契約条件と、資金移動業に当たらないことの法的確認が残る。
-20. **1人で運営できるか**: 縮小構成なら可能。サポートは1万人規模で月12〜50時間と推定されるが、規約違反の監視（Awin の禁止URL対応など）と法務対応を考えると、5万人を超える前に外注か採用が必要になる（推定）。
+10. **個別ASP登録不要か**: バリューコマースのネットワークメディア（第11条）と A8 の第三者利用（3.9・9.2）の承諾を得た広告主、および海外サブネットワーク経由の広告主に限っては、不要にできる（L2、承諾・契約次第）。Amazon・楽天については不要にできない。
+11. **商品URLだけでリンクを発行できるか**: 承諾・契約済みの広告主のURLなら、ディープリンクを生成できる。Amazon・楽天のURLは、利用者自身のIDがある場合にだけ可能である。
+12. **手入力なしで個人ショップを作れるか**: 部分的にしかできない。商品データはすべて利用許諾のみで、Amazon はAPIを使うアプリの再配信やサブライセンスを禁じ、Creators API は継続的な紹介売上を条件とする。
+13. **記事・口コミから自動的に報酬が発生するか**: 承諾・契約済みの広告主へのリンクを自動挿入すれば可能である。ただし、ステマ Q&A Q13 に沿って「広告」「PR」を明瞭に表示する必要がある。Amazon・楽天については、親アカウント型では不可である。
+14. **自分の商品を販売できるか**: できる。日本のプラットフォームで Stripe Connect の Express が使え、個人も対象で、1つの決済を売主と紹介者に分けられる（国内同士、L2）。各利用者は本人確認書類を出し、Stripe の規約に直接同意する。
+15. **複数ECを1つの購入画面で買えるか**: 日本ではできない。UCP は米国・カナダ・豪州のみで、楽天は bot 注文を禁止し、Amazon は他者を代理した注文への関与を禁じている。
+16. **購入とアフィリエイト報酬は両立するか**: リダイレクト（B/D）でだけ両立する。共通購入（A）でのアフィリエイト帰属には、確立した仕組みがない。
+17. **一括受領できるか**: バリューコマースと A8 は承諾を条件に、海外サブネットワークは構造上、規約の器がある。Amazon・楽天・Skimlinks の標準契約では不可である。
+18. **80％分配できるか**: バリューコマースは第14条の承諾があれば、報酬を原資に会員へ利益を付与できる。A8 は承認範囲内に限られる。Admitad の規約に分配を禁じる条文はない。いずれも書面での承諾（L3）が必要である。中間業者を挟む経路では、「ANYLINKの受取額の80％」と定義しなければ赤字になりうる。
+19. **国内銀行振込を自動化できるか**: 技術的には可能である。GMOあおぞらの銀行APIは総合振込依頼を含み、利用料は原則無償で、振込手数料は1件99〜100円。ただし法人口座と接続審査が必要で、本番開始まで約3か月かかる。法的には、金融庁が「自己の計算で払えば対象外」と明示することを拒んだため、弁護士の確認が欠かせない。
+20. **1人で運営できるか**: 縮小構成なら可能。サポートは1万人規模で月12〜50時間と推定されるが、承諾ルートでは毎月のネットワークメディアのリスト提出と、利用者の違反への連帯責任を負う。監視と法務対応を考えると、5万人を超える前に外注か採用が必要になる（推定）。
 21. **最低初期資金**: 推定で約60〜150万円（法人設立約25万円、弁護士の書面意見30〜100万円、少額の開発ツール）。共通購入や購入代行を含めるなら桁が変わる。
-22. **最低月間運営費**: 推定で現金支出が月約2〜5万円（創業者の人件費を除く）。創業者の時間を含めた損益分岐の前提は年1,200万円である。
-23. **20％で黒字化できるか**: 基準ケースでは約2.5万人の登録者（報酬総額6,000万円／年）でソロの損益分岐に届く（推定）。中間業者を挟むと約3.3万人に増える。それ以前の段階では、月額課金や販売手数料がなければ赤字である。
+22. **最低月間運営費**: 推定で現金支出が月約2〜5万円（創業者の人件費を除く）。払い出しが始まれば、1,000人あたり月約10万円の振込手数料が加わる。創業者の時間を含めた損益分岐の前提は年1,200万円である。
+23. **20％で黒字化できるか**: 基準ケースでは約2.5万人の登録者（報酬総額6,000万円／年）でソロの損益分岐に届く（推定）。国内承諾ルートなら中間業者の控除がなく、20％がそのまま残る（消費税負担で実質約17.8％）。中間業者を挟むと約3.3万人に増える。
 24. **年商1億円に必要なもの**: 取り分ベースでは報酬総額5億円、GMV 100〜250億円、登録者は基準で約21万人。営業利益1億円には、基準で約27〜42万人が必要である（推定）。総額計上なら基準で約4.2万人だが、純額計上になる可能性が高い。
-25. **独自の競争優位性**: 現時点では弱い。候補は「日本語・円払い出し・ストア横断のリンク管理」と「利用者同士の自分の商品の紹介ネットワーク」で、どちらも大手に模倣されうる。蓄積されるUGCと紹介グラフが唯一の自社資産になる。
-26. **売却・譲渡可能な構造か**: 条件付きで可能。商品データとアソシエイト口座は利用許諾のみで、譲渡には相手方の同意が要る。売却価値は利用者基盤、UGC、クリック・成果ログ、自社で作るJAN／ASINの対応表、サブネットワーク契約（支配権変更条項は未確認）に限られる。
-27. **最大のリスク**: 供給元の規約リスク。日本の大手は既にこのモデルを禁じており、親アカウント型では1人の違反で全利用者の報酬が凍結されうる。
-28. **実現不可能な部分の最善の代替**: Amazon・楽天は BYO-ID、共通購入はリダイレクト（B/D）と自動入力にとどめる。国内の還元はバリューコマースのポイントサイト承諾、海外の還元は Admitad・Awin のサブネットワークで代替する。
-29. **最初に交渉すべき企業**: 第一に Admitad（サブネットワークの構造が最も明文化されている）、並行して国内ではバリューコマース（唯一の承諾ルート）。交渉と同時に弁護士へ資金フローの意見を依頼する。
-30. **今すぐ実行すべき作業**: LinkApprove への問い合わせの送信元と送信の有無を確認すること。次に、5社への下書きを送り、バリューコマースと弁護士に打診すること。プロダクトは BYO-ID と Stripe 販売のプロトタイプから着手すること。
+25. **独自の競争優位性**: 現時点では弱い。候補は「日本語・円払い出し・ストア横断のリンク管理」「バリューコマースのネットワークメディア承諾という参入手続」「利用者同士の自分の商品の紹介ネットワーク」で、いずれも模倣されうる。蓄積されるUGCと紹介グラフが唯一の自社資産になる。
+26. **売却・譲渡可能な構造か**: 条件付きで可能。商品データとアソシエイト口座は利用許諾のみで、ASPとの契約や承諾の譲渡には相手方の同意が要る（支配権変更条項は未確認）。売却価値は利用者基盤、UGC、クリック・成果ログ、自社で作るJAN／ASINの対応表、承諾済みの契約に限られる。
+27. **最大のリスク**: 供給元の規約リスク。Amazon・楽天は既にこのモデルを禁じ、承諾ルートでも利用者の違反は ANYLINK 自身の違反として扱われる。次いで、金融庁が明示を拒んだ資金フローの法的評価である。
+28. **実現不可能な部分の最善の代替**: Amazon・楽天は BYO-ID、共通購入はリダイレクト（B/D）と自動入力にとどめる。国内の還元はバリューコマース・A8 の承諾ルート、海外の還元は日本の可否が確認できた後の Admitad・Awin で代替する。
+29. **最初に交渉すべき企業**: バリューコマース（NAINS AFFILIATE）。次に A8.net。交渉と同時に、弁護士へ資金フローの意見を依頼し、GMOあおぞらの法人口座の開設に着手する。
+30. **今すぐ実行すべき作業**: 保存済みの下書きを送ること（バリューコマースはウェブフォームへ転記）。A8.net の下書きを仕上げること。弁護士への依頼と GMOあおぞらの法人口座の申込を始めること。プロダクトは BYO-ID と Stripe 販売のプロトタイプから着手すること。
 
 ## 創業者の当面の行動（今週から順番に）
 
-今週中に行うことは5つある。第1に、LinkApprove への問い合わせを、どのアカウントから送ったか（または未送信か）を確認する。未送信なら support@linkapprove.com へ送り、送信済みならそのアカウントで返信を確認する。第2に、下書き済みの日英テンプレートを Admitad、Awin、Impact、Skimlinks、Wildfire の5社へ送る。窓口アドレスは各社サイトで取得する。第3に、バリューコマースへポイントサイト区分の承諾条件を、Amazon アソシエイト日本へリワード型の別途契約の有無を、それぞれ問い合わせる。第4に、Stripe Japan と GMOあおぞらネット銀行へ、円建ての Connect 料金・個人の Express の可否・紹介分配の可否と、法人の総合振込APIの条件を問い合わせる。第5に、調査環境のネットワーク許可リストに前述のホストを追加し、Amazon・楽天・A8・バリューコマース・Admitad・Awin の規約全文を取得して、条項番号と改定日を台帳に記入する。
+今週中に行うことは5つある。第1に、バリューコマース（NAINS AFFILIATE）の非会員向け問い合わせフォームに、保存済みの下書きを転記して送る。質問は、ネットワークメディア（第11条）と報酬還元（第14条）の承諾条件、誓約書の様式、審査基準、広告主の承諾の取り方、Yahoo!ショッピング案件の扱いの5点に絞る。第2に、A8.net の下書きを仕上げ、第三者媒体・インセンティブ・第三者利用の承認条件と、料率・成果条件を利用者に表示できる範囲を問い合わせる。第3に、保存済みの下書きを Admitad（welcome@admitad.com）と Skimlinks（accounts@skimlinks.com）へはメールで、Awin・Impact・Wildfire へはウェブフォームで送る。質問の主眼は日本法人の可否に置く。LinkApprove は返信待ちのまま、送信元アカウントだけ確認し、追加の働きかけはしない。第4に、法人を設立済みなら GMOあおぞらネット銀行の法人口座を申し込み、銀行APIの事前ヒアリングに進む。本番接続まで約3か月かかるため、承諾を待たずに着手する。第5に、調査環境の許可リストに docs.commerce.jolly.dev、www.awin.com、impact.com、support.wildfire-corp.com、laws.e-gov.go.jp、www.mof.go.jp、support.stripe.com を加え、Rye、Awin Code of Conduct、Impact と Wildfire の規約、府令と附則の条文を取得する。国税庁サイトが再開したら、源泉・支払調書・インボイスの項目を再検証する。
 
-2週目には、金融規制と消費者法に強い弁護士、および税理士に、法務ノートの質問リスト（資金フロー、Stripe 構成、ステマ、フリーランス法、源泉・消費税）を渡し、書面意見の見積もりを取る。並行して、BYO-ID のリンク管理・個人ショップと、Stripe Connect のテスト環境での販売と紹介分配のプロトタイプを作り、L4（技術テスト）を取る。3〜4週目には、知人10〜30人で少額の実取引（L5）を行う。90日の時点で、サブネットワークからの書面回答と弁護士意見が揃っていれば、海外ブランドの80％還元を追加する（CONDITIONAL GO の条件成立）。揃っていなければ、還元機能は凍結し、BYO-ID と販売の月額課金モデルで続ける。
+2週目には、金融規制と消費者法に強い弁護士、および税理士に質問リストを渡し、書面意見の見積もりを取る。最優先は、自社名義で受け取った報酬を自社の債務として払う構造の評価で、ノーアクションレターを使うかどうかもあわせて相談する。並行して、BYO-ID のリンク管理・個人ショップと、Stripe Connect のテスト環境での販売と1段の紹介分配のプロトタイプを作り、L4（技術テスト）を取る。3〜4週目には、知人10〜30人で少額の実取引（L5）を行う。90日の時点で、バリューコマースの書面承諾と弁護士意見が揃っていれば、国内広告主での80％還元を追加する（CONDITIONAL GO の条件成立）。揃っていなければ、還元機能は凍結し、BYO-ID と販売の月額課金モデルで続ける。海外サブネットワークは、日本法人の受け入れを書面で確認できた社に限って、その後に検討する。
 
 ## 結論
 
-この調査で見えたのは、ANYLINK の難所が技術ではなく、契約の所在にあるということだ。リンク発行も、ショップの自動生成も、円での払い出しも、部品としては既に市場にある。欠けているのは、日本の大手ECが「第三者が一括で受け取り、他人に配る」ことを許す契約である。その空白が埋まらない限り、「登録不要で80％還元」という一点にこだわるほど、事業は成立から遠ざかる。逆に言えば、還元の主語を「ANYLINK」から「利用者自身のID」と「利用者自身の商品」に移せば、構想の大半は今日の既存サービスで組める。
+規約の本文を直接読んだことで、ANYLINK の問題は「日本では一切できない」から「どこで、誰の承諾があればできるか」へ変わった。Amazon は利用者別の計測まで禁じており、扉は完全に閉じている。一方、バリューコマースは、第三者メディアを束ねる事業者のための手続を、承諾・誓約書・毎月のリストという形で規約に用意していた。原構想の目玉だった「ASP登録不要・80％還元」は、日本で最も売れるストアではなく、承諾を出す国内ASPの広告主という狭い範囲でなら生き残る。その代わりに、ANYLINK は利用者全員の違反について責任を負う「管理者」になる。収益が細いまま責任だけが重くなる構造なので、審査と監視を自動化できなければ、承諾を得ても割に合わない。
 
-意思決定の観点では、問題は「GOかどうか」ではなく、「どの書面が届いたら次の機能を解禁するか」という順序の設計である。L3の回答1通と弁護士意見1通が、20％モデルの生死を決める。それまでは、資金を預からず、他社の規約に依存しない部分だけを作るのが、ソロ創業者にとって最も損失の小さい進め方である。
+意思決定の観点では、問題は「GOかどうか」ではなく、「どの書面が届いたら次の機能を解禁するか」という順序の設計である。初版では、その鍵を海外ネットワークの回答と考えていた。改訂後は、バリューコマースの承諾書と、資金フローに関する弁護士意見の2通が鍵になる。金融庁が明示を拒んだ以上、後者は形式ではなく、事業の前提そのものである。それまでは、資金を預からず、他社の規約に依存しない部分だけを作るのが、ソロ創業者にとって最も損失の小さい進め方である。
+
+## 改訂履歴
+
+| 日付 | 版 | 内容 |
+|---|---|---|
+| 2026-12-12 | 初版 | 検索結果の抜粋を中心とする6本の調査ノートから作成。総合判定 PIVOT。還元の受け皿は海外サブネットワーク（第一候補 Admitad）とし、最少契約構成を海外ネットワーク・Wise・国内銀行の3社とした |
+| 2026-12-12 | 一次情報検証による改訂 | 2本の検証ノート（verification_affiliate_terms.md、verification_checkout_payout_legal.md）で各社の規約・公式文書を直接読み、反映した。(1) バリューコマース（NAINS AFFILIATE）第11条のネットワークメディアと第14条の報酬還元承諾、A8.net（2026年12月1日改訂）の承認条項を確認し、国内承諾ルートを第一経路とした。日本向けの縮小80％還元モデルを CONDITIONAL GO とし、最少契約構成をバリューコマースと GMOあおぞらネット銀行の2社に改めた。(2) Amazon.co.jp の参加要件6(g)と2(b)を日本版条文で確認し、利用者別の計測も禁止であることから、親アカウント方式を確定的に禁止とした。楽天は非自己運営媒体と競合サービスの禁止を確認した。(3) Skimlinks の標準規約を禁止、LinkApprove をクリエイター向けサブアフィリエイト・ネットワークで不適と改めた。Admitad（UAE法人、違約金 50,000 AED）、Awin（インセンティブは別アカウント、円建てなし）、Impact（ヘルプ記事のみ）の条件を追記した。(4) Stripe Connect の日本料金、アカウント種別、separate charges and transfers の国内限定、海外送金の不可、禁止業種（紹介は1段に限定）を確認し、少額の分配は銀行の総合振込が安いとした。(5) 改正資金決済法の施行日（2026年6月1日）と経過措置の終了（2026年11月30日）、金融庁が自己の計算による支払いの明示を拒んだこと、プラットフォーム除外の要件を反映し、資金フローのリスクを引き上げた。(6) ステマ Q&A Q1・Q13・Q19、矢野経済研究所の最新値（2024年度4,379億円、2025年度4,598億円見込み、2029年度約5,883億円予測）を反映した。(7) 問い合わせ台帳に公式窓口と下書きの状況を記入した。Rye（ドキュメント移転）と国税庁（サイト停止）は未検証のまま残した |

@@ -17,6 +17,7 @@ import uuid
 from dataclasses import dataclass
 
 STRIPE_CARD_FEE_PERMILLE = 36      # 国内カード 3.6%（stripe.com/jp/pricing）。売主負担
+FEE_TAX_PERCENT = 10               # 手数料にかかる消費税。テストモードの実測で確認（5,000円→180円＋税18円）
 PLATFORM_FEE_PERCENT = 5           # 運営会社の手数料（仮置き）
 MAX_REFERRAL_PERCENT = 50
 MIN_PRICE_YEN = 100
@@ -40,7 +41,10 @@ def compute_split(price_yen: int, referral_percent: int, has_referrer: bool) -> 
         raise SaleError(f"価格は{MIN_PRICE_YEN}円以上にしてください")
     if not 0 <= referral_percent <= MAX_REFERRAL_PERCENT:
         raise SaleError(f"紹介料率は0〜{MAX_REFERRAL_PERCENT}%です")
-    stripe_fee = -(-price_yen * STRIPE_CARD_FEE_PERMILLE // 1000)   # 切り上げ（見積もり。実額はStripeの明細で確認）
+    # 手数料3.6%（切り上げ）＋その消費税10%（切り捨て）。2026-12-13 テストモードで
+    # 5,000円→198円、1,500円→59円を実測し、この式と一致することを確認した
+    base_fee = -(-price_yen * STRIPE_CARD_FEE_PERMILLE // 1000)
+    stripe_fee = base_fee + base_fee * FEE_TAX_PERCENT // 100
     platform_fee = price_yen * PLATFORM_FEE_PERCENT // 100
     referral = price_yen * referral_percent // 100 if has_referrer else 0
     seller = price_yen - stripe_fee - platform_fee - referral
@@ -79,6 +83,8 @@ class StripeTestGateway:
         if not secret_key.startswith("sk_test_"):
             raise SaleError("試作ではテスト用キー（sk_test_）しか使えません")
         stripe.api_key = secret_key
+        if os.environ.get("STRIPE_CA_BUNDLE"):          # 社内プロキシ経由で使う場合の証明書
+            stripe.ca_bundle_path = os.environ["STRIPE_CA_BUNDLE"]
         self.stripe = stripe
 
     def create_connected_account(self, email: str) -> str:
@@ -96,10 +102,11 @@ class StripeTestGateway:
     def charge_and_transfer(self, split: Split, seller_account: str, referrer_account: str | None,
                             description: str) -> dict:
         group = f"anylink_{uuid.uuid4().hex[:12]}"
-        # テスト用カード（pm_card_jp ではなく汎用の pm_card_visa）で即時に確定させる
+        # テスト用カードで即時に確定させる
         intent = self.stripe.PaymentIntent.create(
-            amount=split.price_yen, currency="jpy", payment_method="pm_card_visa",
-            payment_method_types=["card"], confirm=True, transfer_group=group, description=description,
+            amount=split.price_yen, currency="jpy", payment_method="pm_card_visa", confirm=True,
+            automatic_payment_methods={"enabled": True, "allow_redirects": "never"},
+            transfer_group=group, description=description,
         )
         charge_id = intent.latest_charge
         transfers = []

@@ -128,13 +128,19 @@ def test_import_advances_existing_orders(conn):
 
 def test_sale_split_with_referrer():
     s = sales.compute_split(5000, 10, has_referrer=True)
-    assert (s.stripe_fee_yen, s.platform_fee_yen, s.referral_yen, s.seller_yen) == (180, 250, 500, 4070)
+    assert (s.stripe_fee_yen, s.platform_fee_yen, s.referral_yen, s.seller_yen) == (198, 250, 500, 4052)
     assert s.stripe_fee_yen + s.platform_fee_yen + s.referral_yen + s.seller_yen == 5000
+
+
+def test_stripe_fee_matches_test_mode_measurements():
+    # 2026-12-13 Stripeテストモードの実測値（手数料＋消費税）
+    assert sales.compute_split(5000, 0, False).stripe_fee_yen == 198
+    assert sales.compute_split(1500, 0, False).stripe_fee_yen == 59
 
 
 def test_sale_split_without_referrer_gives_referral_to_nobody():
     s = sales.compute_split(5000, 10, has_referrer=False)
-    assert s.referral_yen == 0 and s.seller_yen == 4570
+    assert s.referral_yen == 0 and s.seller_yen == 4552
 
 
 @pytest.mark.parametrize("price,rate", [(50, 10), (1000, 60), (1000, -1)])
@@ -178,7 +184,7 @@ def test_full_flow(client):
     page = client.get("/p/1?ref=hanako").get_data(as_text=True)
     assert "hanako さんの紹介" in page
     done = client.post("/p/1/buy", data={"ref": "hanako"}).get_data(as_text=True)
-    assert "4070円" in done and "500円" in done
+    assert "4052円" in done and "500円" in done
 
 
 def test_self_referral_pays_no_referral(client):

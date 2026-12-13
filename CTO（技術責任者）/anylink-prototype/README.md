@@ -27,15 +27,25 @@ ANYLINK_DB=./demo.sqlite3 .venv/bin/python -m anylink.app   # http://127.0.0.1:5
 
 ## まだ確かめていないこと
 
-- Stripe のテストモードでの実行（キーと接続許可が要る）。日本の Express アカウントで separate charges and transfers が通るか、手数料の実額。
+- Stripe Connect の部分。テスト用の Stripe アカウントで Connect の利用登録がまだのため、Express アカウントの作成と売主・紹介者への送金は試せていない（2026-12-13 時点）。
 - 振込データの形式。いまは確認用CSV。GMOあおぞらネット銀行の総合振込API・全銀フォーマットには、法人口座を開いて仕様書を見てから合わせる。
 - 入金後の成果否認（クローバック）。翌月の支払いから差し引く処理は未実装。
 - 商品情報の自動取得。Amazon Creators API・楽天商品検索APIは利用者または運営会社の承認済みIDが要るため、いまは商品名を手入力。
 - 認証、本人確認、多要素認証、不正検知、利用規約への同意画面。
 
+## Stripe テストモードで確かめたこと（2026-12-13）
+
+| 項目 | 結果 |
+|---|---|
+| 接続先 | 日本（JP）のテスト用アカウント、円建て、livemode=false |
+| カード決済 | 5,000円（Visa テストカード）・1,500円（JCB テストカード）ともに成功。試作の `StripeTestGateway` 経由でも 5,000円が成功し、transfer_group が付くことを確認 |
+| 手数料の実額 | 5,000円 → 198円（手数料180円＋消費税18円）、1,500円 → 59円（54円＋5円）。3.6%だけで見積もると約1割少なくなる |
+| Connect | `You can only create new accounts if you've signed up for Connect` で止まった。Stripe ダッシュボードで Connect を有効にすれば続きを試せる |
+| 注意 | API の `payment_method_types` 指定は使えなくなっていた。`automatic_payment_methods` に変更済み。社内プロキシ経由では `STRIPE_CA_BUNDLE` に証明書を指定する |
+
 ## 金額の決め方（仮置き）
 
 - 運営会社手数料 5%（`sales.PLATFORM_FEE_PERCENT`）
-- Stripe 国内カード手数料 3.6%、売主負担。切り上げの見積もりで、実額は Stripe の明細で確認する
+- Stripe 国内カード手数料 3.6%（切り上げ）＋その消費税10%（切り捨て）、売主負担。実質約3.96%
 - 報酬の利用者分 80%、切り捨て。端数は運営会社分（`ledger.split`）
 - 振込手数料 100円/件、運営会社負担（GMOあおぞら 他行宛て、2026-08-17以降）

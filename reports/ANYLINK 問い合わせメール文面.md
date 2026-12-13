@@ -7,7 +7,7 @@
 | # | 宛先 | 送り方 | 窓口（公式ページで確認済み） |
 |---|---|---|---|
 | 1 | バリューコマース（NAINS AFFILIATE） | ウェブフォーム | https://aff.valuecommerce.ne.jp/inquiry/inquiryAsNonMember |
-| 2 | A8.net（ファンコミュニケーションズ） | 窓口未特定 | A8.net 公式サイトの問い合わせページで確認 |
+| 2 | A8.net（ファンコミュニケーションズ） | ウェブフォーム | https://support.a8.net/as/contact/ （www.a8.net のトップからリンク。会員向けの可能性あり。法人窓口は https://www.fancs.com/contact/ も候補） |
 | 3 | Admitad | メール | welcome@admitad.com（https://www.admitad.com/contacts/） |
 | 4 | Awin | ウェブフォーム | https://success.awin.com/s/contactsupport |
 | 5 | impact.com | サポートポータル（ログインが必要な可能性あり） | https://app.impact.com/support/portal.ihtml?createTicket=true& |

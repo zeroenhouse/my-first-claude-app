@@ -40,7 +40,7 @@ ANYLINK_DB=./demo.sqlite3 .venv/bin/python -m anylink.app   # http://127.0.0.1:5
 | 接続先 | 日本（JP）のテスト用アカウント、円建て、livemode=false |
 | カード決済 | 5,000円（Visa テストカード）・1,500円（JCB テストカード）ともに成功。試作の `StripeTestGateway` 経由でも 5,000円が成功し、transfer_group が付くことを確認 |
 | 手数料の実額 | 5,000円 → 198円（手数料180円＋消費税18円）、1,500円 → 59円（54円＋5円）。3.6%だけで見積もると約1割少なくなる |
-| Connect | `You can only create new accounts if you've signed up for Connect` で止まった。Stripe ダッシュボードで Connect を有効にすれば続きを試せる |
+| Connect | `You can only create new accounts if you've signed up for Connect` で止まった（Express・Custom・controller 指定のいずれも同じ。2026-12-13 に再確認）。キーの属するサンドボックス「ANYLINKサンドボックス」で Connect を有効にすれば、`scripts/stripe_connect_e2e.py` で売主・紹介者のアカウント作成から振り分け・返金時の取り消しまで通せる |
 | 注意 | API の `payment_method_types` 指定は使えなくなっていた。`automatic_payment_methods` に変更済み。社内プロキシ経由では `STRIPE_CA_BUNDLE` に証明書を指定する |
 
 ## 金額の決め方（仮置き）

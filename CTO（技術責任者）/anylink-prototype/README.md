@@ -19,7 +19,7 @@
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q          # 25件
+.venv/bin/python -m pytest -q          # 26件
 ANYLINK_DB=./demo.sqlite3 .venv/bin/python -m anylink.app   # http://127.0.0.1:5000
 ```
 

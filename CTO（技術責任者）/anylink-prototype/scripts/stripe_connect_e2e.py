@@ -4,8 +4,8 @@
 実行: STRIPE_SECRET_KEY=sk_test_... [STRIPE_CA_BUNDLE=...] .venv/bin/python scripts/stripe_connect_e2e.py
 
 手順
- 1. 日本の個人の Custom アカウントを2つ作る（売主・紹介者）。本人情報・口座は Stripe のテスト用の値
- 2. 送金を受け取れる状態（transfers が active）になるまで待つ
+ 1. 日本の個人の連結アカウントを Accounts v2 で2つ作る（売主・紹介者）。本人情報は Stripe のテスト用の値
+ 2. 送金を受け取れる状態（stripe_transfers が active）になるまで待つ
  3. 5,000円・紹介料10%の商品をテストカードで決済（separate charges and transfers）
  4. 売主へ 4,052円、紹介者へ 500円を送金（source_transaction 付き）
  5. 運営会社の手元に残る額が「運営手数料 250円」になっているか、実際の手数料で確かめる
@@ -38,38 +38,67 @@ def setup():
 
 
 def create_individual(last_kana, first_kana, last_kanji, first_kanji, email) -> str:
-    acct = stripe.Account.create(
-        type="custom", country="JP", email=email, business_type="individual",
-        capabilities={"card_payments": {"requested": True}, "transfers": {"requested": True}},
-        business_profile={"mcc": "5815", "url": "https://accessible.stripe.com",
-                          "product_description": "デジタル商品の販売（ANYLINK試作）"},
-        individual={
-            "first_name_kana": first_kana, "last_name_kana": last_kana,
-            "first_name_kanji": first_kanji, "last_name_kanji": last_kanji,
-            "dob": {"day": 1, "month": 1, "year": 1901},          # テストで本人確認が通る値
-            "gender": "female", "email": email, "phone": "+81000000000",
-            "address_kana": {"postal_code": "1500001", "state": "ﾄｳｷﾖｳﾄ", "city": "ｼﾌﾞﾔ",
-                             "town": "ｼﾞﾝｸﾞｳﾏｴ 1-", "line1": "27-15"},
-            "address_kanji": {"postal_code": "1500001", "state": "東京都", "city": "渋谷区",
-                              "town": "神宮前　１丁目", "line1": "２７－１５"},
-            "verification": {"document": {"front": "file_identity_document_success"}},
+    """日本の個人の連結アカウントを Accounts v2 で作る。
+
+    2026年12月時点、このサンドボックスでは v1 の Account.create（type 指定・controller 指定とも）が
+    「Accounts v2 を使うこと」と拒否されるため v2 を使う。損失の負担（losses_collector）は、
+    受け取り専用（recipient）の構成では application しか選べない。
+    """
+    client = stripe.StripeClient(stripe.api_key)
+    now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    acct = client.v2.core.accounts.create({
+        "contact_email": email,
+        "display_name": f"{last_kanji}{first_kanji}（テスト）",
+        "dashboard": "none",
+        "defaults": {
+            "currency": "jpy",
+            "responsibilities": {"fees_collector": "application", "losses_collector": "application"},
+            "profile": {"business_url": "https://accessible.stripe.com",
+                        "product_description": "デジタル商品の販売（ANYLINK試作）"},
         },
-        external_account={"object": "bank_account", "country": "JP", "currency": "jpy",
-                          "routing_number": "1100000", "account_number": "0001234",
-                          "account_holder_name": f"{last_kana} {first_kana}"},
-        tos_acceptance={"date": int(time.time()), "ip": "8.8.8.8"},
-    )
+        "identity": {
+            "country": "JP", "entity_type": "individual",
+            "individual": {
+                "given_name": first_kanji, "surname": last_kanji,
+                "date_of_birth": {"day": 1, "month": 1, "year": 1901},   # テストで本人確認が通る値
+                "phone": "+81000000000", "email": email,
+                "script_names": {
+                    "kana": {"given_name": first_kana, "surname": last_kana},
+                    "kanji": {"given_name": first_kanji, "surname": last_kanji},
+                },
+                "script_addresses": {
+                    "kana": {"country": "JP", "postal_code": "1500001", "state": "ﾄｳｷﾖｳﾄ", "city": "ｼﾌﾞﾔ",
+                             "town": "ｼﾞﾝｸﾞｳﾏｴ 1-", "line1": "27-15"},
+                    "kanji": {"country": "JP", "postal_code": "1500001", "state": "東京都", "city": "渋谷区",
+                              "town": "神宮前　１丁目", "line1": "２７－１５"},
+                },
+            },
+            "attestations": {"terms_of_service": {"account": {"date": now, "ip": "8.8.8.8"}}},
+        },
+        "configuration": {
+            "merchant": {"mcc": "5815"},
+            "recipient": {"capabilities": {"stripe_balance": {"stripe_transfers": {"requested": True}}}},
+        },
+    })
     return acct.id
+
+
+def transfers_status(acct_id: str):
+    client = stripe.StripeClient(stripe.api_key)
+    a = client.v2.core.accounts.retrieve(acct_id, {"include": ["configuration.recipient", "requirements"]})
+    status = a.configuration.recipient.capabilities.stripe_balance.stripe_transfers.status
+    due = [e.description for e in (a.requirements.entries or [])
+           if any(i.capability == "stripe_balance.stripe_transfers" for i in e.impact.restricts_capabilities)]
+    return status, due
 
 
 def wait_transfers_active(acct_id: str, timeout=60) -> None:
     for _ in range(timeout // 3):
-        a = stripe.Account.retrieve(acct_id)
-        if a.capabilities.get("transfers") == "active":
+        status, due = transfers_status(acct_id)
+        if status == "active":
             return
         time.sleep(3)
-    a = stripe.Account.retrieve(acct_id)
-    raise SystemExit(f"{acct_id} の transfers が active になりません: {a.capabilities} / 未提出: {a.requirements.currently_due}")
+    raise SystemExit(f"{acct_id} の送金受け取り（stripe_transfers）が active になりません: {status} / 未提出: {due}")
 
 
 def main():

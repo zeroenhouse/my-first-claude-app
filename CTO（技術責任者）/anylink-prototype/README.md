@@ -23,24 +23,28 @@ python3 -m venv .venv
 ANYLINK_DB=./demo.sqlite3 .venv/bin/python -m anylink.app   # http://127.0.0.1:5000
 ```
 
-`STRIPE_SECRET_KEY` を設定しないと、決済は金額計算だけ（DryRun）で、Stripe には接続しない。テスト用キー（`sk_test_`）を入れるとテストモードで Express アカウント作成・決済・送金まで実際に API を呼ぶ。本番キー（`sk_live_`）は受け付けない。クラウドの作業環境では `api.stripe.com` への接続許可も要る。
+`STRIPE_SECRET_KEY` を設定しないと、決済は金額計算だけ（DryRun）で、Stripe には接続しない。テスト用キー（`sk_test_`）を入れるとテストモードで決済・送金まで実際に API を呼ぶ（連結アカウントの作成は `scripts/stripe_connect_e2e.py` が Accounts v2 で行う）。本番キー（`sk_live_`）は受け付けない。クラウドの作業環境では `api.stripe.com` への接続許可も要る。
 
 ## まだ確かめていないこと
 
-- Stripe Connect の部分。テスト用の Stripe アカウントで Connect の利用登録がまだのため、Express アカウントの作成と売主・紹介者への送金は試せていない（2026-12-13 時点）。
+- 本番の連結アカウントの本人確認。テストでは Stripe のテスト用の本人情報で通しただけで、実在の売主・紹介者の本人確認書類・口座登録の流れ（Stripe のオンボーディング画面か自前の入力画面か）は決めていない。
+- 返金時の Stripe 手数料の負担。返金しても手数料は戻らないため、いまの作りでは運営会社がかぶる（下記）。売主から回収するかを決める必要がある。
 - 振込データの形式。いまは確認用CSV。GMOあおぞらネット銀行の総合振込API・全銀フォーマットには、法人口座を開いて仕様書を見てから合わせる。
 - 入金後の成果否認（クローバック）。翌月の支払いから差し引く処理は未実装。
 - 商品情報の自動取得。Amazon Creators API・楽天商品検索APIは利用者または運営会社の承認済みIDが要るため、いまは商品名を手入力。
 - 認証、本人確認、多要素認証、不正検知、利用規約への同意画面。
 
-## Stripe テストモードで確かめたこと（2026-12-13）
+## Stripe テストモードで確かめたこと（2026-12-13〜14）
 
 | 項目 | 結果 |
 |---|---|
 | 接続先 | 日本（JP）のテスト用アカウント、円建て、livemode=false |
 | カード決済 | 5,000円（Visa テストカード）・1,500円（JCB テストカード）ともに成功。試作の `StripeTestGateway` 経由でも 5,000円が成功し、transfer_group が付くことを確認 |
 | 手数料の実額 | 5,000円 → 198円（手数料180円＋消費税18円）、1,500円 → 59円（54円＋5円）。3.6%だけで見積もると約1割少なくなる |
-| Connect | `You can only create new accounts if you've signed up for Connect` で止まった（Express・Custom・controller 指定のいずれも同じ。2026-12-13 に再確認）。キーの属するサンドボックス「ANYLINKサンドボックス」で Connect を有効にすれば、`scripts/stripe_connect_e2e.py` で売主・紹介者のアカウント作成から振り分け・返金時の取り消しまで通せる |
+| Connect の有効化 | 2026-12-13 までは `You can only create new accounts if you've signed up for Connect` で止まっていた。ダッシュボードで有効化後、2026-12-14 に通った |
+| 連結アカウントの作成 | v1 の `Account.create` は、`type` 指定でも `controller` 指定でも「Accounts v2 を使うこと」と拒否された。Accounts v2（`/v2/core/accounts`、受け取り専用の recipient 構成、損失負担は運営会社）で作成。送金に必要な項目は MCC、事業URL、商品説明、氏名と住所のカナ・漢字。銀行口座は出金（payout）にだけ要る |
+| 振り分け（`scripts/stripe_connect_e2e.py`、2026-12-14） | 5,000円をテストカードで決済 → 売主へ 4,052円、紹介者へ 500円を送金。運営会社の手元は 5,000 − 手数料198 − 送金4,552 = **250円**で、計算どおり。結果 OK |
+| 返金 | 5,000円を全額返金し、売主 4,052円・紹介者 500円の送金をどちらも全額取り消せた。ただし Stripe 手数料 198円は返ってこないため、返金1件ごとに運営会社が 198円の赤字になる |
 | 注意 | API の `payment_method_types` 指定は使えなくなっていた。`automatic_payment_methods` に変更済み。社内プロキシ経由では `STRIPE_CA_BUNDLE` に証明書を指定する |
 
 ## 金額の決め方（仮置き）

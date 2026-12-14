@@ -216,3 +216,68 @@ def test_admin_import_and_payout(client):
     assert "1件を取り込みました" in r.get_data(as_text=True)
     out = client.post("/admin", data={"action": "payout"}).get_data(as_text=True)
     assert "1件・合計 4000円" in out
+
+
+# --- 返金時のStripe手数料の負担 ---------------------------------------------------
+
+def test_account_debit_fee_matches_test_mode_measurements():
+    # 2026-12-14 Stripeテストモードの実測値（連結アカウントからの引き落とし）
+    assert [sales.account_debit_fee(a) for a in (100, 198, 201, 233)] == [2, 3, 3, 3]
+    assert sales.debit_to_recover(198) == 201
+
+
+def test_refund_fee_borne_by_platform_by_default():
+    split = sales.compute_split(5000, 10, has_referrer=True)
+    plan = sales.plan_refund(split)
+    assert plan.bearer == "platform"
+    assert (plan.refund_yen, plan.reverse_seller_yen, plan.reverse_referral_yen) == (5000, 4052, 500)
+    assert (plan.seller_debit_yen, plan.platform_loss_yen, plan.seller_cost_yen) == (0, 198, 0)
+
+
+def test_refund_fee_borne_by_seller():
+    split = sales.compute_split(5000, 10, has_referrer=True)
+    plan = sales.plan_refund(split, "seller")
+    assert (plan.reverse_seller_yen, plan.reverse_referral_yen) == (4052, 500)
+    # 198円を取り戻すには、引き落とし手数料3円を足した201円を売主から引き落とす
+    assert (plan.seller_debit_yen, plan.platform_loss_yen, plan.seller_cost_yen) == (201, 0, 201)
+    assert plan.seller_debit_yen - sales.account_debit_fee(plan.seller_debit_yen) == split.stripe_fee_yen
+
+
+def test_refund_fee_bearer_setting(monkeypatch):
+    monkeypatch.delenv("ANYLINK_REFUND_FEE_BEARER", raising=False)
+    assert sales.refund_fee_bearer_from_env() == "platform"
+    monkeypatch.setenv("ANYLINK_REFUND_FEE_BEARER", "seller")
+    assert sales.refund_fee_bearer_from_env() == "seller"
+    monkeypatch.setenv("ANYLINK_REFUND_FEE_BEARER", "buyer")
+    with pytest.raises(sales.SaleError):
+        sales.refund_fee_bearer_from_env()
+    with pytest.raises(sales.SaleError):
+        sales.plan_refund(sales.compute_split(5000, 10, True), "buyer")
+
+
+@pytest.mark.parametrize("bearer,debit,loss", [("platform", "0円", "198円"), ("seller", "201円", "0円")])
+def test_admin_refund_uses_configured_bearer(tmp_path, bearer, debit, loss):
+    app = create_app(str(tmp_path / "a.sqlite3"), gateway=sales.DryRunGateway(), refund_fee_bearer=bearer)
+    c = app.test_client()
+    signup(c, "taro")
+    c.post("/u/taro/products", data={"title": "写真集PDF", "price_yen": "5000", "referral_percent": "10"})
+    signup(c, "hanako")
+    c.post("/p/1/buy", data={"ref": "hanako"})
+    admin = c.get("/admin").get_data(as_text=True)
+    assert "全額返金" in admin
+    done = c.post("/admin/sales/1/refund").get_data(as_text=True)
+    assert f"売主からの追加引き落とし</td><td>{debit}" in done
+    assert f"運営会社の赤字</td><td>{loss}" in done
+    assert "4052円" in done and "500円" in done
+    assert c.post("/admin/sales/1/refund").status_code == 400   # 二重返金しない
+
+
+# --- Stripe の登録画面（本人確認・口座登録） -----------------------------------------
+
+def test_stripe_onboarding_redirects_to_hosted_page_and_back(client):
+    signup(client, "taro")
+    assert "Stripe で本人確認・口座登録をする" in client.get("/u/taro/settings").get_data(as_text=True)
+    r = client.get("/u/taro/stripe")
+    assert r.status_code == 302 and "/u/taro/stripe/return" in r.headers["Location"]
+    back = client.get("/u/taro/stripe/return").get_data(as_text=True)
+    assert "Stripe の登録状況" in back

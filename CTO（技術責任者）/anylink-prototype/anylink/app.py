@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import io
+import json
 import os
 import re
 from datetime import date
@@ -32,10 +33,15 @@ def page(title: str, body_tpl: str, error: str | None = None, **ctx):
     return render_template_string(BASE, title=title, body=body, error=error)
 
 
-def create_app(db_path: str | None = None, gateway=None) -> Flask:
+def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str | None = None) -> Flask:
     app = Flask(__name__)
     app.config["DB_PATH"] = db_path or os.environ.get("ANYLINK_DB", "anylink.sqlite3")
     app.config["GATEWAY"] = gateway or sales.gateway_from_env()
+    # 返金時に戻らない Stripe 手数料の負担者。platform（初期値）/ seller。環境変数 ANYLINK_REFUND_FEE_BEARER でも指定できる
+    bearer = refund_fee_bearer or sales.refund_fee_bearer_from_env()
+    if bearer not in sales.REFUND_FEE_BEARERS:
+        raise sales.SaleError(f"返金手数料の負担者が不正です: {bearer}")
+    app.config["REFUND_FEE_BEARER"] = bearer
 
     def db():
         if "db" not in g:
@@ -116,7 +122,42 @@ def create_app(db_path: str | None = None, gateway=None) -> Flask:
 <label>預金種目（普通/当座）<input name="account_type" value="{{ u.account_type or '' }}"></label>
 <label>口座番号<input name="account_number" value="{{ u.account_number or '' }}"></label>
 <label>口座名義（カナ）<input name="account_holder_kana" value="{{ u.account_holder_kana or '' }}"></label>
-<button>保存</button></form>""", error=error, u=user)
+<button>保存</button></form>
+<h3>自分の商品を売る・紹介料を受け取る</h3>
+<p>本人確認と受け取り口座の登録は Stripe の画面で行います。ANYLINK は本人確認書類や口座番号を預かりません。</p>
+<p><a href="{{ url_for('stripe_onboarding', handle=u.handle) }}">Stripe で本人確認・口座登録をする</a></p>""", error=error, u=user)
+
+    def ensure_stripe_account(user):
+        if user["stripe_account"]:
+            return user["stripe_account"]
+        acct = app.config["GATEWAY"].create_connected_account(user["email"])
+        db().execute("UPDATE users SET stripe_account=? WHERE id=?", (acct, user["id"]))
+        db().commit()
+        return acct
+
+    @app.get("/u/<handle>/stripe")
+    def stripe_onboarding(handle):
+        """Stripe の登録画面（Account Links）へ送る。リンクは約5分・1回限りなので毎回作り直す。"""
+        user = get_user(handle)
+        acct = ensure_stripe_account(user)
+        url = app.config["GATEWAY"].onboarding_url(
+            acct, return_url=url_for("stripe_return", handle=handle, _external=True),
+            refresh_url=url_for("stripe_onboarding", handle=handle, _external=True))
+        return redirect(url)
+
+    @app.get("/u/<handle>/stripe/return")
+    def stripe_return(handle):
+        """Stripe の登録画面から戻ってきたところ。戻ってきただけでは完了とは限らないので状態を問い合わせる。"""
+        user = get_user(handle)
+        if not user["stripe_account"]:
+            return redirect(url_for("stripe_onboarding", handle=handle))
+        st = app.config["GATEWAY"].onboarding_status(user["stripe_account"])
+        return page("Stripe 登録状況", """<h1>Stripe の登録状況</h1>
+<table><tr><td>売上・紹介料の受け取り</td><td>{{ st.transfers }}</td></tr>
+<tr><td>口座への出金</td><td>{{ st.payouts }}</td></tr></table>
+{% if st.currently_due %}<p>まだ入力が必要な項目が {{ st.currently_due|length }} 件あります。
+<a href="{{ url_for('stripe_onboarding', handle=u.handle) }}">続きを入力する</a></p>{% else %}<p>登録は完了しています。</p>{% endif %}""",
+                    st=st, u=user)
 
     @app.post("/u/<handle>/items")
     def add_item(handle):
@@ -148,9 +189,7 @@ def create_app(db_path: str | None = None, gateway=None) -> Flask:
         title = request.form.get("title", "").strip()
         if not title:
             return page("商品の登録", "", error="商品名を入れてください"), 400
-        if not user["stripe_account"]:
-            acct = app.config["GATEWAY"].create_connected_account(user["email"])
-            db().execute("UPDATE users SET stripe_account=? WHERE id=?", (acct, user["id"]))
+        ensure_stripe_account(user)
         db().execute("INSERT INTO products (user_id, title, price_yen, referral_percent) VALUES (?, ?, ?, ?)",
                      (user["id"], title, price, rate))
         db().commit()
@@ -221,17 +260,18 @@ def create_app(db_path: str | None = None, gateway=None) -> Flask:
             if referrer is not None and referrer["id"] == p["seller_id"]:
                 referrer = None   # 自分の商品を自分で紹介しても紹介料は出さない
         if referrer is not None and not referrer["stripe_account"]:
-            acct = app.config["GATEWAY"].create_connected_account(referrer["email"])
-            db().execute("UPDATE users SET stripe_account=? WHERE id=?", (acct, referrer["id"]))
+            ensure_stripe_account(referrer)
             referrer = db().execute("SELECT * FROM users WHERE id=?", (referrer["id"],)).fetchone()
         split = sales.compute_split(p["price_yen"], p["referral_percent"], referrer is not None)
         result = app.config["GATEWAY"].charge_and_transfer(
             split, p["stripe_account"], referrer["stripe_account"] if referrer else None, p["title"])
         db().execute("""INSERT INTO sales (product_id, referrer_id, price_yen, stripe_fee_yen, platform_fee_yen,
-                        referral_yen, seller_yen, transfer_group, live) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                        referral_yen, seller_yen, transfer_group, live, payment_intent, transfers_json)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
                      (p["id"], referrer["id"] if referrer else None, split.price_yen, split.stripe_fee_yen,
                       split.platform_fee_yen, split.referral_yen, split.seller_yen,
-                      result["transfer_group"], int(result["live"])))
+                      result["transfer_group"], int(result["live"]), result.get("payment_intent"),
+                      json.dumps(result["transfers"])))
         db().commit()
         return page("購入完了", """<h1>購入しました（{{ '本番ではない' }}テスト）</h1>
 <table><tr><td>価格</td><td>{{ s.price_yen }}円</td></tr>
@@ -240,6 +280,32 @@ def create_app(db_path: str | None = None, gateway=None) -> Flask:
 <tr><td>紹介料</td><td>{{ s.referral_yen }}円</td></tr>
 <tr><td>売主の受取</td><td>{{ s.seller_yen }}円</td></tr></table>
 <p class="muted">送金: {{ r.transfers }} ／ {{ 'Stripeテストモード' if r.live else '計算のみ' }}</p>""", s=split, r=result)
+
+    @app.post("/admin/sales/<int:sale_id>/refund")
+    def refund_sale(sale_id):
+        row = db().execute("""SELECT s.*, u.stripe_account AS seller_account FROM sales s
+                              JOIN products p ON p.id=s.product_id JOIN users u ON u.id=p.user_id
+                              WHERE s.id=?""", (sale_id,)).fetchone()
+        if row is None:
+            abort(404)
+        if row["refunded"]:
+            return page("返金", "", error="この注文は返金済みです"), 400
+        split = sales.Split(row["price_yen"], row["stripe_fee_yen"], row["platform_fee_yen"],
+                            row["referral_yen"], row["seller_yen"])
+        plan = sales.plan_refund(split, app.config["REFUND_FEE_BEARER"])
+        sale = {"payment_intent": row["payment_intent"], "transfers": json.loads(row["transfers_json"] or "[]")}
+        result = app.config["GATEWAY"].refund(sale, plan, row["seller_account"])
+        db().execute("""UPDATE sales SET refunded=1, refund_fee_bearer=?, seller_debit_yen=?, platform_loss_yen=?
+                        WHERE id=?""", (plan.bearer, plan.seller_debit_yen, plan.platform_loss_yen, sale_id))
+        db().commit()
+        return page("返金", """<h1>返金しました（テスト）</h1>
+<table><tr><td>購入者へ返金</td><td>{{ p.refund_yen }}円</td></tr>
+<tr><td>売主への送金の取り消し</td><td>{{ p.reverse_seller_yen }}円</td></tr>
+<tr><td>紹介者への送金の取り消し</td><td>{{ p.reverse_referral_yen }}円</td></tr>
+<tr><td>戻らないStripe手数料の負担</td><td>{{ '売主' if p.bearer == 'seller' else '運営会社' }}</td></tr>
+<tr><td>売主からの追加引き落とし</td><td>{{ p.seller_debit_yen }}円</td></tr>
+<tr><td>運営会社の赤字</td><td>{{ p.platform_loss_yen }}円</td></tr></table>
+<p class="muted">{{ 'Stripeテストモード' if r.live else '計算のみ' }}</p><p><a href="/admin">戻る</a></p>""", p=plan, r=result)
 
     @app.route("/admin", methods=["GET", "POST"])
     def admin():
@@ -257,7 +323,17 @@ def create_app(db_path: str | None = None, gateway=None) -> Flask:
         rows = db().execute("""SELECT u.handle, c.asp, c.asp_order_id, c.commission_yen, c.user_share_yen,
                                c.operator_share_yen, c.status FROM conversions c JOIN users u ON u.id=c.user_id
                                ORDER BY c.id DESC LIMIT 200""").fetchall()
-        return page("運営画面", """<h1>報酬台帳</h1>{% if message %}<p>{{ message }}</p>{% endif %}
+        sales_rows = db().execute("""SELECT s.id, p.title, s.price_yen, s.seller_yen, s.referral_yen, s.refunded,
+                                     s.refund_fee_bearer, s.platform_loss_yen, s.seller_debit_yen
+                                     FROM sales s JOIN products p ON p.id=s.product_id
+                                     ORDER BY s.id DESC LIMIT 100""").fetchall()
+        return page("運営画面", """<h1>販売（自分の商品）</h1>
+<p class="muted">返金時に戻らないStripe手数料の負担: {{ '売主' if bearer == 'seller' else '運営会社' }}（設定 ANYLINK_REFUND_FEE_BEARER）</p>
+<table border="1" cellpadding="4"><tr><th>#</th><th>商品</th><th>価格</th><th>売主</th><th>紹介料</th><th>返金</th></tr>
+{% for s in sales_rows %}<tr><td>{{ s.id }}</td><td>{{ s.title }}</td><td>{{ s.price_yen }}</td><td>{{ s.seller_yen }}</td>
+<td>{{ s.referral_yen }}</td><td>{% if s.refunded %}返金済み（{{ '売主' if s.refund_fee_bearer == 'seller' else '運営' }}負担）
+{% else %}<form method="post" action="/admin/sales/{{ s.id }}/refund"><button>全額返金</button></form>{% endif %}</td></tr>{% endfor %}</table>
+<h1>報酬台帳</h1>{% if message %}<p>{{ message }}</p>{% endif %}
 <p class="muted">運営会社が承諾を得て一括受領する案件（バリューコマース・A8.netなど）の成果を、ASPの成果CSVから取り込みます。
 列: asp,asp_order_id,handle,commission_yen,status,occurred_on（status は pending/approved/received/reversed）</p>
 <form method="post"><input type="hidden" name="action" value="import"><textarea name="csv" rows="6"></textarea>
@@ -267,7 +343,8 @@ def create_app(db_path: str | None = None, gateway=None) -> Flask:
 <table border="1" cellpadding="4"><tr><th>利用者</th><th>ASP</th><th>注文</th><th>報酬</th><th>利用者80%</th><th>運営20%</th><th>状態</th></tr>
 {% for r in rows %}<tr><td>{{ r.handle }}</td><td>{{ r.asp }}</td><td>{{ r.asp_order_id }}</td><td>{{ r.commission_yen }}</td>
 <td>{{ r.user_share_yen }}</td><td>{{ r.operator_share_yen }}</td><td>{{ r.status }}</td></tr>{% endfor %}</table>""",
-                    error=error, message=message, rows=rows, min=ledger.MIN_PAYOUT_YEN)
+                    error=error, message=message, rows=rows, min=ledger.MIN_PAYOUT_YEN,
+                    sales_rows=sales_rows, bearer=app.config["REFUND_FEE_BEARER"])
 
     return app
 

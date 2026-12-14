@@ -10,6 +10,8 @@
  4. 売主へ 4,052円、紹介者へ 500円を送金（source_transaction 付き）
  5. 運営会社の手元に残る額が「運営手数料 250円」になっているか、実際の手数料で確かめる
  6. 返金したときに、売主・紹介者への送金を取り消せるか確かめる（transfer reversal）
+ 7. 戻らない Stripe 手数料を「運営会社負担」「売主負担（account debit で引き落とし）」の両方で通す
+ 8. 本番用の作り方（本人情報は空）で連結アカウントを作り、Stripe の登録画面へのリンクを発行する
 """
 
 from __future__ import annotations
@@ -101,9 +103,52 @@ def wait_transfers_active(acct_id: str, timeout=60) -> None:
     raise SystemExit(f"{acct_id} の送金受け取り（stripe_transfers）が active になりません: {status} / 未提出: {due}")
 
 
+def bt(obj_id_or_obj, kind):
+    """運営会社の残高に効いた額（net）を返す。"""
+    if kind == "charge":
+        return stripe.Charge.retrieve(obj_id_or_obj, expand=["balance_transaction"]).balance_transaction
+    if kind == "refund":
+        return stripe.Refund.retrieve(obj_id_or_obj, expand=["balance_transaction"]).balance_transaction
+    raise ValueError(kind)
+
+
+def run_cycle(gw, seller, referrer, bearer) -> bool:
+    """決済→振り分け→全額返金を1回通し、運営会社と売主の損益が設定どおりか確かめる。"""
+    print(f"\n=== 返金手数料の負担: {'運営会社' if bearer == 'platform' else '売主'}（{bearer}） ===")
+    split = sales.compute_split(PRICE, REFERRAL_PERCENT, has_referrer=True)
+    sale = gw.charge_and_transfer(split, seller, referrer, f"ANYLINK Connect E2E ({bearer})")
+    pi = stripe.PaymentIntent.retrieve(sale["payment_intent"])
+    charge_bt = bt(pi.latest_charge, "charge")
+    transferred = sum(t["amount"] for t in sale["transfers"])
+    platform_after_sale = charge_bt.net - transferred
+    print(f"  決済 {PRICE}円 → 手数料 {charge_bt.fee}円 / 売主 {split.seller_yen}円・紹介者 {split.referral_yen}円へ送金"
+          f" / 運営会社の手元 {platform_after_sale}円（期待値 {split.platform_fee_yen}円）")
+    ok = charge_bt.fee == split.stripe_fee_yen and platform_after_sale == split.platform_fee_yen
+
+    plan = sales.plan_refund(split, bearer)
+    res = gw.refund(sale, plan, seller)
+    refund_bt = bt(res["refund"], "refund")
+    reversed_total = sum(r["amount"] for r in res["reversals"])
+    debit_net = bt(res["seller_debit"], "charge").net if res["seller_debit"] else 0
+    platform_total = platform_after_sale + reversed_total + refund_bt.net + debit_net
+    # 返金後の運営会社の損益は「運営手数料250円 − 返金による赤字」ではなく、手数料も返さないので −赤字 になる
+    expected_platform = -plan.platform_loss_yen
+    seller_total = split.seller_yen - next(r["amount"] for r in res["reversals"]
+                                           if r["transfer"] == sale["transfers"][0]["id"]) - plan.seller_debit_yen
+    print(f"  返金 {-refund_bt.net}円 / 送金の取り消し {reversed_total}円 / 売主からの引き落とし {plan.seller_debit_yen}円"
+          f"（運営会社に入ったのは {debit_net}円）")
+    print(f"  この1件の最終損益: 運営会社 {platform_total}円（期待値 {expected_platform}円）、"
+          f"売主 {seller_total}円（期待値 {-plan.seller_cost_yen}円）、紹介者 0円")
+    ok = ok and reversed_total == split.seller_yen + split.referral_yen
+    ok = ok and platform_total == expected_platform and seller_total == -plan.seller_cost_yen
+    print("  →", "OK" if ok else "NG")
+    return ok
+
+
 def main():
     setup()
-    print("1. アカウント作成")
+    gw = sales.StripeTestGateway(stripe.api_key)
+    print("1. アカウント作成（本人情報をAPIで入れる、テスト専用の作り方）")
     seller = create_individual("ﾔﾏﾀﾞ", "ﾀﾛｳ", "山田", "太郎", "seller-test@example.com")
     referrer = create_individual("ｻﾄｳ", "ﾊﾅｺ", "佐藤", "花子", "referrer-test@example.com")
     print("   売主", seller, "／ 紹介者", referrer)
@@ -111,31 +156,19 @@ def main():
     wait_transfers_active(seller)
     wait_transfers_active(referrer)
 
-    print("3-4. 決済と振り分け")
-    split = sales.compute_split(PRICE, REFERRAL_PERCENT, has_referrer=True)
-    gw = sales.StripeTestGateway(stripe.api_key)
-    result = gw.charge_and_transfer(split, seller, referrer, "ANYLINK Connect E2E")
-    print("  ", result)
+    ok = run_cycle(gw, seller, referrer, "platform")
+    ok = run_cycle(gw, seller, referrer, "seller") and ok
 
-    print("5. 運営会社の手元に残る額")
-    pi = stripe.PaymentIntent.retrieve(result["payment_intent"])
-    ch = stripe.Charge.retrieve(pi.latest_charge, expand=["balance_transaction"])
-    fee = ch.balance_transaction.fee
-    transferred = sum(t["amount"] for t in result["transfers"])
-    platform_net = PRICE - fee - transferred
-    print(f"   決済 {PRICE}円 − 手数料 {fee}円（見積もり {split.stripe_fee_yen}円）− 送金 {transferred}円 = {platform_net}円"
-          f"（期待値 {split.platform_fee_yen}円）")
-    ok = fee == split.stripe_fee_yen and platform_net == split.platform_fee_yen
+    print("\n3. Stripe の登録画面へのリンク（本番で使う作り方：本人情報は空で作り、本人が Stripe の画面で入力）")
+    acct = gw.create_connected_account("onboarding-test@example.com")
+    url = gw.onboarding_url(acct, "http://localhost:5000/u/test/stripe/return", "http://localhost:5000/u/test/stripe")
+    status = gw.onboarding_status(acct)
+    print(f"   {acct}: リンク {url.split('/setup/')[0]}/setup/…（有効期限 約5分・1回限り）")
+    print(f"   登録前の状態: 受け取り {status['transfers']} / 出金 {status['payouts']} / 本人の入力待ち {len(status['currently_due'])}項目")
+    link_ok = url.startswith("https://connect.stripe.com/") and status["transfers"] != "active"
+    ok = ok and link_ok
 
-    print("6. 返金と送金の取り消し")
-    stripe.Refund.create(payment_intent=pi.id)
-    for t in result["transfers"]:
-        stripe.Transfer.create_reversal(t["id"])
-        tr = stripe.Transfer.retrieve(t["id"])
-        print(f"   {t['destination']}: 送金 {tr.amount}円 → 取り消し {tr.amount_reversed}円")
-        ok = ok and tr.amount_reversed == tr.amount
-
-    print("結果:", "OK" if ok else "NG（上の数字を確認）")
+    print("\n結果:", "OK" if ok else "NG（上の数字を確認）")
     return 0 if ok else 1
 
 

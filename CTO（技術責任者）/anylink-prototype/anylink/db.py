@@ -36,7 +36,10 @@ CREATE TABLE IF NOT EXISTS sales (
     referrer_id INTEGER REFERENCES users(id),
     price_yen INTEGER NOT NULL, stripe_fee_yen INTEGER NOT NULL, platform_fee_yen INTEGER NOT NULL,
     referral_yen INTEGER NOT NULL, seller_yen INTEGER NOT NULL,
-    transfer_group TEXT NOT NULL, live INTEGER NOT NULL
+    transfer_group TEXT NOT NULL, live INTEGER NOT NULL,
+    payment_intent TEXT, transfers_json TEXT,                -- 返金時に送金を取り消すための記録
+    refunded INTEGER NOT NULL DEFAULT 0, refund_fee_bearer TEXT,
+    seller_debit_yen INTEGER, platform_loss_yen INTEGER
 );
 CREATE TABLE IF NOT EXISTS conversions (     -- 運営会社が一括受領する案件の成果
     id INTEGER PRIMARY KEY,

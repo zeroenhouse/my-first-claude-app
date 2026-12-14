@@ -111,6 +111,9 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
         return page("設定", """
 <h1>{{ u.display_name }} さんの設定</h1>
 <p>各ASPには、ご自身で登録してIDを取得してください。ANYLINKはあなたのIDをリンクに入れるだけで、報酬はASPからあなたに直接支払われます。</p>
+<p class="pr">各ASPの管理画面で、あなたのショップのURL <code>{{ request.host_url }}u/{{ u.handle }}</code> を「サイト（メディア）」として必ず登録してください。
+登録の無いURLでリンクを使うと、契約解除の対象になることがあります。Amazonは内容の少ないページだけでは審査に通りにくいため、
+ご自身のブログやSNSも併せて登録しておくことをおすすめします。</p>
 <form method="post">
 <label>AmazonアソシエイトのトラッキングID（例: name-22）<input name="amazon_tag" value="{{ u.amazon_tag or '' }}"></label>
 <label>楽天アフィリエイトID<input name="rakuten_id" value="{{ u.rakuten_id or '' }}"></label>
@@ -205,9 +208,17 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
 <h1>{{ u.display_name }} のショップ</h1>
 <h2>おすすめ商品</h2><ul>
 {% for i in items %}<li>{% if i.monetized %}<span class="tag">PR</span> {% endif %}
-<a href="/go/{{ i.id }}" rel="sponsored nofollow">{{ i.title }}</a>
+<a href="{{ i.link_url }}" data-click="{{ i.id }}" rel="sponsored nofollow">{{ i.title }}</a>
 <span class="muted">（{{ i.store }}・クリック {{ i.clicks }}）</span>{% if i.comment %}<br>{{ i.comment }}{% endif %}</li>
 {% else %}<li class="muted">まだありません</li>{% endfor %}</ul>
+{% if has_amazon %}<p class="muted">Amazonのアソシエイトとして、{{ u.display_name }}は適格販売により収入を得ています。</p>{% endif %}
+<script>
+// リンク先はASPが発行したURLのまま。クリック数は遷移を妨げずに別送する（リダイレクトしない）
+document.addEventListener("click", function (e) {
+  var a = e.target.closest("a[data-click]");
+  if (a && navigator.sendBeacon) navigator.sendBeacon("/click/" + a.dataset.click);
+});
+</script>
 <h2>{{ u.display_name }} の商品</h2><ul>
 {% for p in products %}<li><a href="/p/{{ p.id }}">{{ p.title }}</a> {{ '{:,}'.format(p.price_yen) }}円
 <span class="muted">紹介料 {{ p.referral_percent }}%・紹介用URL /p/{{ p.id }}?ref=あなたのID</span></li>
@@ -223,16 +234,19 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
 <label>価格（円）<input name="price_yen" type="number" min="100" required></label>
 <label>紹介料率（%・0〜50）<input name="referral_percent" type="number" min="0" max="50" value="10"></label>
 <button>登録</button></form>
-<p class="muted"><a href="/u/{{ u.handle }}/settings">設定</a></p>""", u=user, items=items, products=products, pr=PR_NOTICE)
+<p class="muted"><a href="/u/{{ u.handle }}/settings">設定</a></p>""", u=user, items=items, products=products, pr=PR_NOTICE,
+                    has_amazon=any(i["store"] == "amazon" and i["monetized"] for i in items))
 
-    @app.get("/go/<int:item_id>")
-    def go(item_id):
-        item = db().execute("SELECT * FROM items WHERE id=?", (item_id,)).fetchone()
-        if item is None:
-            abort(404)
+    @app.post("/click/<int:item_id>")
+    def click(item_id):
+        """クリック数の記録だけを行う。ストアへの遷移は、ページ上のASP発行URLへ直接行う。
+
+        以前は /go/ID で302リダイレクトしていたが、Amazonのプログラムポリシー（リンク元を不明瞭にする
+        リダイレクト・短縮リンクの禁止）と楽天のガイドライン（独自の短縮URL・リンク先の変更の禁止）に
+        触れるおそれが高いため廃止した（2026-12-14）。"""
         db().execute("UPDATE items SET clicks = clicks + 1 WHERE id=?", (item_id,))
         db().commit()
-        return redirect(item["link_url"], code=302)
+        return ("", 204)
 
     @app.get("/p/<int:product_id>")
     def product(product_id):

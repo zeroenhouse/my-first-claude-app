@@ -174,8 +174,11 @@ def test_full_flow(client):
     assert r.status_code == 302
     shop = client.get("/u/taro").get_data(as_text=True)
     assert "【PR】" in shop and "コーヒー豆" in shop and 'rel="sponsored nofollow"' in shop
-    go = client.get("/go/1")
-    assert go.status_code == 302 and go.headers["Location"] == "https://www.amazon.co.jp/dp/B0ABCDEFGH?tag=taro-22"
+    # リンクはASP発行URLを直接置く（リダイレクトしない）。クリック数は別送で記録
+    assert 'href="https://www.amazon.co.jp/dp/B0ABCDEFGH?tag=taro-22"' in shop
+    assert "Amazonのアソシエイトとして" in shop
+    assert client.get("/go/1").status_code == 404
+    assert client.post("/click/1").status_code == 204
     assert "クリック 1" in client.get("/u/taro").get_data(as_text=True)
 
     # 自分の商品を登録し、別の利用者の紹介で売れる

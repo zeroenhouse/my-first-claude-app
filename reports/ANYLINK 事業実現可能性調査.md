@@ -215,16 +215,17 @@ A8.net のメディア会員利用規約（2026年12月1日改訂）は、共通
 
 | 相手先 | 目的 | 窓口 | 状態 | 備考 |
 |---|---|---|---|---|
-| **バリューコマース（NAINS AFFILIATE）** | 第11条のネットワークメディア承諾、第14条の報酬還元承諾の条件、誓約書の様式、審査基準、Yahoo!ショッピング案件の扱い | 非会員向けフォーム https://aff.valuecommerce.ne.jp/inquiry/inquiryAsNonMember （会員向けは /inquiry/inquiryAs）([問い合わせ](https://www.valuecommerce.ne.jp/contact/)) | **文面作成済み・未送信**（ウェブフォームに転記して送る） | **最優先。** 国内還元の第一経路。メールアドレスの表示はない |
-| A8.net（ファンコミュニケーションズ） | 第三者媒体（8.1.4）、インセンティブ（8.1.8）、第三者利用（9.2）の承認条件、成果条件の表示範囲 | https://support.a8.net/as/contact/ （www.a8.net トップからリンク） | 文面作成済み・未送信 | 第2の国内経路 |
+| **バリューコマース（NAINS AFFILIATE）** | 第11条のネットワークメディア承諾、第14条の報酬還元承諾の条件、誓約書の様式、審査基準、Yahoo!ショッピング案件の扱い | 非会員向けフォーム https://aff.valuecommerce.ne.jp/inquiry/inquiryAsNonMember （会員向けは /inquiry/inquiryAs）([問い合わせ](https://www.valuecommerce.ne.jp/contact/)) | 文面改訂済み・未送信（2026-12-15。条項番号、税抜80％、リダイレクトなしを反映。署名「山田」） | **最優先。** 国内還元の第一経路。メールアドレスの表示はない |
+| A8.net（ファンコミュニケーションズ） | 第三者媒体（8.1.4）、インセンティブ（8.1.8）、第三者利用（9.2）の承認条件、成果条件の表示範囲 | https://support.a8.net/as/contact/ （www.a8.net トップからリンク） | 文面改訂済み・未送信（2026-12-15。条項番号、税抜80％、リダイレクトなしを反映。署名「山田」） | 第2の国内経路 |
 | Admitad | 日本法人のサブネットワーク契約、UAE のライセンス要件の扱い、80％再分配、支払通貨、日本向け広告主の数 | welcome@admitad.com ([Admitad contacts](https://www.admitad.com/contacts/)) | 文面作成済み・未送信 | 違約金条項（50,000 AED）についても確認する |
 | Awin | 日本法人の可否、インセンティブ用の別アカウント、Subnetwork Code of Conduct の本文 | パブリッシャー向けフォーム https://success.awin.com/s/contactsupport ほかライブチャット | 文面作成済み・未送信（ウェブフォームに転記して送る） | 円建て支払いなし |
 | Impact.com | 日本法人の可否、ブランドごとの承認、パートナー規約本文 | サポートチケット https://app.impact.com/support/portal.ihtml?createTicket=true& （ログインが必要とみられる） | 文面作成済み・未送信（ウェブフォームに転記して送る） | 営業窓口は未確認 |
 | Skimlinks（Taboola） | Shopping Platforms 向け個別契約の有無と条件、分配率 | 契約通知先 accounts@skimlinks.com（ToS 12.1）、サポート https://support.skimlinks.com/hc/en-us | 文面作成済み・未送信 | 標準規約では不適。個別契約があれば再評価する |
 | Wildfire Systems | ホワイトラベルの日本対応、利用者の媒体に置くリンクの可否、料金、利用規約 | Contact Us フォーム https://www.wildfire-corp.com/contact-us | 文面作成済み・未送信（ウェブフォームに転記して送る） | メールアドレスの表示はない |
-| Amazon アソシエイト（日本） | BYO-ID で ANYLINK 上のページを利用者の「サイト」として登録できるか | お問い合わせフォーム https://affiliate.amazon.co.jp/contact | 未作成（ウェブフォーム。登録メールアドレスが必須で、実質的に会員向け） | 親アカウント型の例外は規約上見当たらないため、照会の主眼は BYO-ID に移す |
+| Amazon アソシエイト（日本） | BYO-ID で ANYLINK 上のページを利用者の「サイト」として登録できるか | お問い合わせフォーム https://affiliate.amazon.co.jp/contact | 文面作成済み・未送信（2026-12-15。ANYLINK上のページを利用者のサイトとして登録できるか、リダイレクトなしのクリック計測の可否を質問） | 親アカウント型の例外は規約上見当たらないため、照会の主眼は BYO-ID に移す |
+| 楽天アフィリエイト | 利用者ページが「プロフィールリンクまとめツール」と同様に扱われるか、競合禁止に当たらないか | FAQサイト https://affiliate.faq.rakuten.net/ 内の窓口（フォームの所在は未確認） | 文面作成済み・未送信（2026-12-15） | ガイドラインでまとめツールは明示的に可 |
 | LinkApprove | サブネットワーク／CPAネットワークとしての可否 | support@linkapprove.com ([LinkApprove contact](https://linkapprove.com/contact)) | **返信待ち**（送信元アカウントの確認も未了） | 正体はクリエイター向けのサブアフィリエイト・ネットワーク（LinkApprove LLC、米国ミズーリ州）と判明。自分の媒体に限り、多重構造になるため不適の可能性が高い。返信が来ても優先度は低い |
-| Stripe Japan | 紹介分配の運用審査、禁止業種との関係、入金スケジュール | — | 未作成 | 料金とアカウント種別は公式ドキュメントで確認済み |
+| Stripe Japan | 紹介分配の運用審査、禁止業種との関係、入金スケジュール | 営業窓口フォーム https://stripe.com/jp/contact/sales | 文面作成済み・未送信（2026-12-15。Stripe料金方式で手数料が免除されるか、紹介分配の審査、account debit、ゆうちょ銀行、本人確認書類） | 料金とアカウント種別は公式ドキュメントで確認済み |
 | GMOあおぞらネット銀行 | 法人口座の開設、銀行API（プライベート接続）の申込、スタートアップ施策の条件 | 銀行APIは法人口座保有者に限定 ([API申込](https://gmo-aozora.com/business/api-cooperation/api-application.html)) | 未着手 | 本番接続まで約3か月かかるため、早めに着手する |
 | 弁護士（金融規制・消費者法）、税理士 | 上記の質問リスト | — | 未依頼 | ローンチ前に書面意見を取得する |
 | 金融庁 | ノーアクションレター／グレーゾーン解消制度 | — | 未検討 | 弁護士意見を踏まえて判断する |

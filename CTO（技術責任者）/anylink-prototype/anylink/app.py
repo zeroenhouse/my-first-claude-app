@@ -349,7 +349,7 @@ document.addEventListener("click", function (e) {
 {% else %}<form method="post" action="/admin/sales/{{ s.id }}/refund"><button>全額返金</button></form>{% endif %}</td></tr>{% endfor %}</table>
 <h1>報酬台帳</h1>{% if message %}<p>{{ message }}</p>{% endif %}
 <p class="muted">運営会社が承諾を得て一括受領する案件（バリューコマース・A8.netなど）の成果を、ASPの成果CSVから取り込みます。
-列: asp,asp_order_id,handle,commission_yen,status,occurred_on（status は pending/approved/received/reversed）</p>
+列: asp,asp_order_id,handle,commission_yen,status,occurred_on（commission_yen は税抜の報酬額。利用者分はその80%。status は pending/approved/received/reversed）</p>
 <form method="post"><input type="hidden" name="action" value="import"><textarea name="csv" rows="6"></textarea>
 <button>取り込む</button></form>
 <form method="post"><input type="hidden" name="action" value="payout">

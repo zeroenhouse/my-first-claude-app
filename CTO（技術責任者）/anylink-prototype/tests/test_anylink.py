@@ -156,68 +156,186 @@ def test_live_keys_are_refused():
 
 # --- 画面の一連の流れ ---------------------------------------------------------
 
+PASSWORD = "correct-horse-1"
+
+
 @pytest.fixture
-def client(tmp_path):
-    app = create_app(str(tmp_path / "app.sqlite3"), gateway=sales.DryRunGateway())
+def app(tmp_path):
+    return create_app(str(tmp_path / "app.sqlite3"), gateway=sales.DryRunGateway(), admin_handles=("boss",),
+                      secret_key="test")
+
+
+@pytest.fixture
+def client(app):
     return app.test_client()
 
 
-def signup(client, handle):
-    return client.post("/signup", data={"handle": handle, "display_name": handle, "email": f"{handle}@example.com"})
+def csrf(c):
+    with c.session_transaction() as s:
+        s.setdefault("csrf", "test-token")
+        return s["csrf"]
 
 
-def test_full_flow(client):
-    assert signup(client, "taro").status_code == 302
-    client.post("/u/taro/settings", data={"amazon_tag": "taro-22"})
-    r = client.post("/u/taro/items", data={"url": "https://www.amazon.co.jp/dp/B0ABCDEFGH",
-                                           "title": "コーヒー豆", "comment": "毎朝飲んでいます"})
-    assert r.status_code == 302
-    shop = client.get("/u/taro").get_data(as_text=True)
-    assert "【PR】" in shop and "コーヒー豆" in shop and 'rel="sponsored nofollow"' in shop
+def post(c, url, data=None, **kw):
+    d = dict(data or {})
+    d.setdefault("csrf_token", csrf(c))
+    return c.post(url, data=d, **kw)
+
+
+def signup(c, handle, password=PASSWORD):
+    return post(c, "/signup", {"handle": handle, "display_name": handle, "email": f"{handle}@example.com",
+                               "password": password, "agree": "1"})
+
+
+def test_full_flow(app):
+    taro = app.test_client()
+    assert signup(taro, "taro").status_code == 302
+    assert post(taro, "/me/settings", {"display_name": "太郎", "amazon_tag": "taro-22"}).status_code == 302
+    r = post(taro, "/me/items", {"url": "https://www.amazon.co.jp/dp/B0ABCDEFGH",
+                                 "title": "コーヒー豆", "comment": "毎朝飲んでいます"})
+    assert r.status_code == 303
+    shop = app.test_client().get("/u/taro").get_data(as_text=True)   # 未ログインの訪問者から見る
+    assert "【PR】" in shop and "コーヒー豆" in shop and 'rel="sponsored nofollow noopener"' in shop
     # リンクはASP発行URLを直接置く（リダイレクトしない）。クリック数は別送で記録
     assert 'href="https://www.amazon.co.jp/dp/B0ABCDEFGH?tag=taro-22"' in shop
-    assert "Amazonのアソシエイトとして" in shop
-    assert client.get("/go/1").status_code == 404
-    assert client.post("/click/1").status_code == 204
-    assert "クリック 1" in client.get("/u/taro").get_data(as_text=True)
+    assert "Amazonのアソシエイトとして、太郎は" in shop
+    assert taro.get("/go/1").status_code == 404
+    assert app.test_client().post("/click/1").status_code == 204     # CSRF対象外（sendBeacon）
+    assert ">1</td>" in taro.get("/me").get_data(as_text=True)
 
-    # 自分の商品を登録し、別の利用者の紹介で売れる
-    client.post("/u/taro/products", data={"title": "写真集PDF", "price_yen": "5000", "referral_percent": "10"})
-    signup(client, "hanako")
-    page = client.get("/p/1?ref=hanako").get_data(as_text=True)
+    # 自分の商品を出品し、別の利用者の紹介で、未ログインの購入者に売れる
+    post(taro, "/me/products", {"title": "写真集PDF", "price_yen": "5000", "referral_percent": "10"})
+    signup(app.test_client(), "hanako")
+    buyer = app.test_client()
+    page = buyer.get("/p/1?ref=hanako").get_data(as_text=True)
     assert "hanako さんの紹介" in page
-    done = client.post("/p/1/buy", data={"ref": "hanako"}).get_data(as_text=True)
+    done = post(buyer, "/p/1/buy", {"ref": "hanako"}).get_data(as_text=True)
     assert "4052円" in done and "500円" in done
+    dash = taro.get("/me").get_data(as_text=True)
+    assert "4,052円" in dash
 
 
 def test_self_referral_pays_no_referral(client):
     signup(client, "taro")
-    client.post("/u/taro/products", data={"title": "PDF", "price_yen": "1000", "referral_percent": "20"})
-    done = client.post("/p/1/buy", data={"ref": "taro"}).get_data(as_text=True)
+    post(client, "/me/products", {"title": "PDF", "price_yen": "1000", "referral_percent": "20"})
+    done = post(client, "/p/1/buy", {"ref": "taro"}).get_data(as_text=True)
     assert "紹介料</td><td>0円" in done
 
 
 def test_bad_settings_are_rejected(client):
     signup(client, "taro")
-    r = client.post("/u/taro/settings", data={"amazon_tag": "taro"})
-    assert "-22" in r.get_data(as_text=True)
+    r = post(client, "/me/settings", {"display_name": "太郎", "amazon_tag": "taro", "bank_code": "12"})
+    body = r.get_data(as_text=True)
+    assert r.status_code == 400 and "-22" in body and "銀行コードは半角数字4桁" in body
 
 
 def test_html_is_escaped(client):
     signup(client, "taro")
-    client.post("/u/taro/items", data={"url": "https://example.com/x", "title": "<script>alert(1)</script>"})
+    post(client, "/me/items", {"url": "https://example.com/x", "title": "<script>alert(1)</script>"})
     body = client.get("/u/taro").get_data(as_text=True)
     assert "<script>alert(1)</script>" not in body
 
 
-def test_admin_import_and_payout(client):
+# --- ログイン・権限 -------------------------------------------------------------
+
+def test_signup_validation(client):
+    r = post(client, "/signup", {"handle": "admin", "display_name": "x", "email": "bad", "password": "short"})
+    body = r.get_data(as_text=True)
+    assert r.status_code == 400
+    assert "使えない語" in body and "メールアドレス" in body and "10字以上" in body and "同意" in body
     signup(client, "taro")
-    client.post("/u/taro/settings", data={"bank_code": "0310", "branch_code": "101", "account_type": "普通",
-                                          "account_number": "1111111", "account_holder_kana": "ﾀﾛｳ"})
-    r = client.post("/admin", data={"action": "import", "csv":
+    r = signup(client, "taro")
+    assert r.status_code == 400 and "使われています" in r.get_data(as_text=True)
+
+
+def test_password_is_hashed_and_login_works(app, tmp_path):
+    c = app.test_client()
+    signup(c, "taro")
+    row = connect(app.config["DB_PATH"]).execute("SELECT password_hash FROM users").fetchone()
+    assert PASSWORD not in row["password_hash"]
+    post(c, "/logout")
+    assert c.get("/me").status_code == 302
+    assert post(c, "/login", {"login": "taro", "password": "wrong-password"}).status_code == 400
+    r = post(c, "/login", {"login": "taro@example.com", "password": PASSWORD, "next": "/me/settings"})
+    assert r.status_code == 302 and r.headers["Location"].endswith("/me/settings")
+    assert c.get("/me").status_code == 200
+
+
+def test_login_does_not_redirect_offsite(client):
+    signup(client, "taro")
+    post(client, "/logout")
+    r = post(client, "/login", {"login": "taro", "password": PASSWORD, "next": "//evil.example/"})
+    assert r.headers["Location"].endswith("/me")
+
+
+def test_login_lockout(client):
+    signup(client, "taro")
+    post(client, "/logout")
+    for _ in range(10):
+        post(client, "/login", {"login": "taro", "password": "nope-nope-nope"})
+    assert post(client, "/login", {"login": "taro", "password": PASSWORD}).status_code == 429
+
+
+def test_pages_require_login(client):
+    for url in ("/me", "/me/settings", "/me/stripe", "/admin"):
+        r = client.get(url)
+        assert r.status_code == 302 and "/login" in r.headers["Location"]
+
+
+def test_cannot_delete_other_users_items(app):
+    taro, hanako = app.test_client(), app.test_client()
+    signup(taro, "taro")
+    post(taro, "/me/items", {"url": "https://example.com/x", "title": "taroの棚"})
+    post(taro, "/me/products", {"title": "PDF", "price_yen": "1000", "referral_percent": "10"})
+    signup(hanako, "hanako")
+    assert post(hanako, "/me/items/1/delete").status_code == 404
+    assert post(hanako, "/me/products/1/delete").status_code == 404
+    assert "taroの棚" in taro.get("/u/taro").get_data(as_text=True)
+    assert post(taro, "/me/products/1/delete").status_code == 303
+    assert taro.get("/p/1").status_code == 404       # 販売停止した商品は買えない
+    assert post(taro, "/me/items/1/delete").status_code == 303
+    assert "taroの棚" not in taro.get("/u/taro").get_data(as_text=True)
+
+
+def test_csrf_is_required(client):
+    signup(client, "taro")
+    r = client.post("/me/items", data={"url": "https://example.com/x", "title": "t"})
+    assert r.status_code == 400 and "有効期限" in r.get_data(as_text=True)
+    r = client.post("/me/items", data={"url": "https://example.com/x", "title": "t", "csrf_token": "wrong"})
+    assert r.status_code == 400
+
+
+def test_admin_only_for_admin_handles(app):
+    c = app.test_client()
+    signup(c, "taro")
+    assert c.get("/admin").status_code == 403
+    assert post(c, "/admin/sales/1/refund").status_code == 403
+    boss = app.test_client()
+    signup(boss, "boss")
+    assert boss.get("/admin").status_code == 200
+
+
+def test_security_headers_and_public_pages(client):
+    for url in ("/", "/terms", "/privacy", "/tokushoho", "/disclosure", "/signup", "/login", "/healthz"):
+        r = client.get(url)
+        assert r.status_code == 200, url
+        assert r.headers["X-Frame-Options"] == "DENY"
+        assert "script-src 'self'" in r.headers["Content-Security-Policy"]
+    assert "草案" in client.get("/terms").get_data(as_text=True)
+    assert client.get("/u/nobody").status_code == 404
+
+
+def test_admin_import_and_payout(app):
+    taro, boss = app.test_client(), app.test_client()
+    signup(taro, "taro")
+    post(taro, "/me/settings", {"display_name": "taro", "bank_code": "0310", "branch_code": "101",
+                                "account_type": "普通", "account_number": "1111111", "account_holder_kana": "ﾀﾛｳ"})
+    signup(boss, "boss")
+    r = post(boss, "/admin", {"action": "import", "csv":
         "asp,asp_order_id,handle,commission_yen,status,occurred_on\nvc,o1,taro,5000,received,2026-10-01"})
     assert "1件を取り込みました" in r.get_data(as_text=True)
-    out = client.post("/admin", data={"action": "payout"}).get_data(as_text=True)
+    assert "4,000円" in taro.get("/me").get_data(as_text=True)     # 利用者のマイページに振込予定として出る
+    out = post(boss, "/admin", {"action": "payout"}).get_data(as_text=True)
     assert "1件・合計 4000円" in out
 
 
@@ -260,27 +378,46 @@ def test_refund_fee_bearer_setting(monkeypatch):
 
 @pytest.mark.parametrize("bearer,debit,loss", [("platform", "0円", "198円"), ("seller", "201円", "0円")])
 def test_admin_refund_uses_configured_bearer(tmp_path, bearer, debit, loss):
-    app = create_app(str(tmp_path / "a.sqlite3"), gateway=sales.DryRunGateway(), refund_fee_bearer=bearer)
-    c = app.test_client()
-    signup(c, "taro")
-    c.post("/u/taro/products", data={"title": "写真集PDF", "price_yen": "5000", "referral_percent": "10"})
-    signup(c, "hanako")
-    c.post("/p/1/buy", data={"ref": "hanako"})
-    admin = c.get("/admin").get_data(as_text=True)
+    app = create_app(str(tmp_path / "a.sqlite3"), gateway=sales.DryRunGateway(), refund_fee_bearer=bearer,
+                     admin_handles=("boss",), secret_key="test")
+    taro, boss = app.test_client(), app.test_client()
+    signup(taro, "taro")
+    post(taro, "/me/products", {"title": "写真集PDF", "price_yen": "5000", "referral_percent": "10"})
+    signup(app.test_client(), "hanako")
+    post(app.test_client(), "/p/1/buy", {"ref": "hanako"})
+    signup(boss, "boss")
+    admin = boss.get("/admin").get_data(as_text=True)
     assert "全額返金" in admin
-    done = c.post("/admin/sales/1/refund").get_data(as_text=True)
+    done = post(boss, "/admin/sales/1/refund").get_data(as_text=True)
     assert f"売主からの追加引き落とし</td><td>{debit}" in done
     assert f"運営会社の赤字</td><td>{loss}" in done
     assert "4052円" in done and "500円" in done
-    assert c.post("/admin/sales/1/refund").status_code == 400   # 二重返金しない
+    assert post(boss, "/admin/sales/1/refund").status_code == 400   # 二重返金しない
 
 
 # --- Stripe の登録画面（本人確認・口座登録） -----------------------------------------
 
 def test_stripe_onboarding_redirects_to_hosted_page_and_back(client):
     signup(client, "taro")
-    assert "Stripe で本人確認・口座登録をする" in client.get("/u/taro/settings").get_data(as_text=True)
-    r = client.get("/u/taro/stripe")
-    assert r.status_code == 302 and "/u/taro/stripe/return" in r.headers["Location"]
-    back = client.get("/u/taro/stripe/return").get_data(as_text=True)
+    assert "Stripe で本人確認・口座登録をする" in client.get("/me/settings").get_data(as_text=True)
+    r = client.get("/me/stripe")
+    assert r.status_code == 302 and "/me/stripe/return" in r.headers["Location"]
+    back = client.get("/me/stripe/return").get_data(as_text=True)
     assert "Stripe の登録状況" in back
+
+
+def test_old_database_is_migrated(tmp_path):
+    import sqlite3
+    path = str(tmp_path / "old.sqlite3")
+    old = sqlite3.connect(path)
+    old.execute("CREATE TABLE users (id INTEGER PRIMARY KEY, handle TEXT UNIQUE NOT NULL, display_name TEXT NOT NULL, "
+                "email TEXT NOT NULL, amazon_tag TEXT, rakuten_id TEXT, vc_sid TEXT, vc_pid TEXT, bank_code TEXT, "
+                "branch_code TEXT, account_type TEXT, account_number TEXT, account_holder_kana TEXT, stripe_account TEXT)")
+    old.execute("CREATE TABLE products (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, title TEXT NOT NULL, "
+                "price_yen INTEGER NOT NULL, referral_percent INTEGER NOT NULL)")
+    old.commit()
+    old.close()
+    cols = {r[1] for r in connect(path).execute("PRAGMA table_info(users)")}
+    assert "password_hash" in cols
+    pcols = {r[1] for r in connect(path).execute("PRAGMA table_info(products)")}
+    assert {"active", "description"} <= pcols

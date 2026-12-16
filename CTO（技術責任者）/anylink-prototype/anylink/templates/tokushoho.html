@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}特定商取引法に基づく表記{% endblock %}
+{% block body %}
+<article class="doc">
+<h1>特定商取引法に基づく表記</h1>
+{% include "_draft.html" %}
+<p>本表記は、運営会社が提供する有料の役務（出品者からの運営手数料）に関するものです。出品者の商品については、各出品者が売主として表示します。</p>
+<table class="kv doc">
+<tr><td>事業者</td><td>{{ operator.name or '（未設定）' }}</td></tr>
+<tr><td>運営責任者</td><td>{{ operator.representative or '（未設定）' }}</td></tr>
+<tr><td>所在地</td><td>{{ operator.address or '（未設定）' }}</td></tr>
+<tr><td>電話番号</td><td>{{ operator.phone or '（未設定。請求があれば遅滞なく開示します）' }}</td></tr>
+<tr><td>メールアドレス</td><td>{{ operator.email or '（未設定）' }}</td></tr>
+<tr><td>利用料金</td><td>登録・商品棚の利用は無料。出品した商品が売れたときに販売価格の5%（運営手数料）と決済手数料（3.6%と消費税）</td></tr>
+<tr><td>支払方法</td><td>クレジットカード（Stripe）</td></tr>
+<tr><td>支払時期</td><td>購入手続きの完了時</td></tr>
+<tr><td>返品・キャンセル</td><td>商品の性質上、出品者が定める条件によります</td></tr>
+</table>
+</article>
+{% endblock %}

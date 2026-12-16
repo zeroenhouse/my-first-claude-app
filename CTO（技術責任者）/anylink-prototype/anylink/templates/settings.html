@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}設定{% endblock %}
+{% block body %}
+<div class="narrow">
+<h1>設定</h1>
+{% for e in errors %}<p class="flash error">{{ e }}</p>{% endfor %}
+<form method="post" action="{{ url_for('settings') }}" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>表示名<input name="display_name" value="{{ u.display_name or '' }}" maxlength="40" required></label>
+
+  <h2>アフィリエイトID</h2>
+  <p class="muted">各ASPにはご自身で登録してIDを取得してください。ANYLINK はあなたのIDをリンクに入れるだけで、報酬はASPからあなたに直接支払われます。</p>
+  <p class="notice">各ASPの管理画面で、あなたのショップのURL <code>{{ url_for('shop', handle=u.handle, _external=True) }}</code> を「サイト（メディア）」として登録してください。登録のないURLでリンクを使うと、ASPの契約解除の対象になることがあります。</p>
+  <label>Amazonアソシエイト トラッキングID <small>例: name-22</small><input name="amazon_tag" value="{{ u.amazon_tag or '' }}"></label>
+  <label>楽天アフィリエイトID <small>xxxxxxxx.xxxxxxxx.xxxxxxxx.xxxxxxxx</small><input name="rakuten_id" value="{{ u.rakuten_id or '' }}"></label>
+  <div class="row2">
+    <label>バリューコマース sid<input name="vc_sid" value="{{ u.vc_sid or '' }}" inputmode="numeric"></label>
+    <label>バリューコマース pid<input name="vc_pid" value="{{ u.vc_pid or '' }}" inputmode="numeric"></label>
+  </div>
+
+  <h2>報酬の振込先</h2>
+  <p class="muted">運営会社が一括で受け取る案件（80%還元）の振込に使います。ご本人名義の口座に限ります。</p>
+  <div class="row2">
+    <label>銀行コード（4桁）<input name="bank_code" value="{{ u.bank_code or '' }}" inputmode="numeric" maxlength="4"></label>
+    <label>支店コード（3桁）<input name="branch_code" value="{{ u.branch_code or '' }}" inputmode="numeric" maxlength="3"></label>
+  </div>
+  <div class="row2">
+    <label>預金種目
+      <select name="account_type">
+        <option value="">選択してください</option>
+        {% for t in ['普通', '当座'] %}<option {% if u.account_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select></label>
+    <label>口座番号（7桁）<input name="account_number" value="{{ u.account_number or '' }}" inputmode="numeric" maxlength="7"></label>
+  </div>
+  <label>口座名義（カナ）<input name="account_holder_kana" value="{{ u.account_holder_kana or '' }}"></label>
+  <button class="btn">保存する</button>
+</form>
+
+<div class="card">
+  <h2>自分の商品を売る・紹介料を受け取る</h2>
+  <p>本人確認と受け取り口座の登録は Stripe の画面で行います。ANYLINK は本人確認書類や口座番号を預かりません。</p>
+  <p><a class="btn ghost" href="{{ url_for('stripe_onboarding') }}">Stripe で本人確認・口座登録をする</a></p>
+</div>
+</div>
+{% endblock %}

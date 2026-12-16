@@ -161,7 +161,7 @@ def main():
 
     print("\n3. Stripe の登録画面へのリンク（本番で使う作り方：本人情報は空で作り、本人が Stripe の画面で入力）")
     acct = gw.create_connected_account("onboarding-test@example.com")
-    url = gw.onboarding_url(acct, "http://localhost:5000/u/test/stripe/return", "http://localhost:5000/u/test/stripe")
+    url = gw.onboarding_url(acct, "http://localhost:5000/me/stripe/return", "http://localhost:5000/me/stripe")
     status = gw.onboarding_status(acct)
     print(f"   {acct}: リンク {url.split('/setup/')[0]}/setup/…（有効期限 約5分・1回限り）")
     print(f"   登録前の状態: 受け取り {status['transfers']} / 出金 {status['payouts']} / 本人の入力待ち {len(status['currently_due'])}項目")

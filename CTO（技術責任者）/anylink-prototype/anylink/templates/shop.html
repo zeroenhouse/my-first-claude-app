@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ u.display_name }} のショップ{% endblock %}
+{% block description %}{{ u.display_name }} さんのおすすめ商品。{% endblock %}
+{% block body %}
+<p class="pr">{{ pr }}</p>
+<div class="pagehead">
+  <div class="shophead"><span class="avatar big">{{ u.display_name[:1] }}</span>
+    <div><h1>{{ u.display_name }}</h1><p class="muted">@{{ u.handle }}</p></div></div>
+  {% if is_owner %}<a class="btn ghost small" href="{{ url_for('dashboard') }}">編集する</a>{% endif %}
+</div>
+
+<h2>おすすめ商品</h2>
+{% if items %}
+<ul class="items">
+  {% for i in items %}
+  <li class="item">
+    <div class="meta">{% if i.monetized %}<span class="tag pr">PR</span>{% endif %}<span class="store {{ i.store }}">{{ store_labels.get(i.store, i.store) }}</span></div>
+    <a class="title" href="{{ i.link_url }}" data-click="{{ i.id }}" rel="sponsored nofollow noopener" target="_blank">{{ i.title }}</a>
+    {% if i.comment %}<p class="comment">{{ i.comment }}</p>{% endif %}
+    <a class="btn small" href="{{ i.link_url }}" data-click="{{ i.id }}" rel="sponsored nofollow noopener" target="_blank">{{ store_labels.get(i.store, 'ストア') }}で見る</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="empty">まだありません</p>{% endif %}
+{% if has_amazon %}<p class="muted">Amazonのアソシエイトとして、{{ u.display_name }}は適格販売により収入を得ています。</p>{% endif %}
+
+{% if products %}
+<h2>{{ u.display_name }} の商品</h2>
+<ul class="items">
+  {% for p in products %}
+  <li class="item">
+    <a class="title" href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a>
+    <p class="price">{{ p.price_yen|yen }}</p>
+    {% if p.description %}<p class="comment">{{ p.description }}</p>{% endif %}
+    <p class="muted">紹介料 {{ p.referral_percent }}%：<code>{{ url_for('product', product_id=p.id, _external=True) }}?ref=あなたのID</code></p>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

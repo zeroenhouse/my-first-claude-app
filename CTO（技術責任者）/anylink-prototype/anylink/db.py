@@ -10,7 +10,9 @@ CREATE TABLE IF NOT EXISTS users (
     email TEXT NOT NULL,
     amazon_tag TEXT, rakuten_id TEXT, vc_sid TEXT, vc_pid TEXT,
     bank_code TEXT, branch_code TEXT, account_type TEXT, account_number TEXT, account_holder_kana TEXT,
-    stripe_account TEXT
+    stripe_account TEXT,
+    password_hash TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS items (           -- 第三者の商品（商品棚）
     id INTEGER PRIMARY KEY,
@@ -28,7 +30,9 @@ CREATE TABLE IF NOT EXISTS products (        -- 利用者自身の商品
     user_id INTEGER NOT NULL REFERENCES users(id),
     title TEXT NOT NULL,
     price_yen INTEGER NOT NULL,
-    referral_percent INTEGER NOT NULL
+    referral_percent INTEGER NOT NULL,
+    description TEXT,
+    active INTEGER NOT NULL DEFAULT 1          -- 販売停止は論理削除（販売記録が参照するため）
 );
 CREATE TABLE IF NOT EXISTS sales (
     id INTEGER PRIMARY KEY,
@@ -39,7 +43,8 @@ CREATE TABLE IF NOT EXISTS sales (
     transfer_group TEXT NOT NULL, live INTEGER NOT NULL,
     payment_intent TEXT, transfers_json TEXT,                -- 返金時に送金を取り消すための記録
     refunded INTEGER NOT NULL DEFAULT 0, refund_fee_bearer TEXT,
-    seller_debit_yen INTEGER, platform_loss_yen INTEGER
+    seller_debit_yen INTEGER, platform_loss_yen INTEGER,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS conversions (     -- 運営会社が一括受領する案件の成果
     id INTEGER PRIMARY KEY,
@@ -64,9 +69,27 @@ CREATE TABLE IF NOT EXISTS payouts (
 """
 
 
+# 既存のDBに後から足した列。CREATE TABLE IF NOT EXISTS では増えないので ALTER TABLE で足す
+ADDED_COLUMNS = {
+    "users": {"password_hash": "TEXT", "created_at": "TEXT"},
+    "products": {"description": "TEXT", "active": "INTEGER NOT NULL DEFAULT 1"},
+    "sales": {"created_at": "TEXT"},
+}
+
+
+def migrate(conn: sqlite3.Connection) -> None:
+    for table, cols in ADDED_COLUMNS.items():
+        have = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+        for name, decl in cols.items():
+            if name not in have:
+                conn.execute(f"ALTER TABLE {table} ADD COLUMN {name} {decl}")
+    conn.commit()
+
+
 def connect(path: str) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(SCHEMA)
+    migrate(conn)
     return conn

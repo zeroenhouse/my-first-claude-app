@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}おすすめを並べるだけで、紹介料が入る{% endblock %}
+{% block body %}
+<section class="hero">
+  <p class="eyebrow">登録無料・在庫なし</p>
+  <h1>おすすめを並べるだけで、<br>紹介料があなたに入る。</h1>
+  <p class="lead">Amazon・楽天市場・Yahoo!ショッピングの商品URLを貼ると、あなた自身のアフィリエイトIDでリンクを作り、あなたの商品棚に並べます。報酬は各ASPからあなたに直接支払われます。</p>
+  <p class="cta">
+    {% if me %}<a class="btn" href="{{ url_for('dashboard') }}">マイページへ</a>
+    {% else %}<a class="btn" href="{{ url_for('signup') }}">無料で商品棚をつくる</a>
+    <a class="btn ghost" href="{{ url_for('login') }}">ログイン</a>{% endif %}
+  </p>
+</section>
+
+<section class="steps">
+  <div class="step"><b>1</b><h3>IDを登録</h3><p>Amazonアソシエイト・楽天アフィリエイト・バリューコマースで取ったIDを入れます。</p></div>
+  <div class="step"><b>2</b><h3>URLを貼る</h3><p>商品ページのURLを貼るだけ。リンクはASPの正式な形式で作ります。短縮やリダイレクトはしません。</p></div>
+  <div class="step"><b>3</b><h3>シェアする</h3><p>あなたの商品棚 <code>/u/あなたのID</code> をSNSやブログで紹介。広告表示は自動で入ります。</p></div>
+</section>
+
+<section class="split">
+  <div>
+    <h2>自分の商品も売れる</h2>
+    <p>デジタル作品やサービスを出品できます。ほかの利用者が紹介して売れたら、紹介料は自動で分かれて届きます。決済と本人確認は Stripe が行い、ANYLINK はカード番号・本人確認書類・口座番号を預かりません。</p>
+  </div>
+  <div class="card example">
+    <p class="muted">5,000円・紹介料10% の例</p>
+    <table class="kv">
+      <tr><td>決済手数料（Stripe）</td><td>198円</td></tr>
+      <tr><td>運営手数料（5%）</td><td>250円</td></tr>
+      <tr><td>紹介した人</td><td>500円</td></tr>
+      <tr class="em"><td>売った人</td><td>4,052円</td></tr>
+    </table>
+  </div>
+</section>
+
+{% if shops %}
+<section>
+  <h2>ショップ</h2>
+  <ul class="shops">
+    {% for s in shops %}<li><a href="{{ url_for('shop', handle=s.handle) }}"><span class="avatar">{{ s.display_name[:1] }}</span>{{ s.display_name }}<small>{{ s.n }}件</small></a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

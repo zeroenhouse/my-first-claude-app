@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Stripe の登録状況{% endblock %}
+{% block body %}
+<div class="narrow card">
+  <h1>Stripe の登録状況</h1>
+  <table class="kv">
+    <tr><td>売上・紹介料の受け取り</td><td>{{ st.transfers }}</td></tr>
+    <tr><td>口座への出金</td><td>{{ st.payouts }}</td></tr>
+  </table>
+  {% if st.currently_due %}
+    <p>まだ入力が必要な項目が {{ st.currently_due|length }} 件あります。</p>
+    <p><a class="btn" href="{{ url_for('stripe_onboarding') }}">続きを入力する</a></p>
+  {% else %}<p>登録は完了しています。</p>{% endif %}
+  <p><a href="{{ url_for('dashboard') }}">マイページへ戻る</a></p>
+</div>
+{% endblock %}

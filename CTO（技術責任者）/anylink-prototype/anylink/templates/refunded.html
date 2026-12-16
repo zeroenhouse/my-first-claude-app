@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}返金{% endblock %}
+{% block body %}
+<div class="narrow card">
+  <h1>返金しました{% if not r.live %}（テスト）{% endif %}</h1>
+  <table class="kv">
+    <tr><td>購入者へ返金</td><td>{{ p.refund_yen }}円</td></tr>
+    <tr><td>売主への送金の取り消し</td><td>{{ p.reverse_seller_yen }}円</td></tr>
+    <tr><td>紹介者への送金の取り消し</td><td>{{ p.reverse_referral_yen }}円</td></tr>
+    <tr><td>戻らないStripe手数料の負担</td><td>{{ '売主' if p.bearer == 'seller' else '運営会社' }}</td></tr>
+    <tr><td>売主からの追加引き落とし</td><td>{{ p.seller_debit_yen }}円</td></tr>
+    <tr><td>運営会社の赤字</td><td>{{ p.platform_loss_yen }}円</td></tr>
+  </table>
+  <p class="muted">{{ 'Stripeテストモード' if r.live else '計算のみ' }}</p>
+  <p><a href="{{ url_for('admin') }}">運営画面へ戻る</a></p>
+</div>
+{% endblock %}

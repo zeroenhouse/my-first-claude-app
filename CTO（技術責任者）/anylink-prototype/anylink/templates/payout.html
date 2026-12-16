@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}振込データ{% endblock %}
+{% block body %}
+<h1>振込データ</h1>
+<p>{{ n }}件・合計 {{ total }}円・振込手数料（運営会社負担）{{ fee }}円</p>
+<pre class="csv">{{ csv }}</pre>
+<p><a href="{{ url_for('admin') }}">戻る</a></p>
+{% endblock %}

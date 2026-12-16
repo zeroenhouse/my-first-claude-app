@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}購入完了{% endblock %}
+{% block body %}
+<div class="narrow card">
+  <h1>購入しました{% if not r.live %}（テスト）{% endif %}</h1>
+  <p>{{ p.title }}</p>
+  <table class="kv">
+    <tr><td>価格</td><td>{{ s.price_yen }}円</td></tr>
+    <tr><td>Stripe手数料（見積もり）</td><td>{{ s.stripe_fee_yen }}円</td></tr>
+    <tr><td>運営会社手数料</td><td>{{ s.platform_fee_yen }}円</td></tr>
+    <tr><td>紹介料</td><td>{{ s.referral_yen }}円</td></tr>
+    <tr class="em"><td>売主の受取</td><td>{{ s.seller_yen }}円</td></tr>
+  </table>
+  <p class="muted">{{ 'Stripeテストモードで送金しました' if r.live else '計算のみ（Stripe未接続）' }}：{{ r.transfers|length }}件</p>
+  <p><a href="{{ url_for('shop', handle=p.handle) }}">{{ p.display_name }} のショップへ戻る</a></p>
+</div>
+{% endblock %}

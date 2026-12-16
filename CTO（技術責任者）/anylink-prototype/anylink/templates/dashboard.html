@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}マイページ{% endblock %}
+{% block body %}
+<div class="pagehead">
+  <div>
+    <h1>{{ u.display_name }} さん</h1>
+    <p class="muted">あなたのショップ：
+      <a href="{{ url_for('shop', handle=u.handle) }}">{{ url_for('shop', handle=u.handle, _external=True) }}</a>
+      <button type="button" class="link" data-copy="{{ url_for('shop', handle=u.handle, _external=True) }}">コピー</button></p>
+  </div>
+  <a class="btn ghost small" href="{{ url_for('settings') }}">設定</a>
+</div>
+
+{% if missing_ids %}
+<p class="flash warn">{{ missing_ids|join('・') }} のIDが未登録です。未登録のストアの商品はリンクに報酬が付きません。
+  <a href="{{ url_for('settings') }}">IDを登録する</a></p>
+{% endif %}
+
+<section class="stats">
+  <div class="stat"><span>商品棚</span><b>{{ items|length }}件</b></div>
+  <div class="stat"><span>クリック</span><b>{{ totals.clicks }}</b></div>
+  <div class="stat"><span>販売の受取</span><b>{{ totals.seller|yen }}</b></div>
+  <div class="stat"><span>紹介料</span><b>{{ totals.referral|yen }}</b></div>
+</section>
+
+<section class="grid2">
+  <div class="card" id="add-item">
+    <h2>商品棚に追加</h2>
+    <form method="post" action="{{ url_for('add_item') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>商品URL <small>Amazon・楽天市場・Yahoo!ショッピング</small><input name="url" type="url" required placeholder="https://www.amazon.co.jp/dp/..."></label>
+      <label>商品名<input name="title" required maxlength="100"></label>
+      <label>ひとこと <small>使ってみた感想など</small><textarea name="comment" rows="3" maxlength="500"></textarea></label>
+      <button class="btn">追加する</button>
+    </form>
+  </div>
+  <div class="card" id="add-product">
+    <h2>自分の商品を出品</h2>
+    <form method="post" action="{{ url_for('add_product') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>商品名<input name="title" required maxlength="100"></label>
+      <label>説明<textarea name="description" rows="2" maxlength="2000"></textarea></label>
+      <div class="row2">
+        <label>価格（円）<input name="price_yen" type="number" min="100" max="1000000" required></label>
+        <label>紹介料率（%）<input name="referral_percent" type="number" min="0" max="50" value="10"></label>
+      </div>
+      <button class="btn">出品する</button>
+    </form>
+    <p class="muted">売上や紹介料を受け取るには、<a href="{{ url_for('stripe_onboarding') }}">Stripe で本人確認・口座登録</a>が必要です。</p>
+  </div>
+</section>
+
+<section>
+  <h2>商品棚</h2>
+  {% if items %}
+  <table class="list">
+    <thead><tr><th>商品</th><th>ストア</th><th>報酬</th><th class="num">クリック</th><th></th></tr></thead>
+    <tbody>
+    {% for i in items %}
+      <tr>
+        <td><a href="{{ i.link_url }}" rel="sponsored nofollow noopener" target="_blank">{{ i.title }}</a></td>
+        <td>{{ store_labels.get(i.store, i.store) }}</td>
+        <td>{% if i.monetized %}<span class="tag ok">あり</span>{% else %}<span class="tag">なし</span>{% endif %}</td>
+        <td class="num">{{ i.clicks }}</td>
+        <td><form method="post" action="{{ url_for('delete_item', item_id=i.id) }}" data-confirm="「{{ i.title }}」を削除しますか？">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">削除</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">まだありません。上のフォームから商品URLを貼ってください。</p>{% endif %}
+</section>
+
+<section>
+  <h2>出品中の商品</h2>
+  {% if products %}
+  <table class="list">
+    <thead><tr><th>商品</th><th class="num">価格</th><th class="num">紹介料率</th><th>紹介用URL</th><th></th></tr></thead>
+    <tbody>
+    {% for p in products %}
+      <tr>
+        <td><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></td>
+        <td class="num">{{ p.price_yen|yen }}</td>
+        <td class="num">{{ p.referral_percent }}%</td>
+        <td><code>{{ url_for('product', product_id=p.id, _external=True) }}?ref=紹介者のID</code></td>
+        <td><form method="post" action="{{ url_for('delete_product', product_id=p.id) }}" data-confirm="「{{ p.title }}」の販売を停止しますか？">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">販売停止</button></form></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}<p class="empty">出品中の商品はありません。</p>{% endif %}
+</section>
+
+<section class="grid2">
+  <div>
+    <h2>売れた商品</h2>
+    {% if sold %}<table class="list"><thead><tr><th>商品</th><th class="num">受取</th><th></th></tr></thead><tbody>
+      {% for s in sold %}<tr><td>{{ s.title }}</td><td class="num">{{ s.seller_yen|yen }}</td><td>{% if s.refunded %}<span class="tag">返金済み</span>{% endif %}</td></tr>{% endfor %}
+    </tbody></table>{% else %}<p class="empty">まだありません。</p>{% endif %}
+  </div>
+  <div>
+    <h2>紹介して売れた商品</h2>
+    {% if referred %}<table class="list"><thead><tr><th>商品</th><th class="num">紹介料</th><th></th></tr></thead><tbody>
+      {% for s in referred %}<tr><td>{{ s.title }}</td><td class="num">{{ s.referral_yen|yen }}</td><td>{% if s.refunded %}<span class="tag">返金済み</span>{% endif %}</td></tr>{% endfor %}
+    </tbody></table>{% else %}<p class="empty">まだありません。</p>{% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>運営会社経由の報酬（80%還元）</h2>
+  <p class="muted">運営会社がASPと契約している案件の成果です。ASPからの入金が確認できた分を、月末締め・翌月末に {{ min_payout|yen }} 以上で振り込みます。</p>
+  <table class="kv">
+    <tr><td>発生（未確定）</td><td>{{ balances.pending|yen }}</td></tr>
+    <tr><td>確定（入金待ち）</td><td>{{ balances.approved|yen }}</td></tr>
+    <tr><td>振込予定</td><td>{{ balances.received|yen }}</td></tr>
+    <tr><td>振込済み</td><td>{{ balances.paid|yen }}</td></tr>
+  </table>
+</section>
+{% endblock %}

@@ -1,8 +1,10 @@
-# ANYLINK 試作（技術検証 L4 用）
+# ANYLINK ベースサイト
 
-`reports/ANYLINK 事業実現可能性調査.md` の推奨構成のうち、規約上いま作れる部分を動かして確かめるための試作。認証なし・ローカル専用。実際の取引には使わない。
+`reports/ANYLINK 事業実現可能性調査.md` の推奨構成のうち、規約上いま作れる部分をまとめたベースサイト。登録・ログイン・マイページ・公開ショップ・出品と紹介料・運営画面・規約類のページまである。決済は Stripe テストモードまで（本番キーは受け付けない）で、規約類は弁護士確認前の草案。
 
 ![ショップ画面](docs/shop.png)
+
+![マイページ](docs/dashboard.png)
 
 ## 入っている機能
 
@@ -12,6 +14,10 @@
 | 個人ショップ | 商品棚と自分の商品を1ページに並べる。ページ冒頭と各リンクに PR 表示、リンクは `rel="sponsored nofollow"` | ステマ告示 Q&A Q13（冒頭1行だけでは不明瞭な場合がある）を受けて、リンクごとにも表示 |
 | クリック計測 | リンクはASP発行URLを直接置き、クリック時に `/click/<id>` へ別送して数える（転送しない） | Amazon のポリシー（リンク元を不明瞭にするリダイレクト・短縮リンクの禁止）と楽天のガイドライン（独自の短縮URL・リンク先変更の禁止）に合わせ、2026-12-14 に `/go/<id>` の302リダイレクトを廃止。Amazon には利用者別のサブタグを送らない（参加要件 2(b)）。Amazon の商品があるページにはアソシエイトの定型文を出す |
 | 自分の商品の販売と紹介料 | Stripe Connect の separate charges and transfers。売主・紹介者・運営会社・Stripe手数料に分ける。紹介は1段、自己紹介は紹介料なし | 国内（JP）同士のみ。Stripe 禁止業種（手数料型のマルチ商法）に当たらないよう1段に限定 |
+| 登録・ログイン | ID・メール・パスワード（10字以上、ハッシュ保存）で登録。規約・プライバシーポリシーへの同意が必須。同じIDで10回失敗すると15分止める | 管理画面は `ANYLINK_ADMIN_HANDLES` に入れたIDだけ |
+| マイページ `/me` | 商品棚の追加・削除、出品・販売停止、売上・紹介料・80%還元の残高、ASP未登録の警告、設定 `/me/settings`、Stripe 登録 `/me/stripe` | 他人の商品は消せない（404）。販売停止は論理削除（販売記録が参照するため） |
+| セキュリティ | 全POSTにCSRFトークン（`/click` だけ除外）、CSP・X-Frame-Options 等のヘッダー、本番は Secure Cookie と HSTS | `ANYLINK_ENV=production` で `ANYLINK_SECRET_KEY` 未設定なら起動しない |
+| 規約類のページ | `/terms`（草案）、`/privacy`（草案）、`/tokushoho`（運営者情報は環境変数 `ANYLINK_OPERATOR_*`、未設定は「（未設定）」）、`/disclosure`（広告表示の方針） | `reports/ANYLINK 利用規約の要点（弁護士相談用草案）.md` を条文にしたもの。確定前 |
 | 報酬台帳と80%分配 | ASP の成果CSVを取り込み、発生→確定→入金→振込の状態を管理。入金済みの分だけ、最低3,000円以上で振込データを作る | 運営会社が承諾を得て一括受領する案件（バリューコマース第11条・第14条、A8.net）だけが対象。先払いしない |
 
 ## 動かし方
@@ -19,22 +25,26 @@
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q          # 26件
-ANYLINK_DB=./demo.sqlite3 .venv/bin/python -m anylink.app   # http://127.0.0.1:5000
+.venv/bin/python -m pytest -q          # 43件
+ANYLINK_DB=./demo.sqlite3 ANYLINK_ADMIN_HANDLES=自分のID .venv/bin/python -m anylink.app   # http://127.0.0.1:5000
 ```
 
-返金時に戻らない Stripe 手数料の負担者は `ANYLINK_REFUND_FEE_BEARER`（`platform`＝運営会社、初期値／`seller`＝売主）で切り替える。運営画面（`/admin`）の販売一覧から全額返金できる。売主・紹介者の本人確認と口座登録は、設定画面のリンク（`/u/<handle>/stripe`）から Stripe の登録画面で行う。
+本番に近い形で動かすときは `gunicorn wsgi:app`、またはコンテナ（`docker build -t anylink . && docker run -p 8000:8000 --env-file .env -v anylink-data:/data anylink`）。設定項目は `.env.example`。公開先（サーバー・ドメイン）の契約はまだしていない。既存のDBは起動時に足りない列を足して移行する。
+
+返金時に戻らない Stripe 手数料の負担者は `ANYLINK_REFUND_FEE_BEARER`（`platform`＝運営会社、初期値／`seller`＝売主）で切り替える。運営画面（`/admin`）の販売一覧から全額返金できる。売主・紹介者の本人確認と口座登録は、設定画面のリンク（`/me/stripe`）から Stripe の登録画面で行う。
 
 `STRIPE_SECRET_KEY` を設定しないと、決済は金額計算だけ（DryRun）で、Stripe には接続しない。テスト用キー（`sk_test_`）を入れるとテストモードで決済・送金まで実際に API を呼ぶ（連結アカウントの作成は `scripts/stripe_connect_e2e.py` が Accounts v2 で行う）。本番キー（`sk_live_`）は受け付けない。クラウドの作業環境では `api.stripe.com` への接続許可も要る。
 
 ## まだ確かめていないこと
 
-- Stripe の登録画面の中身。登録用リンクの発行と、戻ってきたときの状態確認までは作ったが、この作業環境からは `connect.stripe.com` に接続できず、画面で実際に入力して完了させるところは試していない。ブラウザで `/u/<handle>/stripe` を開けば試せる。
+- Stripe の登録画面の中身。登録用リンクの発行と、戻ってきたときの状態確認までは作ったが、この作業環境からは `connect.stripe.com` に接続できず、画面で実際に入力して完了させるところは試していない。ログインしてブラウザで `/me/stripe` を開けば試せる。
 - 売主負担の返金で、売主の残高が足りずマイナスになったときの回収。Stripe 側で次の入金や口座から回収されるが、回収できなければ運営会社が負う。
 - 振込データの形式。いまは確認用CSV。GMOあおぞらネット銀行の総合振込API・全銀フォーマットには、法人口座を開いて仕様書を見てから合わせる。
 - 入金後の成果否認（クローバック）。翌月の支払いから差し引く処理は未実装。
 - 商品情報の自動取得。Amazon Creators API・楽天商品検索APIは利用者または運営会社の承認済みIDが要るため、いまは商品名を手入力。
-- 認証、本人確認、多要素認証、不正検知、利用規約への同意画面。
+- パスワード再設定・メール確認・退会。メール送信の仕組み（送信サービスの契約）が要るため未実装。
+- 多要素認証、不正検知（自己購入・クリック水増し）。
+- 公開先での動作。gunicorn での起動とブラウザでの画面確認（PC・スマホ）はこの作業環境で行ったが、サーバーとドメインは未契約。
 
 ## Stripe テストモードで確かめたこと（2026-12-13〜14）
 

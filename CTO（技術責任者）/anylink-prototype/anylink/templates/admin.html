@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}運営画面{% endblock %}
+{% block body %}
+<h1>運営画面</h1>
+<section class="stats">
+  <div class="stat"><span>利用者</span><b>{{ stats.users }}</b></div>
+  <div class="stat"><span>商品棚</span><b>{{ stats.items }}</b></div>
+  <div class="stat"><span>出品中</span><b>{{ stats.products }}</b></div>
+  <div class="stat"><span>運営手数料</span><b>{{ stats.fee|yen }}</b></div>
+</section>
+
+<h2>販売（自分の商品）</h2>
+<p class="muted">返金時に戻らないStripe手数料の負担: {{ '売主' if bearer == 'seller' else '運営会社' }}（設定 ANYLINK_REFUND_FEE_BEARER）</p>
+<table class="list">
+  <thead><tr><th>#</th><th>商品</th><th class="num">価格</th><th class="num">売主</th><th class="num">紹介料</th><th>返金</th></tr></thead>
+  <tbody>
+  {% for s in sales_rows %}<tr><td>{{ s.id }}</td><td>{{ s.title }}</td><td class="num">{{ s.price_yen }}</td><td class="num">{{ s.seller_yen }}</td>
+    <td class="num">{{ s.referral_yen }}</td><td>{% if s.refunded %}返金済み（{{ '売主' if s.refund_fee_bearer == 'seller' else '運営' }}負担）
+    {% else %}<form method="post" action="{{ url_for('refund_sale', sale_id=s.id) }}" data-confirm="#{{ s.id }} を全額返金しますか？">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">全額返金</button></form>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="6" class="empty">まだありません</td></tr>{% endfor %}
+  </tbody>
+</table>
+
+<h2>報酬台帳</h2>
+{% if message %}<p class="flash ok">{{ message }}</p>{% endif %}
+{% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+<p class="muted">運営会社が承諾を得て一括受領する案件（バリューコマース・A8.netなど）の成果を、ASPの成果CSVから取り込みます。
+列: asp,asp_order_id,handle,commission_yen,status,occurred_on（commission_yen は税抜の報酬額。利用者分はその80%。status は pending/approved/received/reversed）</p>
+<form method="post" class="card">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="action" value="import">
+  <textarea name="csv" rows="6" placeholder="asp,asp_order_id,handle,commission_yen,status,occurred_on"></textarea>
+  <button class="btn">取り込む</button>
+</form>
+<form method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="action" value="payout">
+  <button class="btn ghost">入金済みの分で振込データを作る（{{ min }}円以上）</button>
+</form>
+<table class="list">
+  <thead><tr><th>利用者</th><th>ASP</th><th>注文</th><th class="num">報酬</th><th class="num">利用者80%</th><th class="num">運営20%</th><th>状態</th></tr></thead>
+  <tbody>
+  {% for r in rows %}<tr><td>{{ r.handle }}</td><td>{{ r.asp }}</td><td>{{ r.asp_order_id }}</td><td class="num">{{ r.commission_yen }}</td>
+    <td class="num">{{ r.user_share_yen }}</td><td class="num">{{ r.operator_share_yen }}</td><td>{{ r.status }}</td></tr>
+  {% else %}<tr><td colspan="7" class="empty">まだありません</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

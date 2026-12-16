@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}ANYLINK{% endblock %} | ANYLINK</title>
+<meta name="description" content="{% block description %}商品URLを貼るだけで、あなた自身のアフィリエイトIDでおすすめ商品の棚が作れる。自分の商品も売れて、紹介料は自動で分配。{% endblock %}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body>
+{% if not live %}<div class="testbar">テスト版です。購入ボタンを押しても実際の請求・送金は行われません。</div>{% endif %}
+<header class="site">
+  <div class="wrap row">
+    <a class="logo" href="{{ url_for('index') }}">ANY<span>LINK</span></a>
+    <nav>
+      {% if me %}
+        <a href="{{ url_for('dashboard') }}">マイページ</a>
+        <a class="hide-sm" href="{{ url_for('shop', handle=me.handle) }}">自分のショップ</a>
+        {% if is_admin %}<a href="{{ url_for('admin') }}">運営</a>{% endif %}
+        <form method="post" action="{{ url_for('logout') }}" class="inline">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="link">ログアウト</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('login') }}">ログイン</a>
+        <a class="btn small" href="{{ url_for('signup') }}">無料で始める</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in messages %}<p class="flash {{ cat }}">{{ m }}</p>{% endfor %}
+  {% endwith %}
+  {% block body %}{% endblock %}
+</main>
+<footer class="site">
+  <div class="wrap">
+    <nav>
+      <a href="{{ url_for('terms') }}">利用規約</a>
+      <a href="{{ url_for('privacy') }}">プライバシーポリシー</a>
+      <a href="{{ url_for('tokushoho') }}">特定商取引法に基づく表記</a>
+      <a href="{{ url_for('disclosure') }}">広告表示について</a>
+    </nav>
+    <p class="muted">© ANYLINK</p>
+  </div>
+</footer>
+</body>
+</html>

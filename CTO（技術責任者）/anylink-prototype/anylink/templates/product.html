@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block body %}
+{% if referrer %}<p class="pr">【PR】このページは {{ referrer.handle }} さんの紹介です。購入されると紹介者に紹介料が支払われます。</p>{% endif %}
+<div class="narrow card">
+  <p class="muted">売主：<a href="{{ url_for('shop', handle=p.handle) }}">{{ p.display_name }}</a></p>
+  <h1>{{ p.title }}</h1>
+  <p class="price big">{{ p.price_yen|yen }}<small>（税込）</small></p>
+  {% if p.description %}<p>{{ p.description }}</p>{% endif %}
+  <form method="post" action="{{ url_for('buy', product_id=p.id) }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="ref" value="{{ referrer.handle if referrer else '' }}">
+    <button class="btn wide">購入する{% if not live %}（テスト）{% endif %}</button>
+  </form>
+  <p class="muted">売買契約は売主と購入者の間で成立します。ANYLINK は代金の受け取りを売主から任されています（<a href="{{ url_for('terms') }}">利用規約</a>）。</p>
+  <details><summary>この商品を紹介すると</summary>
+    <p>紹介用URL <code>{{ url_for('product', product_id=p.id, _external=True) }}?ref=あなたのID</code> から売れると、紹介料 {{ split.referral_yen|yen }}（{{ p.referral_percent }}%）があなたに届きます。</p>
+  </details>
+</div>
+{% endblock %}

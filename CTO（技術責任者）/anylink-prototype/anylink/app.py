@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 import io
 import json
 import os
@@ -24,7 +25,7 @@ from functools import wraps
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from . import ledger, sales
+from . import ledger, mailer as mailer_mod, sales
 from .db import connect
 from .linkgen import AffiliateIds, LinkError, build_link
 
@@ -38,12 +39,14 @@ PR_NOTICE = ("【PR】このページには広告（アフィリエイトリン�
 STORE_LABELS = {"amazon": "Amazon", "rakuten": "楽天市場", "yahoo": "Yahoo!ショッピング", "other": "その他"}
 LOGIN_MAX_FAILURES = 10          # この回数失敗したら、一定時間そのIDでのログインを止める
 LOGIN_LOCK_SECONDS = 15 * 60
+RESET_TOKEN_SECONDS = 60 * 60    # パスワード再設定リンクの有効期間
+CLICK_BUCKET_SECONDS = 60 * 60   # 同じ訪問者の同じ商品へのクリックは、この時間内なら1回と数える
 BANK_FIELDS = (("bank_code", "銀行コード", 4), ("branch_code", "支店コード", 3), ("account_number", "口座番号", 7))
 
 
 def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str | None = None,
                admin_handles: tuple[str, ...] | None = None, secret_key: str | None = None,
-               csrf: bool = True) -> Flask:
+               csrf: bool = True, mailer=None) -> Flask:
     app = Flask(__name__)
     production = os.environ.get("ANYLINK_ENV") == "production"
     key = secret_key or os.environ.get("ANYLINK_SECRET_KEY")
@@ -65,12 +68,17 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
         GATEWAY=gateway or sales.gateway_from_env(),
         ADMIN_HANDLES=set(admin_handles),
         OPERATOR=_operator_from_env(),
+        MAILER=mailer or mailer_mod.mailer_from_env(),
     )
     # 返金時に戻らない Stripe 手数料の負担者。platform（初期値）/ seller。環境変数 ANYLINK_REFUND_FEE_BEARER でも指定できる
     bearer = refund_fee_bearer or sales.refund_fee_bearer_from_env()
     if bearer not in sales.REFUND_FEE_BEARERS:
         raise sales.SaleError(f"返金手数料の負担者が不正です: {bearer}")
     app.config["REFUND_FEE_BEARER"] = bearer
+    if os.environ.get("ANYLINK_TRUST_PROXY") == "1":
+        # 公開先の逆プロキシ（1段）が付ける X-Forwarded-For / -Proto を信じる。https のURLを正しく作るためにも要る
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
     login_failures: dict[str, list[float]] = {}
 
     # --- DB ---------------------------------------------------------------
@@ -91,8 +99,15 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
     def current_user():
         if "user" not in g:
             uid = session.get("uid")
-            g.user = db().execute("SELECT * FROM users WHERE id=?", (uid,)).fetchone() if uid else None
+            user = db().execute("SELECT * FROM users WHERE id=? AND deleted=0", (uid,)).fetchone() if uid else None
+            # パスワードを変えたら、ほかの端末のログインも切れるようにする
+            if user is not None and session.get("pw") != pw_fingerprint(user):
+                user = None
+            g.user = user
         return g.user
+
+    def pw_fingerprint(user) -> str:
+        return hashlib.sha256((user["password_hash"] or "").encode()).hexdigest()[:16]
 
     def is_admin(user) -> bool:
         return user is not None and user["handle"] in app.config["ADMIN_HANDLES"]
@@ -132,6 +147,7 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
     def log_in(user):
         session.clear()
         session["uid"] = user["id"]
+        session["pw"] = pw_fingerprint(user)
         session.permanent = True
 
     @app.context_processor
@@ -201,7 +217,7 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
 
     @app.get("/u/<handle>")
     def shop(handle):
-        user = db().execute("SELECT * FROM users WHERE handle=?", (handle.lower(),)).fetchone()
+        user = db().execute("SELECT * FROM users WHERE handle=? AND deleted=0", (handle.lower(),)).fetchone()
         if user is None:
             abort(404)
         items = db().execute("SELECT * FROM items WHERE user_id=? ORDER BY id DESC", (user["id"],)).fetchall()
@@ -219,7 +235,19 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
         以前は /go/ID で302リダイレクトしていたが、Amazonのプログラムポリシー（リンク元を不明瞭にする
         リダイレクト・短縮リンクの禁止）と楽天のガイドライン（独自の短縮URL・リンク先の変更の禁止）に
         触れるおそれが高いため廃止した（2026-12-14）。"""
-        db().execute("UPDATE items SET clicks = clicks + 1 WHERE id=?", (item_id,))
+        item = db().execute("SELECT user_id FROM items WHERE id=?", (item_id,)).fetchone()
+        me = current_user()
+        if item is None or (me is not None and me["id"] == item["user_id"]):
+            return ("", 204)          # 本人のクリックは数えない
+        # 同じ訪問者（IP＋ブラウザ情報のハッシュ）の連打は1時間に1回だけ数える。生のIPは保存しない
+        ip = request.remote_addr or ""     # 逆プロキシの後ろでは ANYLINK_TRUST_PROXY=1 で実際の接続元になる
+        visitor = hashlib.sha256(f"{app.config['SECRET_KEY']}|{ip}|{request.user_agent.string}".encode()).hexdigest()[:32]
+        bucket = int(time.time() // CLICK_BUCKET_SECONDS)
+        cur = db().execute("INSERT OR IGNORE INTO click_log (item_id, visitor, bucket) VALUES (?, ?, ?)",
+                           (item_id, visitor, bucket))
+        if cur.rowcount:
+            db().execute("UPDATE items SET clicks = clicks + 1 WHERE id=?", (item_id,))
+            db().execute("DELETE FROM click_log WHERE bucket < ?", (bucket - 24,))
         db().commit()
         return ("", 204)
 
@@ -316,7 +344,8 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
         if len(fails) >= LOGIN_MAX_FAILURES:
             return render_template("login.html", error="失敗が続いたため、しばらくログインできません。15分ほど待ってからお試しください。",
                                    next=nxt), 429
-        user = db().execute("SELECT * FROM users WHERE handle=? OR lower(email)=?", (ident, ident)).fetchone()
+        user = db().execute("SELECT * FROM users WHERE (handle=? OR lower(email)=?) AND deleted=0",
+                            (ident, ident)).fetchone()
         if user is None or not user["password_hash"] or \
                 not check_password_hash(user["password_hash"], request.form.get("password", "")):
             fails.append(now)
@@ -328,6 +357,97 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
     @app.post("/logout")
     def logout():
         session.clear()
+        return redirect(url_for("index"))
+
+    # --- パスワード -----------------------------------------------------------
+
+    @app.route("/me/password", methods=["GET", "POST"])
+    @login_required
+    def change_password():
+        user = current_user()
+        if request.method == "GET":
+            return render_template("password.html", error=None)
+        if not check_password_hash(user["password_hash"], request.form.get("current", "")):
+            return render_template("password.html", error="今のパスワードが違います"), 400
+        new = request.form.get("new", "")
+        if len(new) < MIN_PASSWORD:
+            return render_template("password.html", error=f"新しいパスワードは{MIN_PASSWORD}字以上にしてください"), 400
+        set_password(user["id"], new)
+        flash("パスワードを変更しました。ほかの端末ではログインし直しが必要です。")
+        return redirect(url_for("dashboard"))
+
+    def set_password(user_id: int, password: str) -> None:
+        db().execute("UPDATE users SET password_hash=? WHERE id=?", (generate_password_hash(password), user_id))
+        db().execute("UPDATE password_resets SET used=1 WHERE user_id=?", (user_id,))
+        db().commit()
+        log_in(db().execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone())
+
+    def token_hash(token: str) -> str:
+        return hashlib.sha256(token.encode()).hexdigest()
+
+    @app.route("/forgot", methods=["GET", "POST"])
+    def forgot():
+        if request.method == "GET":
+            return render_template("forgot.html", sent=False)
+        email = request.form.get("email", "").strip().lower()
+        user = db().execute("SELECT * FROM users WHERE lower(email)=? AND deleted=0", (email,)).fetchone()
+        if user is not None:
+            token = secrets.token_urlsafe(32)
+            db().execute("INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?, ?, ?)",
+                         (token_hash(token), user["id"], time.time() + RESET_TOKEN_SECONDS))
+            db().commit()
+            link = url_for("reset_password", token=token, _external=True)
+            app.config["MAILER"].send(user["email"], "【ANYLINK】パスワードの再設定",
+                                      f"{user['display_name']} さん\n\n"
+                                      f"次のリンクから、1時間以内に新しいパスワードを設定してください。\n{link}\n\n"
+                                      "心当たりがない場合は、このメールを破棄してください。パスワードは変わりません。\n")
+        # 登録の有無が分からないよう、どちらでも同じ画面を出す
+        return render_template("forgot.html", sent=True)
+
+    @app.route("/reset/<token>", methods=["GET", "POST"])
+    def reset_password(token):
+        row = db().execute("SELECT * FROM password_resets WHERE token_hash=?", (token_hash(token),)).fetchone()
+        if row is None or row["used"] or row["expires_at"] < time.time():
+            return render_template("error.html", code=400,
+                                   message="このリンクは使えません。期限切れか、使用済みです。もう一度お手続きください。"), 400
+        if request.method == "GET":
+            return render_template("reset.html", error=None)
+        new = request.form.get("new", "")
+        if len(new) < MIN_PASSWORD:
+            return render_template("reset.html", error=f"パスワードは{MIN_PASSWORD}字以上にしてください"), 400
+        set_password(row["user_id"], new)
+        flash("パスワードを再設定しました")
+        return redirect(url_for("dashboard"))
+
+    # --- 退会 ---------------------------------------------------------------
+
+    def unpaid_balance(user_id: int) -> int:
+        b = ledger.balances(db(), user_id)
+        return b["pending"] + b["approved"] + b["received"]
+
+    @app.route("/me/delete", methods=["GET", "POST"])
+    @login_required
+    def delete_account():
+        user = current_user()
+        unpaid = unpaid_balance(user["id"])
+        if request.method == "GET":
+            return render_template("delete.html", unpaid=unpaid, error=None)
+        if unpaid:
+            return render_template("delete.html", unpaid=unpaid, error="未払いの紹介報酬があるため、まだ退会できません"), 400
+        if not check_password_hash(user["password_hash"], request.form.get("password", "")):
+            return render_template("delete.html", unpaid=unpaid, error="パスワードが違います"), 400
+        uid = user["id"]
+        # 販売記録・税務の記録は残す必要があるため、利用者の行は消さずに個人情報だけを消す
+        db().execute("DELETE FROM items WHERE user_id=?", (uid,))
+        db().execute("UPDATE products SET active=0 WHERE user_id=?", (uid,))
+        db().execute("DELETE FROM password_resets WHERE user_id=?", (uid,))
+        db().execute("""UPDATE users SET handle='deleted_'||id, display_name='退会した利用者',
+                        email='deleted_'||id||'@invalid', password_hash=NULL, amazon_tag=NULL, rakuten_id=NULL,
+                        vc_sid=NULL, vc_pid=NULL, bank_code=NULL, branch_code=NULL, account_type=NULL,
+                        account_number=NULL, account_holder_kana=NULL, deleted=1 WHERE id=?""", (uid,))
+        db().commit()
+        session.clear()
+        flash("退会しました。ご利用ありがとうございました。")
         return redirect(url_for("index"))
 
     # --- マイページ -----------------------------------------------------------

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}パスワードの再設定{% endblock %}
+{% block body %}
+<div class="narrow card">
+  <h1>パスワードの再設定</h1>
+  {% if sent %}
+    <p>入力されたメールアドレスが登録されていれば、再設定用のリンクを送りました。1時間以内に開いてください。</p>
+    <p class="muted">届かない場合は、迷惑メールのフォルダもご確認ください。</p>
+  {% else %}
+  <form method="post" action="{{ url_for('forgot') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>登録したメールアドレス<input name="email" type="email" required autocomplete="email"></label>
+    <button class="btn wide">再設定リンクを送る</button>
+  </form>
+  {% endif %}
+  <p class="muted center"><a href="{{ url_for('login') }}">ログインへ戻る</a></p>
+</div>
+{% endblock %}

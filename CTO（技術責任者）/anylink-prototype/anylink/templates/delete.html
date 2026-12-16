@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}退会{% endblock %}
+{% block body %}
+<div class="narrow card">
+  <h1>退会</h1>
+  {% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+  <p>退会すると、次のようになります。元には戻せません。</p>
+  <ul>
+    <li>ショップのページと商品棚は消え、出品中の商品は販売を停止します。</li>
+    <li>メールアドレス、アフィリエイトID、振込先口座は消去します。</li>
+    <li>過去の販売の記録は、返金と税務のために残します（お名前は残しません）。</li>
+    <li>Stripe のアカウントは Stripe 側に残ります。閉じる場合は Stripe にお問い合わせください。</li>
+  </ul>
+  {% if unpaid %}
+    <p class="flash warn">まだお支払いしていない紹介報酬が {{ unpaid|yen }} あります。お支払いが済むまで退会できません。</p>
+  {% else %}
+  <form method="post" action="{{ url_for('delete_account') }}" data-confirm="本当に退会しますか？">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>確認のためパスワード<input name="password" type="password" required autocomplete="current-password"></label>
+    <button class="btn wide danger">退会する</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -11,6 +11,7 @@
     <label>パスワード<input name="password" type="password" required autocomplete="current-password"></label>
     <button class="btn wide">ログイン</button>
   </form>
+  <p class="muted center"><a href="{{ url_for('forgot') }}">パスワードを忘れた方</a></p>
   <p class="muted center">はじめての方は <a href="{{ url_for('signup') }}">無料で登録</a></p>
 </div>
 {% endblock %}

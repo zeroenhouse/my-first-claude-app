@@ -6,6 +6,7 @@ import pytest
 from anylink import ledger, sales
 from anylink.app import create_app, import_conversions
 from anylink.db import connect
+from anylink.mailer import MemoryMailer, OutboxMailer
 from anylink.linkgen import AffiliateIds, LinkError, build_link
 
 IDS = AffiliateIds(amazon_tag="taro-22", rakuten_id="1a2b3c4d.5e6f7a8b.1a2b3c4d.5e6f7a8b",
@@ -162,7 +163,7 @@ PASSWORD = "correct-horse-1"
 @pytest.fixture
 def app(tmp_path):
     return create_app(str(tmp_path / "app.sqlite3"), gateway=sales.DryRunGateway(), admin_handles=("boss",),
-                      secret_key="test")
+                      secret_key="test", mailer=MemoryMailer())
 
 
 @pytest.fixture
@@ -421,3 +422,99 @@ def test_old_database_is_migrated(tmp_path):
     assert "password_hash" in cols
     pcols = {r[1] for r in connect(path).execute("PRAGMA table_info(products)")}
     assert {"active", "description"} <= pcols
+
+
+# --- パスワード変更・再設定・退会・クリック集計 ----------------------------------------
+
+def test_password_change_logs_out_other_devices(app):
+    pc, phone = app.test_client(), app.test_client()
+    signup(pc, "taro")
+    post(phone, "/login", {"login": "taro", "password": PASSWORD})
+    assert phone.get("/me").status_code == 200
+    assert post(pc, "/me/password", {"current": "wrong-wrong-1", "new": "another-pass-2"}).status_code == 400
+    assert post(pc, "/me/password", {"current": PASSWORD, "new": "another-pass-2"}).status_code == 302
+    assert pc.get("/me").status_code == 200          # 変えた端末はそのまま
+    assert phone.get("/me").status_code == 302       # ほかの端末はログインし直し
+    assert post(phone, "/login", {"login": "taro", "password": "another-pass-2"}).status_code == 302
+
+
+def test_password_reset_by_email(app):
+    c = app.test_client()
+    signup(c, "taro")
+    post(c, "/logout")
+    sent = app.config["MAILER"].sent
+    unknown = post(c, "/forgot", {"email": "nobody@example.com"}).get_data(as_text=True)
+    assert sent == []                                  # 未登録には送らないが、
+    known = post(c, "/forgot", {"email": "TARO@example.com"}).get_data(as_text=True)
+    assert unknown == known                            # 画面は同じ（登録の有無を漏らさない）
+    assert len(sent) == 1 and sent[0]["To"] == "taro@example.com"
+    link = [l for l in sent[0].get_content().splitlines() if "/reset/" in l][0]
+    path = link[link.index("/reset/"):]
+    assert c.get(path).status_code == 200
+    assert post(c, path, {"new": "short"}).status_code == 400
+    assert post(c, path, {"new": "brand-new-pass-3"}).status_code == 302
+    assert c.get("/me").status_code == 200
+    assert c.get(path).status_code == 400              # 使い捨て
+    post(c, "/logout")
+    assert post(c, "/login", {"login": "taro", "password": "brand-new-pass-3"}).status_code == 302
+
+
+def test_reset_token_expires(app, monkeypatch):
+    c = app.test_client()
+    signup(c, "taro")
+    post(c, "/forgot", {"email": "taro@example.com"})
+    body = app.config["MAILER"].sent[0].get_content()
+    path = body[body.index("/reset/"):].split()[0]
+    import anylink.app as appmod
+    real = appmod.time.time
+    monkeypatch.setattr(appmod.time, "time", lambda: real() + appmod.RESET_TOKEN_SECONDS + 1)
+    assert c.get(path).status_code == 400
+
+
+def test_delete_account(app):
+    c = app.test_client()
+    signup(c, "taro")
+    post(c, "/me/items", {"url": "https://example.com/x", "title": "棚"})
+    post(c, "/me/products", {"title": "PDF", "price_yen": "1000", "referral_percent": "10"})
+    post(app.test_client(), "/p/1/buy", {})
+    assert post(c, "/me/delete", {"password": "wrong-wrong-1"}).status_code == 400
+    assert post(c, "/me/delete", {"password": PASSWORD}).status_code == 302
+    assert c.get("/me").status_code == 302
+    assert app.test_client().get("/u/taro").status_code == 404
+    assert app.test_client().get("/p/1").status_code == 404
+    conn = connect(app.config["DB_PATH"])
+    u = conn.execute("SELECT * FROM users").fetchone()
+    assert u["deleted"] == 1 and u["email"].endswith("@invalid") and u["password_hash"] is None
+    assert conn.execute("SELECT COUNT(*) FROM sales").fetchone()[0] == 1     # 販売記録は残る
+    assert post(c, "/login", {"login": "taro", "password": PASSWORD}).status_code == 400
+    assert signup(app.test_client(), "taro").status_code == 302              # IDは再利用できる
+
+
+def test_cannot_delete_with_unpaid_referral(app):
+    c, boss = app.test_client(), app.test_client()
+    signup(c, "taro")
+    signup(boss, "boss")
+    post(boss, "/admin", {"action": "import", "csv":
+        "asp,asp_order_id,handle,commission_yen,status,occurred_on\nvc,o1,taro,1000,approved,2026-10-01"})
+    assert "800円" in c.get("/me/delete").get_data(as_text=True)
+    assert post(c, "/me/delete", {"password": PASSWORD}).status_code == 400
+
+
+def test_clicks_are_deduplicated_and_owner_excluded(app):
+    owner = app.test_client()
+    signup(owner, "taro")
+    post(owner, "/me/items", {"url": "https://example.com/x", "title": "棚"})
+    visitor = app.test_client()
+    for _ in range(5):
+        visitor.post("/click/1", headers={"User-Agent": "A"})
+    app.test_client().post("/click/1", headers={"User-Agent": "B"})
+    owner.post("/click/1")
+    assert visitor.post("/click/999").status_code == 204
+    n = connect(app.config["DB_PATH"]).execute("SELECT clicks FROM items WHERE id=1").fetchone()[0]
+    assert n == 2
+
+
+def test_outbox_mailer_writes_file(tmp_path):
+    OutboxMailer(str(tmp_path / "out")).send("a@example.com", "件名", "本文")
+    files = list((tmp_path / "out").glob("*.eml"))
+    assert len(files) == 1 and b"a@example.com" in files[0].read_bytes()

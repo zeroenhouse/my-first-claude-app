@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
     bank_code TEXT, branch_code TEXT, account_type TEXT, account_number TEXT, account_holder_kana TEXT,
     stripe_account TEXT,
     password_hash TEXT,
+    deleted INTEGER NOT NULL DEFAULT 0,
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS items (           -- 第三者の商品（商品棚）
@@ -66,12 +67,24 @@ CREATE TABLE IF NOT EXISTS payouts (
     fee_yen INTEGER NOT NULL,
     paid_on TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS password_resets (  -- 再設定用の使い捨てトークン（ハッシュだけ保存）
+    token_hash TEXT PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id),
+    expires_at REAL NOT NULL,
+    used INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS click_log (        -- 同じ訪問者の連打を1回に数えるための記録
+    item_id INTEGER NOT NULL,
+    visitor TEXT NOT NULL,                     -- IPとブラウザ情報のハッシュ（生のIPは保存しない）
+    bucket INTEGER NOT NULL,                   -- 1時間単位の時刻
+    PRIMARY KEY (item_id, visitor, bucket)
+);
 """
 
 
 # 既存のDBに後から足した列。CREATE TABLE IF NOT EXISTS では増えないので ALTER TABLE で足す
 ADDED_COLUMNS = {
-    "users": {"password_hash": "TEXT", "created_at": "TEXT"},
+    "users": {"password_hash": "TEXT", "created_at": "TEXT", "deleted": "INTEGER NOT NULL DEFAULT 0"},
     "products": {"description": "TEXT", "active": "INTEGER NOT NULL DEFAULT 1"},
     "sales": {"created_at": "TEXT"},
 }

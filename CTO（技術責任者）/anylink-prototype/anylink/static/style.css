@@ -43,6 +43,8 @@ footer nav a { color: var(--sub); }
   cursor: pointer; font-family: inherit; line-height: 1.2;
 }
 .btn:hover { filter: brightness(1.06); }
+.btn.danger { background: var(--err); border-color: var(--err); }
+a.danger { color: var(--err); }
 .btn.ghost { background: transparent; color: var(--accent); }
 .btn.small { padding: .45em 1em; font-size: .85rem; }
 .btn.wide { width: 100%; margin-top: .5em; }
@@ -142,3 +144,4 @@ details { margin-top: 14px; font-size: .9rem; }
   .row2 { grid-template-columns: 1fr; }
   main { padding-top: 16px; }
 }
+.phrase { display: inline-block; }

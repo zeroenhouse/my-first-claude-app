@@ -41,5 +41,11 @@
   <p>本人確認と受け取り口座の登録は Stripe の画面で行います。ANYLINK は本人確認書類や口座番号を預かりません。</p>
   <p><a class="btn ghost" href="{{ url_for('stripe_onboarding') }}">Stripe で本人確認・口座登録をする</a></p>
 </div>
+
+<div class="card">
+  <h2>アカウント</h2>
+  <p><a href="{{ url_for('change_password') }}">パスワードを変更する</a></p>
+  <p><a class="danger" href="{{ url_for('delete_account') }}">退会する</a></p>
+</div>
 </div>
 {% endblock %}

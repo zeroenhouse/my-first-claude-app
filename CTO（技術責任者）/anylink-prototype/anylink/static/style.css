@@ -145,3 +145,6 @@ details { margin-top: 14px; font-size: .9rem; }
   main { padding-top: 16px; }
 }
 .phrase { display: inline-block; }
+.actions { white-space: nowrap; }
+.actions > * + * { margin-left: .8em; }
+.pagehead .btn { white-space: nowrap; flex-shrink: 0; }

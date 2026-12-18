@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}出品の編集{% endblock %}
+{% block body %}
+<div class="narrow card">
+  <h1>出品の編集</h1>
+  {% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>商品名<input name="title" value="{{ p.title }}" required maxlength="100"></label>
+    <label>説明<textarea name="description" rows="4" maxlength="2000">{{ p.description or '' }}</textarea></label>
+    <div class="row2">
+      <label>価格（円）<input name="price_yen" type="number" min="100" max="1000000" value="{{ p.price_yen }}" required></label>
+      <label>紹介料率（%）<input name="referral_percent" type="number" min="0" max="50" value="{{ p.referral_percent }}"></label>
+    </div>
+    <p class="muted">すでに売れた分の金額は変わりません。変更後の購入から新しい価格・紹介料率になります。</p>
+    <button class="btn wide">保存する</button>
+  </form>
+  <p class="muted center"><a href="{{ url_for('dashboard') }}">マイページへ戻る</a></p>
+</div>
+{% endblock %}

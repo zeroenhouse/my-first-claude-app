@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}商品棚の編集{% endblock %}
+{% block body %}
+<div class="narrow card">
+  <h1>商品棚の編集</h1>
+  {% if error %}<p class="flash error">{{ error }}</p>{% endif %}
+  <p class="muted">{{ store_labels.get(i.store, i.store) }}：<code>{{ i.original_url }}</code><br>リンク先を変えたいときは、削除して追加し直してください。</p>
+  <form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label>商品名<input name="title" value="{{ i.title }}" required maxlength="100"></label>
+    <label>ひとこと<textarea name="comment" rows="4" maxlength="500">{{ i.comment or '' }}</textarea></label>
+    <button class="btn wide">保存する</button>
+  </form>
+  <p class="muted center"><a href="{{ url_for('dashboard') }}">マイページへ戻る</a></p>
+</div>
+{% endblock %}

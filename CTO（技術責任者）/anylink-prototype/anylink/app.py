@@ -248,7 +248,7 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
         user = db().execute("SELECT * FROM users WHERE handle=? AND deleted=0", (handle.lower(),)).fetchone()
         if user is None:
             abort(404)
-        items = db().execute("SELECT * FROM items WHERE user_id=? ORDER BY id DESC", (user["id"],)).fetchall()
+        items = db().execute("SELECT * FROM items WHERE user_id=? ORDER BY sort_order DESC, id DESC", (user["id"],)).fetchall()
         products = db().execute("SELECT * FROM products WHERE user_id=? AND active=1 ORDER BY id DESC",
                                 (user["id"],)).fetchall()
         me = current_user()
@@ -489,7 +489,7 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
     @login_required
     def dashboard():
         user = current_user()
-        items = db().execute("SELECT * FROM items WHERE user_id=? ORDER BY id DESC", (user["id"],)).fetchall()
+        items = db().execute("SELECT * FROM items WHERE user_id=? ORDER BY sort_order DESC, id DESC", (user["id"],)).fetchall()
         products = db().execute("SELECT * FROM products WHERE user_id=? AND active=1 ORDER BY id DESC",
                                 (user["id"],)).fetchall()
         sold = db().execute("""SELECT s.*, p.title FROM sales s JOIN products p ON p.id=s.product_id
@@ -583,6 +583,65 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
         db().commit()
         flash(f"「{title}」を商品棚に追加しました" + ("" if link.monetized else f"（{link.note}）"),
               "ok" if link.monetized else "warn")
+        return redirect(url_for("dashboard"), 303)
+
+    def own_row(table: str, row_id: int):
+        row = db().execute(f"SELECT * FROM {table} WHERE id=? AND user_id=?", (row_id, current_user()["id"])).fetchone()
+        if row is None or (table == "products" and not row["active"]):
+            abort(404)
+        return row
+
+    @app.route("/me/items/<int:item_id>/edit", methods=["GET", "POST"])
+    @login_required
+    def edit_item(item_id):
+        """商品名とひとことを直す。リンク先（URL）は変えない。変えたいときは削除して追加し直す。"""
+        item = own_row("items", item_id)
+        if request.method == "GET":
+            return render_template("edit_item.html", i=item, error=None)
+        title = request.form.get("title", "").strip()
+        if not title or len(title) > 100:
+            return render_template("edit_item.html", i=item, error="商品名を100字以内で入れてください"), 400
+        db().execute("UPDATE items SET title=?, comment=? WHERE id=?",
+                     (title, request.form.get("comment", "").strip()[:500], item_id))
+        db().commit()
+        flash(f"「{title}」を更新しました")
+        return redirect(url_for("dashboard"), 303)
+
+    @app.post("/me/items/<int:item_id>/top")
+    @login_required
+    def move_item_top(item_id):
+        own_row("items", item_id)
+        top = db().execute("SELECT COALESCE(MAX(sort_order), 0) FROM items WHERE user_id=?",
+                           (current_user()["id"],)).fetchone()[0]
+        db().execute("UPDATE items SET sort_order=? WHERE id=?", (top + 1, item_id))
+        db().commit()
+        return redirect(url_for("dashboard"), 303)
+
+    @app.route("/me/products/<int:product_id>/edit", methods=["GET", "POST"])
+    @login_required
+    def edit_product(product_id):
+        """出品の内容を直す。すでに売れた分の金額は販売記録に残っているので変わらない。"""
+        p = own_row("products", product_id)
+        if request.method == "GET":
+            return render_template("edit_product.html", p=p, error=None)
+        title = request.form.get("title", "").strip()
+        error = None
+        try:
+            price = int(request.form.get("price_yen", "0"))
+            rate = int(request.form.get("referral_percent", "0"))
+            sales.compute_split(price, rate, has_referrer=True)
+        except ValueError:
+            error = "価格と紹介料率は数字で入れてください"
+        except sales.SaleError as e:
+            error = str(e)
+        if not error and (not title or len(title) > 100):
+            error = "商品名を100字以内で入れてください"
+        if error:
+            return render_template("edit_product.html", p={**dict(p), **request.form}, error=error), 400
+        db().execute("UPDATE products SET title=?, description=?, price_yen=?, referral_percent=? WHERE id=?",
+                     (title, request.form.get("description", "").strip()[:2000], price, rate, product_id))
+        db().commit()
+        flash(f"「{title}」を更新しました")
         return redirect(url_for("dashboard"), 303)
 
     @app.post("/me/items/<int:item_id>/delete")

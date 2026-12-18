@@ -570,3 +570,41 @@ def test_structured_data(app):
     assert names == ["</script><b>豆", "写真集PDF"]                 # 中身はJSONとして正しく読める
     assert "amazon.co.jp" not in json.dumps(shop)                    # アフィリエイトURLは載せない
     assert shop_html.count("</script>") == shop_html.count("<script")  # 商品名で script を閉じられない
+
+
+# --- 商品棚・出品の編集と並べ替え ----------------------------------------------------
+
+def test_edit_and_reorder_items(app):
+    taro, hanako = app.test_client(), app.test_client()
+    signup(taro, "taro")
+    for t in ("一番目", "二番目", "三番目"):
+        post(taro, "/me/items", {"url": "https://example.com/" + t, "title": t})
+    def order():
+        html = app.test_client().get("/u/taro").get_data(as_text=True)
+        return [t for t in sorted(("一番目", "二番目", "三番目"), key=html.index)]
+    assert order() == ["三番目", "二番目", "一番目"]                 # 新しい順
+    assert post(taro, "/me/items/1/top").status_code == 303
+    assert order() == ["一番目", "三番目", "二番目"]
+    assert post(taro, "/me/items/2/edit", {"title": "", "comment": "x"}).status_code == 400
+    assert post(taro, "/me/items/2/edit", {"title": "2番目（改）", "comment": "直しました"}).status_code == 303
+    shop = app.test_client().get("/u/taro").get_data(as_text=True)
+    assert "2番目（改）" in shop and "直しました" in shop
+    signup(hanako, "hanako")
+    assert hanako.get("/me/items/1/edit").status_code == 404        # 他人の棚は直せない
+    assert post(hanako, "/me/items/1/top").status_code == 404
+
+
+def test_edit_product_keeps_past_sales(app):
+    taro = app.test_client()
+    signup(taro, "taro")
+    post(taro, "/me/products", {"title": "PDF", "price_yen": "5000", "referral_percent": "10"})
+    post(app.test_client(), "/p/1/buy", {})
+    assert post(taro, "/me/products/1/edit", {"title": "PDF", "price_yen": "50", "referral_percent": "10"}).status_code == 400
+    assert post(taro, "/me/products/1/edit", {"title": "PDF 第2版", "description": "増補",
+                                               "price_yen": "6000", "referral_percent": "20"}).status_code == 303
+    page = app.test_client().get("/p/1").get_data(as_text=True)
+    assert "PDF 第2版" in page and "6,000円" in page
+    conn = connect(app.config["DB_PATH"])
+    assert conn.execute("SELECT price_yen FROM sales").fetchone()[0] == 5000   # 過去の販売は変わらない
+    post(taro, "/me/products/1/delete")
+    assert taro.get("/me/products/1/edit").status_code == 404       # 販売停止したものは直せない

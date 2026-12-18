@@ -24,7 +24,8 @@ CREATE TABLE IF NOT EXISTS items (           -- 第三者の商品（商品棚�
     monetized INTEGER NOT NULL,
     title TEXT NOT NULL,
     comment TEXT,
-    clicks INTEGER NOT NULL DEFAULT 0
+    clicks INTEGER NOT NULL DEFAULT 0,
+    sort_order INTEGER NOT NULL DEFAULT 0     -- 大きいほど上に出す（「先頭へ」で最大＋1）
 );
 CREATE TABLE IF NOT EXISTS products (        -- 利用者自身の商品
     id INTEGER PRIMARY KEY,
@@ -85,6 +86,7 @@ CREATE TABLE IF NOT EXISTS click_log (        -- 同じ訪問者の連打を1回
 # 既存のDBに後から足した列。CREATE TABLE IF NOT EXISTS では増えないので ALTER TABLE で足す
 ADDED_COLUMNS = {
     "users": {"password_hash": "TEXT", "created_at": "TEXT", "deleted": "INTEGER NOT NULL DEFAULT 0"},
+    "items": {"sort_order": "INTEGER NOT NULL DEFAULT 0"},
     "products": {"description": "TEXT", "active": "INTEGER NOT NULL DEFAULT 1"},
     "sales": {"created_at": "TEXT"},
 }

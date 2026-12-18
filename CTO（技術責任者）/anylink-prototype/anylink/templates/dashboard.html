@@ -62,8 +62,12 @@
         <td>{{ store_labels.get(i.store, i.store) }}</td>
         <td>{% if i.monetized %}<span class="tag ok">あり</span>{% else %}<span class="tag">なし</span>{% endif %}</td>
         <td class="num">{{ i.clicks }}</td>
-        <td><form method="post" action="{{ url_for('delete_item', item_id=i.id) }}" data-confirm="「{{ i.title }}」を削除しますか？">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">削除</button></form></td>
+        <td class="actions">
+          <a href="{{ url_for('edit_item', item_id=i.id) }}">編集</a>
+          {% if not loop.first %}<form method="post" action="{{ url_for('move_item_top', item_id=i.id) }}" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link">先頭へ</button></form>{% endif %}
+          <form method="post" action="{{ url_for('delete_item', item_id=i.id) }}" data-confirm="「{{ i.title }}」を削除しますか？" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">削除</button></form></td>
       </tr>
     {% endfor %}
     </tbody>
@@ -83,8 +87,10 @@
         <td class="num">{{ p.price_yen|yen }}</td>
         <td class="num">{{ p.referral_percent }}%</td>
         <td><code>{{ url_for('product', product_id=p.id, _external=True) }}?ref=紹介者のID</code></td>
-        <td><form method="post" action="{{ url_for('delete_product', product_id=p.id) }}" data-confirm="「{{ p.title }}」の販売を停止しますか？">
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">販売停止</button></form></td>
+        <td class="actions">
+          <a href="{{ url_for('edit_product', product_id=p.id) }}">編集</a>
+          <form method="post" action="{{ url_for('delete_product', product_id=p.id) }}" data-confirm="「{{ p.title }}」の販売を停止しますか？" class="inline">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">販売停止</button></form></td>
       </tr>
     {% endfor %}
     </tbody>

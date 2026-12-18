@@ -31,7 +31,7 @@ python3 -m venv .venv
 ANYLINK_DB=./demo.sqlite3 ANYLINK_ADMIN_HANDLES=自分のID .venv/bin/python -m anylink.app   # http://127.0.0.1:5000
 ```
 
-本番に近い形で動かすときは `gunicorn wsgi:app`、またはコンテナ（`docker build -t anylink . && docker run -p 8000:8000 --env-file .env -v anylink-data:/data anylink`）。設定項目は `.env.example`。公開先（サーバー・ドメイン）の契約はまだしていない。既存のDBは起動時に足りない列を足して移行する。
+公開先は PythonAnywhere の無料プランに決めた（手順は `docs/deploy-pythonanywhere.md`、アカウントは未作成）。本番に近い形で動かすときは `gunicorn wsgi:app`、またはコンテナ（`docker build -t anylink . && docker run -p 8000:8000 --env-file .env -v anylink-data:/data anylink`）。設定項目は `.env.example`。ほかのサーバーへはこのコンテナで載せられる。既存のDBは起動時に足りない列を足して移行する。
 
 返金時に戻らない Stripe 手数料の負担者は `ANYLINK_REFUND_FEE_BEARER`（`platform`＝運営会社、初期値／`seller`＝売主）で切り替える。運営画面（`/admin`）の販売一覧から全額返金できる。売主・紹介者の本人確認と口座登録は、設定画面のリンク（`/me/stripe`）から Stripe の登録画面で行う。
 

@@ -1,0 +1,48 @@
+順位	商品ID	商品名（原票）	入れたJAN	確信度	写真で確かめること（メモ）	画像URL
+1	P013	じっくりコトコト こんがりパン(カップスープ)	4902471102541	C	味が写真で不明。通常品の濃厚コーンポタージュを仮入れ（富士薬品のケース販売ページの商品番号）。超盛Bakeryコーン:greenbeansのURLにGTIN-14（先頭1付き）14902471104139あり。13桁JANへの変換は推測組立になるため不採用	https://drive.google.com/file/d/1nHR0vhwQmFYr392hS1IEGDd8tWfIf0cZ/view
+2	P033	bibigo 王マンドゥ 肉&野菜(冷凍)	8801007567723	C	海外販売店URLのコード(韓国880)のみ。日本流通品(CJ FOODS JAPAN)は別JANの可能性あり。検算OK	https://drive.google.com/file/d/1uGyvU_2wLHPkPridXnQ5yR6-Pd9tpOvv/view
+3	P065	スッパイ大作戦(4つの味)	4560160774082	C	アスクル直送品（162g×20個セット）の番号。4つの味入りかは未確認。2味入り単品(65g/70g)もありJAN不明	https://drive.google.com/file/d/1N3FERWKkuUwqv3psSvCVsxAJ0Q1dlf1M/view
+4	P105	ソフラン アロマリッチ 柔軟剤(ボトル)	4903301374169	C	香りが不明（ジュリエット/ライラ/ダイアナ/クレア/エリー等で別JAN）。cosme.com1件のみ	https://drive.google.com/file/d/19XMTLofVq0rHPQUidHC3BUBW3F6S6TKU/view
+5	P242	ジョイ（チューブ/逆さボトル単品の陳列在庫）	4987176118172	C	香り不明。ヤマダの290ml逆さボトル（香り記載なし）を仮入れ。他候補:スパークリングレモン逆さ:4987176118240／その他逆さ:4987176118226,4987176118295,4987176118363（香り未確認）。チューブ品は未調査	https://drive.google.com/file/d/1kZMTykplLIsnp4VbBoW_dP9qN4H_WY9E/view
+6	P248	烏龍茶 2L（棚在庫・単品）	4902102112093	C	コカ・コーラの2L烏龍茶は「煌」と推定。煌2L(ジョーシン6本):4902102112093 / 煌ペコらくボトル2L(アスクル12本):4902102112079。どちらが現行単品か決めきれず	https://drive.google.com/file/d/1I3N_qov0NBJCRIq2V1VPEhSv01mT-Tvq/view
+7	P253	綾鷹 2L（束）	4902102156400	C	マツキヨのケースページID(濃い緑茶2L)。通常の綾鷹2Lかは未確認。別候補:綾鷹(容量不明)4902102107648	https://drive.google.com/file/d/1tbonwxoQGip1mu4NpgsDtBx7yLPs_AwD/view
+8	P263	コカ・コーラ 1.5L（棚在庫・単品）	4902102141109	C	店でJANが割れている。富士薬品:4902102141109 / Joshin:4902102141116 / アスクル旧:4902102000468	https://drive.google.com/file/d/1bZT5cZgbWCF9E5VdoF4ESm7xOsDfNfsR/view
+9	P270	モンスターエナジー缶各種（棚在庫・単品）	4897036690017	C	缶の種類が多数で特定不可。グリーン355ml候補:4897036690017（OpenFoodFacts・富士薬品）／4897036690024（マツキヨ・Joshinのケース）。どちらが単品か未確認	https://drive.google.com/file/d/1vRO-835RAt61l_8N-srRlUMgbIXyGvog/view
+10	P272	モンスターエナジー ボトル缶（棚在庫・単品）	4897036690017	C	355ml缶(緑)のJAN。入力は「ボトル缶」なので500mlボトル缶なら別JAN(未調査)。マツキヨ・ジョーシンは4897036690024で掲載	https://drive.google.com/file/d/1vRO-835RAt61l_8N-srRlUMgbIXyGvog/view
+11	P276	マウンテンデュー 350ml缶（棚在庫）	4901777045682	C	米国の輸入販売店1件のみ。国内店では未確認	https://drive.google.com/file/d/1edkEQ_CzXkrPLXXZAChRNaaZL8PZJkc3/view
+12	P296	FUJI SUN SUI 富士山水	4573556400014	C	楽天:4573556400014、価格.com:4573556400021。単品/ケースどちらか不明	https://drive.google.com/file/d/1lN7JBpeGQ_gh7-Tl_bJkFJchFr6hu9_2/view
+13	P016	日清キャノーラ油	4902380135845	B	容量が写真から不明。1000gを仮選択。ナチュメイド900g:4902380188834(マツキヨ)。400g/600g/1300g紙パック等もありJAN未取得	https://drive.google.com/file/d/133pyRUs_wm6013iyMXabUEaxe2l7L-TV/view
+14	P018	ごつ盛り(カップ麺各種)	4901990335133	B	味が「各種」で不明。塩焼そば156gを代表で記載（Joshinのみ、ページは12個入ケース）。他の味は未調査	https://drive.google.com/file/d/1po6lamqu_j29Zx9T_9XHbEHWZmYL2X-w/view
+15	P064	マイクポップコーン(バターしょうゆ味/たこやきバター味?/キャラメル味)	4902443554101	B	味混在。キャラメル味50g:4902443554071(サンドラッグ)。たこやきバター味:未発見	https://drive.google.com/file/d/1N3FERWKkuUwqv3psSvCVsxAJ0Q1dlf1M/view
+16	P070	おやつカルパス(箱)	4903020305543	B	同名BOXが2つ。おやつカルパスBOX 102g:4903020305857(サンドラッグ)。旨辛味BOX30本等もあり	https://drive.google.com/file/d/14ypMkhddH313RwcZohyZGR5IDSfG90y7/view
+17	P079	ブタメン(4つの味)	4902775070171	B	greenbeans商品ID(GTIN-14)からJAN換算(先頭の1を外しチェックデジット再計算。ポッキー・チキチキボーン等で他店JANと一致することを確認済)。4つの味のうちとんこつのみ。他の味(しょうゆ・カレー・タン塩)は未確認。37g品も流通	https://drive.google.com/file/d/1ElLOeGG7BnNLb43YdZ_Ys_ms2UNjsOko/view
+18	P089	ビオレu 泡ハンドソープ 詰替(大容量、10倍?表記)	4901301418241	B	大容量なので1200mlを記載（花王公式）。430ml:4901301415998 / 無香430ml:4901301426888 / 無香1200ml:4901301435033 / 金木犀430ml:4901301454423	https://drive.google.com/file/d/1bsObgBIoMyAUNrNQB4pg2Aq650_zVfkw/view
+19	P099	nepia 鼻セレブ ティシュ(箱)	4901121636085	B	提供単位「箱」なので単箱を選択。3箱パック:4901121636078(マツキヨ・サンドラッグ一致)、鼻セレブプレミアム:4901121636191	https://drive.google.com/file/d/1Rlxlz1hN938-AyoXeoEzUefJYJ_eXxuD/view
+20	P102	エリエール シャワートイレのためにつくった吸水力が2倍のトイレットペーパー 12ロール	4902011821772	B	フラワープリント品。無香料(リーフ柄)12Rは見つからず。参考:無香料18R:4902011821758 フラワー18R:4902011821789	https://drive.google.com/file/d/1JcwKPgj-psWeYzUc1W7E3pTmGRD8S8Dl/view
+21	P104	消臭力 Premium Aroma スティック(URBAN LUXE等)	4901070129775	B	香りが複数（等）。アーバンリュクス本体を入れた（メーカー製造終了）。アーバンリュクス詰替:4901070129799。他の香りは未調査	https://drive.google.com/file/d/1gGDahOPfi5PAVROwclYAAutm43B_VcZQ/view
+22	P243	サランラップ 20m	4901670110210	B	幅が不明。30cmを記載（2店で一致）。22cm:4901670110227 / 15cm:4901670110234	https://drive.google.com/file/d/1kZMTykplLIsnp4VbBoW_dP9qN4H_WY9E/view
+23	P245	旅の宿 薬用入浴剤（にごり湯／ご当地湯 等）12包入	4901417825001	B	「にごり湯」から仮選択。こだわりアソート:4901417824998(マツキヨ)/4901417823816(サンドラッグ表記13包)	https://drive.google.com/file/d/16SiUoz7cFdef59Z3MgfLHaHkdgOmvR3C/view
+24	P247	烏龍茶 2L（コカ・コーラ）	4902102112079	B	店でJANが割れている。アスクル:4902102112079 / Joshin:4902102112093。どちらが現行品か未確定	https://drive.google.com/file/d/1I3N_qov0NBJCRIq2V1VPEhSv01mT-Tvq/view
+25	P249	やかんの麦茶 from 爽健美茶 2L	4902102141260	B	マツキヨ「ケース(2L×6)」ページのID。1本JANかケースJANか未確認	https://drive.google.com/file/d/1I3N_qov0NBJCRIq2V1VPEhSv01mT-Tvq/view
+26	P252	三ツ矢サイダー 1.5L（棚在庫・単品）	4514603217216	B	2店ともケース(8本)表記で掲載。ジョーシンは別JAN:4514603217209(販売休止)。ZERO1.5Lは4514603447613で別品	https://drive.google.com/file/d/1tbonwxoQGip1mu4NpgsDtBx7yLPs_AwD/view
+27	P255	ファンタ オレンジ 1.5L（束）	4902102161015	B	富士薬品の商品番号（ケースページ）のみ。単品JANとしての明記は未確認	https://drive.google.com/file/d/1cC4JUaWhX3qWItlRZjuoxftqS8UINmBU/view
+28	P257	い・ろ・は・す 天然水 2L（束、いろはすもも・シャインマスカット付き）	4902102113625	B	マツキヨ特売ページの2L品ID。付属のもも・シャインマスカット小ボトルは未調査	https://drive.google.com/file/d/1cC4JUaWhX3qWItlRZjuoxftqS8UINmBU/view
+29	P258	い・ろ・は・す フレーバー(もも/シャインマスカット)小ボトル 棚在庫	4902102148788	B	容量540mlと仮定（小ボトルの容量不明）。もも540mlのJANは見つからず	https://drive.google.com/file/d/1cC4JUaWhX3qWItlRZjuoxftqS8UINmBU/view
+30	P259	なっちゃん オレンジ／りんご 1.5L（束）	4901777204805	B	オレンジ/りんごの判別不可。りんご1.5L:4901777216327（富士薬品）	https://drive.google.com/file/d/1NSF_RJL8in7EUKiiqCsznByhP_cidw-q/view
+31	P260	なっちゃん 1.5L（棚在庫・単品）	4901777204799	B	greenbeans商品ID(GTIN-14)からJAN換算(先頭の1を外しチェックデジット再計算。ポッキー・チキチキボーン等で他店JANと一致することを確認済)。ジョーシンのケース(8本)は別JAN:4901777204805。単品/ケースの区別か新旧品か確証なし	https://drive.google.com/file/d/1NSF_RJL8in7EUKiiqCsznByhP_cidw-q/view
+32	P267	レッドブル エナジードリンク 6缶束	4560292290016	B	1缶のJAN（ツルハのケースページ）。6缶束としてのJANは未確認	https://drive.google.com/file/d/11Hd0XvOoT3pD0Tqaqg0s0Eo2R2-yM4bL/view
+33	P278	野菜生活100 (オリジナル/ベリーサラダ/マンゴーサラダ/アップルサラダ)	4901306075517	B	4味混在。JAN明記で確認できたもののみ。ベリーサラダ:4901306075517／マンゴーサラダ:4901306047262（エディオン）／オリジナル:greenbeansのURLにGTIN-14（先頭1付き）14901306004675あり。13桁JANへの変換は推測組立になるため不採用／アップルサラダ:見つからず	https://drive.google.com/file/d/1dNFRuqzzh-6IP67-Op1Iz0NEbS1MnTV8/view
+34	P283	十六茶	4514603461213	B	容量不明のため660mlを記載。ラベルレス660ml:4514603377309（カインズ等）。630mlは未確認	https://drive.google.com/file/d/1nnBvW2IxsNvjAMCIquQBFrJZbyG8BT1z/view
+35	P287	伊右衛門 特茶 PREMIUM	4901777247680	B	通常の特茶のJAN（2店一致）。「PREMIUM」表記品のJANは見つからない	https://drive.google.com/file/d/1Kk55kJNwx5d_JL7btV7VpzSOmkVs8Bll/view https://drive.google.com/file/d/1T0SwI63wK-SPyz5RO0NsvoIfiejwTWLX/view
+36	P292	特茶 ほうじ茶 PREMIUM(特定保健用食品)	4901777367296	B	greenbeans商品ID(GTIN-14)からJAN換算(先頭の1を外しチェックデジット再計算。ポッキー・チキチキボーン等で他店JANと一致することを確認済)。容量不明のため候補(500mlと仮定)	https://drive.google.com/file/d/1ne5h_0XrRVpTU-In4NJbR6tiI0jhh2dZ/view
+37	P294	午後の紅茶(ストレートティー/レモンティー/ミルクティー)	4909411084875	B	3味混在、容量不明。レモンティー500ml:4909411084875（サンドラッグ）／ストレート500ml:greenbeansのURLにGTIN-14（先頭1付き）14909411084797あり。13桁JANへの変換は推測組立になるため不採用／ミルクティー:見つからず	https://drive.google.com/file/d/1TdpJcV2zYCkiykogtn8lcH5bTEKAy5R3/view
+38	P299	日清デカうま(わかめそば/豚キムチ/醤油ラーメン等)	4902105256060	B	味が複数。豚キムチを記載。デカブト豚キムチ:4902105238448（アスクル、旧品の可能性）。わかめそば/醤油は未確認	https://drive.google.com/file/d/1yOc_xWDwerPF_EWkaB2H6L-kE-vTjxNl/view
+39	P325	メルティーキッス	4902777223490	B	味不明のため定番を仮選択。フルーティー濃いちご53g:4902777223551、プレミアムショコラ袋:4902777223568(マツキヨ)	https://drive.google.com/file/d/1jM7kUaLm78vRZH3ExkIRrOGcXuI6QWpF/view
+40	P328	チョコパイ（しっとりくちどけ等）8個入	4903333252725	B	8個入は「小さなチョコパイ」と推定。濃厚仕立て:4903333238804。通常のチョコパイ(6個/9個)なら別JAN	https://drive.google.com/file/d/1aC529dFEld6ixkI0hNEBrNBXVQaPRyuQ/view
+41	P332	カレ・ド・ショコラ（ミルク/フィアンティーヌ/ストロベリー/ホワイト/88/ダブルナッツ）	4902888224058	B	6種のうちカカオ88のみ確認。ミルク/フィアンティーヌ/ストロベリー/ホワイト/ダブルナッツは未確認	https://drive.google.com/file/d/1r_CdigmI-1Wig8IEz31I6jOD_UsFLGeo/view
+42	P080	チップスター(うすしお/のり塩/バターしょうゆ/コンソメ)	4903015500113	A	味混在のためうすしおを代表に。コンソメS:4903015500120(A)、のりしおS:4903015500137(A)、バターしょうゆS:4903015500151(B)、うすしおL105g:4903015590206、コンソメL:4903015590220	https://drive.google.com/file/d/1wQKRyWk4gRX9bkCvpDbY7XxrVlw3PqDk/view
+43	P091	NONIO(ノニオ) マウスウォッシュ	4903301259350	A	味・容量不明。クリアハーブミント600mlを仮選択。スプラッシュシトラスミント600ml:4903301259367、ノンアルコール ライトハーブミント600ml:4903301259398、クリアハーブミント1000ml:4903301291923	https://drive.google.com/file/d/1k83nZTWDp9vZTqbCMgQsfyS2cVuKUZqf/view
+44	P100	鼻セレブ系 ポケットティッシュ束(推定)	4901121626376	A	束の個数が不明。16個パック:4901121626376／4個パック:4901121626369	https://drive.google.com/file/d/1Rlxlz1hN938-AyoXeoEzUefJYJ_eXxuD/view
+45	P246	バスロマン（スキンケア／プレミアム／ゆず／森 等）	4901080585912	A	種類が複数（スキンケア/ゆず/森等）。缶入りかは未確認。他の種類は未調査	https://drive.google.com/file/d/16SiUoz7cFdef59Z3MgfLHaHkdgOmvR3C/view
+46	P286	アンパンマンジュース(りんご/ぶどうとりんご/やさいとりんご/ヨーグルトジョイ/いちごミルク/みかんとりんご)	4902705093935	A	6味混在。りんご:4902705093935／ぶどうとりんご:4902705093959／やさいとりんご:4902705093942／みかんとりんご:4902705099135／ヨーグルジョイ:4902705099838（旧4902705093966）／いちごミルク:見つからず（明治公式URL）	https://drive.google.com/file/d/1Kk55kJNwx5d_JL7btV7VpzSOmkVs8Bll/view
+47	P342	堅あげポテト（袋）	4901330918101	A	味不明のためうすしおを仮選択。ブラックペッパー65g:4901330920524(A)	https://drive.google.com/file/d/1sBEnNgugKzLGUc8r65QZ8tIusddryMaN/view

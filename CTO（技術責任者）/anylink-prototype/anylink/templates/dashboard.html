@@ -53,15 +53,15 @@
 <section>
   <h2>商品棚</h2>
   {% if items %}
-  <table class="list">
+  <table class="list stack">
     <thead><tr><th>商品</th><th>ストア</th><th>報酬</th><th class="num">クリック</th><th></th></tr></thead>
     <tbody>
     {% for i in items %}
       <tr>
-        <td><a href="{{ i.link_url }}" rel="sponsored nofollow noopener" target="_blank">{{ i.title }}</a></td>
-        <td>{{ store_labels.get(i.store, i.store) }}</td>
-        <td>{% if i.monetized %}<span class="tag ok">あり</span>{% else %}<span class="tag">なし</span>{% endif %}</td>
-        <td class="num">{{ i.clicks }}</td>
+        <td class="name"><a href="{{ i.link_url }}" rel="sponsored nofollow noopener" target="_blank">{{ i.title }}</a></td>
+        <td data-label="ストア">{{ store_labels.get(i.store, i.store) }}</td>
+        <td data-label="報酬">{% if i.monetized %}<span class="tag ok">あり</span>{% else %}<span class="tag">なし</span>{% endif %}</td>
+        <td class="num" data-label="クリック">{{ i.clicks }}</td>
         <td class="actions">
           <a href="{{ url_for('edit_item', item_id=i.id) }}">編集</a>
           {% if not loop.first %}<form method="post" action="{{ url_for('move_item_top', item_id=i.id) }}" class="inline">
@@ -78,15 +78,15 @@
 <section>
   <h2>出品中の商品</h2>
   {% if products %}
-  <table class="list">
+  <table class="list stack">
     <thead><tr><th>商品</th><th class="num">価格</th><th class="num">紹介料率</th><th>紹介用URL</th><th></th></tr></thead>
     <tbody>
     {% for p in products %}
       <tr>
-        <td><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></td>
-        <td class="num">{{ p.price_yen|yen }}</td>
-        <td class="num">{{ p.referral_percent }}%</td>
-        <td><code>{{ url_for('product', product_id=p.id, _external=True) }}?ref=紹介者のID</code></td>
+        <td class="name"><a href="{{ url_for('product', product_id=p.id) }}">{{ p.title }}</a></td>
+        <td class="num" data-label="価格">{{ p.price_yen|yen }}</td>
+        <td class="num" data-label="紹介料率">{{ p.referral_percent }}%</td>
+        <td data-label="紹介用URL"><code>{{ url_for('product', product_id=p.id, _external=True) }}?ref=紹介者のID</code></td>
         <td class="actions">
           <a href="{{ url_for('edit_product', product_id=p.id) }}">編集</a>
           <form method="post" action="{{ url_for('delete_product', product_id=p.id) }}" data-confirm="「{{ p.title }}」の販売を停止しますか？" class="inline">

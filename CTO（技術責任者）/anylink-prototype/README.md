@@ -17,6 +17,7 @@
 | 登録・ログイン | ID・メール・パスワード（10字以上、ハッシュ保存）で登録。規約・プライバシーポリシーへの同意が必須。同じIDで10回失敗すると15分止める | 管理画面は `ANYLINK_ADMIN_HANDLES` に入れたIDだけ |
 | パスワード・退会 | 変更 `/me/password`（変えると他の端末のログインは切れる）、再設定 `/forgot`（1時間有効・使い捨て・トークンはハッシュで保存・登録の有無が分からない画面）、退会 `/me/delete`（個人情報を消し、販売記録は残す。未払いの紹介報酬があると退会できない） | メール送信サービスは未定。`ANYLINK_MAIL_BACKEND=outbox`（初期値）は送らずにファイルへ保存するだけ。SMTP の設定を入れれば送る |
 | クリックの水増し対策 | 本人のクリックは数えない。同じ訪問者（IP＋ブラウザ情報のハッシュ。生のIPは保存しない）の同じ商品は1時間に1回だけ数える | 逆プロキシの後ろでは `ANYLINK_TRUST_PROXY=1` |
+| 検索・AIに見つけてもらう仕組み | 全ページに canonical（`?ref=` などは外す）と OGP。`/robots.txt`、`/sitemap.xml`（商品棚か出品があるショップと販売中の商品だけ）。商品ページに schema.org の Product、ショップに ProfilePage＋ItemList の構造化データ（JSON-LD）。ログイン後の画面とフォームは noindex | 構造化データに第三者商品のアフィリエイトURLは載せない（商品名だけ） |
 | マイページ `/me` | 商品棚の追加・削除、出品・販売停止、売上・紹介料・80%還元の残高、ASP未登録の警告、設定 `/me/settings`、Stripe 登録 `/me/stripe` | 他人の商品は消せない（404）。販売停止は論理削除（販売記録が参照するため） |
 | セキュリティ | 全POSTにCSRFトークン（`/click` だけ除外）、CSP・X-Frame-Options 等のヘッダー、本番は Secure Cookie と HSTS | `ANYLINK_ENV=production` で `ANYLINK_SECRET_KEY` 未設定なら起動しない |
 | 規約類のページ | `/terms`（草案）、`/privacy`（草案）、`/tokushoho`（運営者情報は環境変数 `ANYLINK_OPERATOR_*`、未設定は「（未設定）」）、`/disclosure`（広告表示の方針） | `reports/ANYLINK 利用規約の要点（弁護士相談用草案）.md` を条文にしたもの。確定前 |
@@ -27,7 +28,7 @@
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m pytest -q          # 50件
+.venv/bin/python -m pytest -q          # 53件
 ANYLINK_DB=./demo.sqlite3 ANYLINK_ADMIN_HANDLES=自分のID .venv/bin/python -m anylink.app   # http://127.0.0.1:5000
 ```
 

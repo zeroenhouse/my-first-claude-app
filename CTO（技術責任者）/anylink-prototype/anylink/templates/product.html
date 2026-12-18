@@ -1,5 +1,16 @@
 {% extends "base.html" %}
 {% block title %}{{ p.title }}{% endblock %}
+{% block description %}{{ (p.description or p.title)[:120] }}｜{{ p.display_name }}の商品{% endblock %}
+{% block og_type %}product{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "Product", "name": p.title,
+  "description": p.description or p.title, "url": canonical_url,
+  "offers": {"@type": "Offer", "price": p.price_yen, "priceCurrency": "JPY",
+             "availability": "https://schema.org/InStock", "url": canonical_url,
+             "seller": {"@type": "Person", "name": p.display_name}}
+} | tojson }}</script>
+{% endblock %}
 {% block body %}
 {% if referrer %}<p class="pr">【PR】このページは {{ referrer.handle }} さんの紹介です。購入されると紹介者に紹介料が支払われます。</p>{% endif %}
 <div class="narrow card">

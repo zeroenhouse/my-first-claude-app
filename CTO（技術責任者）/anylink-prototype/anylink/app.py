@@ -153,7 +153,10 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
     @app.context_processor
     def inject():
         user = current_user()
-        return {"me": user, "is_admin": is_admin(user), "csrf_token": csrf_token,
+        # ログイン後の画面・運営画面・フォームは検索に載せない。クエリ（?ref= など）は正規URLから外す
+        private = request.path.startswith(("/me", "/admin", "/reset", "/login", "/signup", "/forgot"))
+        return {"canonical_url": request.base_url, "noindex": private,
+                "me": user, "is_admin": is_admin(user), "csrf_token": csrf_token,
                 "live": app.config["GATEWAY"].live, "store_labels": STORE_LABELS,
                 "operator": app.config["OPERATOR"]}
 
@@ -194,6 +197,31 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
                                 JOIN items i ON i.user_id=u.id GROUP BY u.id ORDER BY n DESC, u.id LIMIT 12""").fetchall()
         return render_template("index.html", shops=shops)
 
+    @app.get("/robots.txt")
+    def robots():
+        body = ("User-agent: *\n"
+                "Disallow: /me\nDisallow: /admin\nDisallow: /reset/\nDisallow: /click/\n"
+                f"Sitemap: {url_for('sitemap', _external=True)}\n")
+        return app.response_class(body, mimetype="text/plain")
+
+    @app.get("/sitemap.xml")
+    def sitemap():
+        """公開ページの一覧。商品棚か出品が1つ以上あるショップと、販売中の商品だけを載せる。"""
+        from xml.sax.saxutils import escape
+        urls = [url_for(n, _external=True) for n in ("index", "terms", "privacy", "tokushoho", "disclosure")]
+        for r in db().execute("""SELECT handle FROM users u WHERE deleted=0 AND (
+                                 EXISTS (SELECT 1 FROM items i WHERE i.user_id=u.id) OR
+                                 EXISTS (SELECT 1 FROM products p WHERE p.user_id=u.id AND p.active=1))
+                                 ORDER BY id"""):
+            urls.append(url_for("shop", handle=r["handle"], _external=True))
+        for r in db().execute("""SELECT p.id FROM products p JOIN users u ON u.id=p.user_id
+                                 WHERE p.active=1 AND u.deleted=0 ORDER BY p.id"""):
+            urls.append(url_for("product", product_id=r["id"], _external=True))
+        body = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                + "".join(f"  <url><loc>{escape(u)}</loc></url>\n" for u in urls) + "</urlset>\n")
+        return app.response_class(body, mimetype="application/xml")
+
     @app.get("/healthz")
     def healthz():
         db().execute("SELECT 1")
@@ -224,7 +252,12 @@ def create_app(db_path: str | None = None, gateway=None, refund_fee_bearer: str 
         products = db().execute("SELECT * FROM products WHERE user_id=? AND active=1 ORDER BY id DESC",
                                 (user["id"],)).fetchall()
         me = current_user()
-        return render_template("shop.html", u=user, items=items, products=products, pr=PR_NOTICE,
+        # 構造化データの一覧。第三者の商品は名前だけ（アフィリエイトURLは載せない）、自分の商品はページURLを付ける
+        items_ld = [{"@type": "ListItem", "position": n, "name": i["title"]} for n, i in enumerate(items, 1)]
+        items_ld += [{"@type": "ListItem", "position": len(items_ld) + n, "name": p["title"],
+                      "url": url_for("product", product_id=p["id"], _external=True)}
+                     for n, p in enumerate(products, 1)]
+        return render_template("shop.html", u=user, items=items, products=products, pr=PR_NOTICE, items_ld=items_ld,
                                has_amazon=any(i["store"] == "amazon" and i["monetized"] for i in items),
                                is_owner=me is not None and me["id"] == user["id"])
 

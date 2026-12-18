@@ -7,6 +7,15 @@
 <meta name="description" content="{% block description %}商品URLを貼るだけで、あなた自身のアフィリエイトIDでおすすめ商品の棚が作れる。自分の商品も売れて、紹介料は自動で分配。{% endblock %}">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:site_name" content="ANYLINK">
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary">
+{% if noindex %}<meta name="robots" content="noindex">{% endif %}
 {% block head %}{% endblock %}
 </head>
 <body>

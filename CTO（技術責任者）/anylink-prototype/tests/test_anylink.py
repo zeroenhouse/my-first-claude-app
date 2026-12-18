@@ -518,3 +518,55 @@ def test_outbox_mailer_writes_file(tmp_path):
     OutboxMailer(str(tmp_path / "out")).send("a@example.com", "件名", "本文")
     files = list((tmp_path / "out").glob("*.eml"))
     assert len(files) == 1 and b"a@example.com" in files[0].read_bytes()
+
+
+# --- 検索・AIに見つけてもらう仕組み ------------------------------------------------
+
+def test_robots_and_sitemap(app):
+    c = app.test_client()
+    signup(c, "taro")
+    post(c, "/me/items", {"url": "https://example.com/x", "title": "棚"})
+    post(c, "/me/products", {"title": "PDF", "price_yen": "1000", "referral_percent": "10"})
+    post(c, "/me/products", {"title": "止めた商品", "price_yen": "1000", "referral_percent": "10"})
+    post(c, "/me/products/2/delete")
+    signup(app.test_client(), "empty")                 # 何も並べていないショップは載せない
+    robots = c.get("/robots.txt").get_data(as_text=True)
+    assert "Disallow: /me" in robots and "Sitemap: http://localhost/sitemap.xml" in robots
+    sm = c.get("/sitemap.xml")
+    xml = sm.get_data(as_text=True)
+    assert sm.mimetype == "application/xml"
+    assert "<loc>http://localhost/u/taro</loc>" in xml and "<loc>http://localhost/p/1</loc>" in xml
+    assert "/u/empty" not in xml and "/p/2" not in xml
+
+
+def test_ogp_canonical_and_noindex(app):
+    c = app.test_client()
+    signup(c, "taro")
+    post(c, "/me/products", {"title": "写真集PDF", "price_yen": "5000", "referral_percent": "10",
+                             "description": "夜の東京"})
+    page = app.test_client().get("/p/1?ref=hanako").get_data(as_text=True)
+    assert '<link rel="canonical" href="http://localhost/p/1">' in page       # ?ref= は外す
+    assert '<meta property="og:title" content="写真集PDF">' in page
+    assert '<meta property="og:type" content="product">' in page
+    assert "noindex" not in page
+    assert 'name="robots" content="noindex"' in c.get("/me").get_data(as_text=True)
+    assert 'name="robots" content="noindex"' in c.get("/me/settings").get_data(as_text=True)
+
+
+def test_structured_data(app):
+    import json, re
+    c = app.test_client()
+    signup(c, "taro")
+    post(c, "/me/items", {"url": "https://www.amazon.co.jp/dp/B0ABCDEFGH", "title": "</script><b>豆"})
+    post(c, "/me/products", {"title": "写真集PDF", "price_yen": "5000", "referral_percent": "10"})
+    def ld(html):
+        return json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+    product = ld(c.get("/p/1").get_data(as_text=True))
+    assert product["@type"] == "Product" and product["offers"]["price"] == 5000
+    assert product["offers"]["priceCurrency"] == "JPY"
+    shop_html = c.get("/u/taro").get_data(as_text=True)
+    shop = ld(shop_html)
+    names = [e["name"] for e in shop["hasPart"]["itemListElement"]]
+    assert names == ["</script><b>豆", "写真集PDF"]                 # 中身はJSONとして正しく読める
+    assert "amazon.co.jp" not in json.dumps(shop)                    # アフィリエイトURLは載せない
+    assert shop_html.count("</script>") == shop_html.count("<script")  # 商品名で script を閉じられない

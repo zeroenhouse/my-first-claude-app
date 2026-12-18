@@ -1,6 +1,15 @@
 {% extends "base.html" %}
 {% block title %}{{ u.display_name }} のショップ{% endblock %}
-{% block description %}{{ u.display_name }} さんのおすすめ商品。{% endblock %}
+{% block description %}{{ u.display_name }} さんのおすすめ商品{% if items %}（{{ items[:3]|map(attribute='title')|join('、') }} など{{ items|length }}件）{% endif %}。{% endblock %}
+{% block og_type %}profile{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org", "@type": "ProfilePage", "url": canonical_url,
+  "mainEntity": {"@type": "Person", "name": u.display_name, "alternateName": "@" ~ u.handle},
+  "hasPart": {"@type": "ItemList", "name": u.display_name ~ " のおすすめ",
+              "itemListElement": items_ld}
+} | tojson }}</script>
+{% endblock %}
 {% block body %}
 <p class="pr">{{ pr }}</p>
 <div class="pagehead">
